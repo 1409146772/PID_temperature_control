@@ -1,0 +1,131 @@
+<html>
+<body>
+<pre>
+<h1>礦ision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: μVision V5.39.0.0
+Copyright (C) 2023 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: 11 LuZIyu, 11, LIC=47GU5-GYRE5-011P1-CX70Q-SF48A-CMIDL
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.39.0.0
+Toolchain Path:  D:\MCU\KeilMDK5_39\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.21
+Assembler:       Armasm.exe V6.21
+Linker/Locator:  ArmLink.exe V6.21
+Library Manager: ArmAr.exe V6.21
+Hex Converter:   FromElf.exe V6.21
+CPU DLL:         SARMCM3.DLL V5.39.0.0
+Dialog DLL:      DCM.DLL V1.17.5.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.2.0.0
+Dialog DLL:      TCM.DLL V1.56.4.0
+ 
+<h2>Project:</h2>
+C:\Users\LuZIyu\Desktop\项目\温控pid控制\03. 源代码例程\08.KP控制代码实现【综合】\STM32程序\STM32程序\project\sensor\exm.uvprojx
+Project File Date:  03/15/2025
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.21', folder: 'D:\MCU\KeilMDK5_39\ARM\ARMCLANG\Bin'
+Build target 'exm'
+compiling pid.c...
+compiling i2c.c...
+user/main.c(41): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+   41 |         while( DS18B20_Init() ){ printf("未<BC><EC><B2><U+2D7D><CE>露却<AB><B8><D0><C6><F7>" ); SYSTICK_DelayMs(900); }  //<CE>露却<AB><B8><D0><C6><F7><B3><F5>始<BB><AF>
+      |                                           ^~~~~~~~~~~~        ~~~~  ~~~~~~~~~~~~~~~~~~~~
+user/main.c(42): warning: illegal character encoding in string literal [-Winvalid-source-encoding]
+   42 |         printf("<B3>晒<A6><BC><EC><B2><U+2D7D><CE>露却<AB><B8><D0><C6><F7>" );        
+      |                 ^~~~ ~~~~~~~~~~~~~~~~        ~~~~  ~~~~~~~~~~~~~~~~~~~~
+user/main.c(83): warning: passing 'char[5]' to parameter of type 'u8 *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+   83 |                         OLED_P8x16Str(80,0,"    "); OLED_P8x16Num(80, 0, TMP_PWM, 0);
+      |                                            ^~~~~~
+../../wenchao_lib/inc/iic_ssd1306.h(37): note: passing argument to parameter 'ch' here
+   37 | void OLED_P8x16Str(u8 x, u8 y,u8 ch[]);
+      |                                  ^
+user/main.c(101): warning: passing 'char[5]' to parameter of type 'u8 *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  101 |         OLED_P8x16Str(80,0,"    "); OLED_P8x16Num(80, 0, TMP_PWM, 0);
+      |                            ^~~~~~
+../../wenchao_lib/inc/iic_ssd1306.h(37): note: passing argument to parameter 'ch' here
+   37 | void OLED_P8x16Str(u8 x, u8 y,u8 ch[]);
+      |                                  ^
+user/main.c(102): warning: passing 'char[4]' to parameter of type 'u8 *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  102 |         OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, rPID.P, 1);  //<CF><D4>示P值
+      |                           ^~~~~
+../../wenchao_lib/inc/iic_ssd1306.h(37): note: passing argument to parameter 'ch' here
+   37 | void OLED_P8x16Str(u8 x, u8 y,u8 ch[]);
+      |                                  ^
+user/main.c(103): warning: passing 'char[4]' to parameter of type 'u8 *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  103 |         OLED_P8x16Str(0,4," I:"); OLED_P8x16Num(32, 4, rPID.I, 1);  //<CF><D4>示I值
+      |                           ^~~~~
+../../wenchao_lib/inc/iic_ssd1306.h(37): note: passing argument to parameter 'ch' here
+   37 | void OLED_P8x16Str(u8 x, u8 y,u8 ch[]);
+      |                                  ^
+user/main.c(104): warning: passing 'char[4]' to parameter of type 'u8 *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  104 |         OLED_P8x16Str(0,6," D:"); OLED_P8x16Num(32, 6, rPID.D, 1);  //<CF><D4>示D值
+      |                           ^~~~~
+../../wenchao_lib/inc/iic_ssd1306.h(37): note: passing argument to parameter 'ch' here
+   37 | void OLED_P8x16Str(u8 x, u8 y,u8 ch[]);
+      |                                  ^
+user/main.c(166): warning: passing 'char[4]' to parameter of type 'u8 *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  166 |                 OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, ++rPID.P, 1);  
+      |                                   ^~~~~
+../../wenchao_lib/inc/iic_ssd1306.h(37): note: passing argument to parameter 'ch' here
+   37 | void OLED_P8x16Str(u8 x, u8 y,u8 ch[]);
+      |                                  ^
+user/main.c(283): warning: passing 'char[4]' to parameter of type 'u8 *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  283 |         OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, rPID.P, 1);
+      |                           ^~~~~
+../../wenchao_lib/inc/iic_ssd1306.h(37): note: passing argument to parameter 'ch' here
+   37 | void OLED_P8x16Str(u8 x, u8 y,u8 ch[]);
+      |                                  ^
+user/main.c(284): warning: passing 'char[4]' to parameter of type 'u8 *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  284 |         OLED_P8x16Str(0,4," I:"); OLED_P8x16Num(32, 4, rPID.I, 1);
+      |                           ^~~~~
+../../wenchao_lib/inc/iic_ssd1306.h(37): note: passing argument to parameter 'ch' here
+   37 | void OLED_P8x16Str(u8 x, u8 y,u8 ch[]);
+      |                                  ^
+user/main.c(285): warning: passing 'char[4]' to parameter of type 'u8 *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  285 |         OLED_P8x16Str(0,6," D:"); OLED_P8x16Num(32, 6, rPID.D, 1);
+      |                           ^~~~~
+../../wenchao_lib/inc/iic_ssd1306.h(37): note: passing argument to parameter 'ch' here
+   37 | void OLED_P8x16Str(u8 x, u8 y,u8 ch[]);
+      |                                  ^
+11 warnings generated.
+compiling main.c...
+linking...
+Program Size: Code=16528 RO-data=1840 RW-data=72 ZI-data=1176  
+FromELF: creating hex file...
+".\Objects\gpio.axf" - 0 Error(s), 11 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.5.9.0.pack
+                ARM::CMSIS@5.9.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 5.6.0
+
+Package Vendor: Keil
+                http://www.keil.com/pack/Keil.STM32F1xx_DFP.2.3.0.pack
+                Keil::STM32F1xx_DFP@2.3.0
+                STMicroelectronics STM32F1 Series Device Support, Drivers and Examples
+   * Component: Startup Version: 1.0.0
+
+<h2>Collection of Component include folders:</h2>
+  ./RTE/Device/STM32F103C8
+  ./RTE/_exm
+  D:/MCU/KeilMDK5_39/packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include
+  D:/MCU/KeilMDK5_39/packs/Keil/STM32F1xx_DFP/2.3.0/Device/Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE@5.6.0
+
+   * Component: Keil::Device:Startup@1.0.0
+      Source file:   Device/Source/ARM/startup_stm32f10x_md.s
+      Source file:   Device/Source/ARM/STM32F1xx_OPT.s
+      Source file:   Device/Source/system_stm32f10x.c
+      Include file:  RTE_Driver/Config/RTE_Device.h
+Build Time Elapsed:  00:00:02
+</pre>
+</body>
+</html>
