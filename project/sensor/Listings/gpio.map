@@ -23,7 +23,7 @@ Section Cross References
     main.o(.text.main) refers to main.o(.data.targetTemp) for targetTemp
     main.o(.text.main) refers to ds18b20.o(.text.DS18B20_Get_Temp) for DS18B20_Get_Temp
     main.o(.text.main) refers to fdiv.o(.text) for __aeabi_fdiv
-    main.o(.text.main) refers to fadd.o(.text) for __aeabi_fsub
+    main.o(.text.main) refers to fadd.o(.text) for __aeabi_fadd
     main.o(.text.main) refers to main.o(.bss.rError) for rError
     main.o(.text.main) refers to main.o(.text.oledInit) for oledInit
     main.o(.text.main) refers to exti.o(.text.EXTI_QuickInit) for EXTI_QuickInit
@@ -51,7 +51,7 @@ Section Cross References
     main.o(.text.PidAndErrorInit) refers to main.o(.data.targetTemp) for targetTemp
     main.o(.text.PidAndErrorInit) refers to ds18b20.o(.text.DS18B20_Get_Temp) for DS18B20_Get_Temp
     main.o(.text.PidAndErrorInit) refers to fdiv.o(.text) for __aeabi_fdiv
-    main.o(.text.PidAndErrorInit) refers to fadd.o(.text) for __aeabi_fsub
+    main.o(.text.PidAndErrorInit) refers to fadd.o(.text) for __aeabi_fadd
     main.o(.text.PidAndErrorInit) refers to main.o(.bss.rError) for rError
     main.o(.ARM.exidx.text.PidAndErrorInit) refers to main.o(.text.PidAndErrorInit) for [Anonymous Symbol]
     main.o(.text.oledInit) refers to i2c.o(.text.IIC_Init) for IIC_Init
@@ -1333,7 +1333,7 @@ Removing Unused input sections from the image.
     Removing main.o(.ARM.exidx.text.PID_Realize), (8 bytes).
     Removing main.o(.ARM.exidx.text.main), (8 bytes).
     Removing main.o(.ARM.exidx.text.uart1), (8 bytes).
-    Removing main.o(.text.PidAndErrorInit), (104 bytes).
+    Removing main.o(.text.PidAndErrorInit), (108 bytes).
     Removing main.o(.ARM.exidx.text.PidAndErrorInit), (8 bytes).
     Removing main.o(.ARM.exidx.text.oledInit), (8 bytes).
     Removing main.o(.text.keyInit), (106 bytes).
@@ -2456,7 +2456,7 @@ Removing Unused input sections from the image.
     Removing system_stm32f10x.o(.rodata.AHBPrescTable), (16 bytes).
     Removing ffixui.o(.text), (40 bytes).
 
-1127 unused section(s) (total 30567 bytes) removed from the image.
+1127 unused section(s) (total 30571 bytes) removed from the image.
 
 ==============================================================================
 
@@ -2694,32 +2694,32 @@ Image Symbol Table
     [Anonymous Symbol]                       0x080030dc   Section        0  main.o(.text.getNum)
     [Anonymous Symbol]                       0x08003180   Section        0  main.o(.text.getPID)
     [Anonymous Symbol]                       0x080033f4   Section        0  main.o(.text.main)
-    [Anonymous Symbol]                       0x0800358c   Section        0  main.o(.text.oledInit)
-    [Anonymous Symbol]                       0x08003654   Section        0  main.o(.text.timer3)
-    [Anonymous Symbol]                       0x08003828   Section        0  main.o(.text.uart1)
-    i.__0printf                              0x0800387c   Section        0  printfa.o(i.__0printf)
-    i.__scatterload_copy                     0x0800389c   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x080038aa   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x080038ac   Section       14  handlers.o(i.__scatterload_zeroinit)
-    _fp_digits                               0x080038bd   Thumb Code   366  printfa.o(i._fp_digits)
-    i._fp_digits                             0x080038bc   Section        0  printfa.o(i._fp_digits)
-    _printf_core                             0x08003a41   Thumb Code  1744  printfa.o(i._printf_core)
-    i._printf_core                           0x08003a40   Section        0  printfa.o(i._printf_core)
-    _printf_post_padding                     0x0800411d   Thumb Code    36  printfa.o(i._printf_post_padding)
-    i._printf_post_padding                   0x0800411c   Section        0  printfa.o(i._printf_post_padding)
-    _printf_pre_padding                      0x08004141   Thumb Code    46  printfa.o(i._printf_pre_padding)
-    i._printf_pre_padding                    0x08004140   Section        0  printfa.o(i._printf_pre_padding)
-    i.putchar                                0x08004170   Section        0  putchar.o(i.putchar)
-    .Lswitch.table.EXTI_IRQcmd               0x0800417c   Data          15  exti.o(.rodata..Lswitch.table.EXTI_IRQcmd)
-    ADCPrescTable                            0x0800418b   Data           4  stm32f10x_rcc.o(.rodata.ADCPrescTable)
-    [Anonymous Symbol]                       0x0800418b   Section        0  stm32f10x_rcc.o(.rodata.ADCPrescTable)
-    APBAHBPrescTable                         0x0800418f   Data          16  stm32f10x_rcc.o(.rodata.APBAHBPrescTable)
-    [Anonymous Symbol]                       0x0800418f   Section        0  stm32f10x_rcc.o(.rodata.APBAHBPrescTable)
-    .L.str.2                                 0x0800478f   Data           5  main.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x0800478f   Section        0  main.o(.rodata.str1.1)
-    .L.str.6                                 0x08004794   Data           4  main.o(.rodata.str1.1)
-    .L.str.5                                 0x08004798   Data           4  main.o(.rodata.str1.1)
-    .L.str.4                                 0x0800479c   Data           4  main.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08003590   Section        0  main.o(.text.oledInit)
+    [Anonymous Symbol]                       0x08003658   Section        0  main.o(.text.timer3)
+    [Anonymous Symbol]                       0x0800382c   Section        0  main.o(.text.uart1)
+    i.__0printf                              0x08003880   Section        0  printfa.o(i.__0printf)
+    i.__scatterload_copy                     0x080038a0   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x080038ae   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x080038b0   Section       14  handlers.o(i.__scatterload_zeroinit)
+    _fp_digits                               0x080038c1   Thumb Code   366  printfa.o(i._fp_digits)
+    i._fp_digits                             0x080038c0   Section        0  printfa.o(i._fp_digits)
+    _printf_core                             0x08003a45   Thumb Code  1744  printfa.o(i._printf_core)
+    i._printf_core                           0x08003a44   Section        0  printfa.o(i._printf_core)
+    _printf_post_padding                     0x08004121   Thumb Code    36  printfa.o(i._printf_post_padding)
+    i._printf_post_padding                   0x08004120   Section        0  printfa.o(i._printf_post_padding)
+    _printf_pre_padding                      0x08004145   Thumb Code    46  printfa.o(i._printf_pre_padding)
+    i._printf_pre_padding                    0x08004144   Section        0  printfa.o(i._printf_pre_padding)
+    i.putchar                                0x08004174   Section        0  putchar.o(i.putchar)
+    .Lswitch.table.EXTI_IRQcmd               0x08004180   Data          15  exti.o(.rodata..Lswitch.table.EXTI_IRQcmd)
+    ADCPrescTable                            0x0800418f   Data           4  stm32f10x_rcc.o(.rodata.ADCPrescTable)
+    [Anonymous Symbol]                       0x0800418f   Section        0  stm32f10x_rcc.o(.rodata.ADCPrescTable)
+    APBAHBPrescTable                         0x08004193   Data          16  stm32f10x_rcc.o(.rodata.APBAHBPrescTable)
+    [Anonymous Symbol]                       0x08004193   Section        0  stm32f10x_rcc.o(.rodata.APBAHBPrescTable)
+    .L.str.2                                 0x08004793   Data           5  main.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08004793   Section        0  main.o(.rodata.str1.1)
+    .L.str.6                                 0x08004798   Data           4  main.o(.rodata.str1.1)
+    .L.str.5                                 0x0800479c   Data           4  main.o(.rodata.str1.1)
+    .L.str.4                                 0x080047a0   Data           4  main.o(.rodata.str1.1)
     .data                                    0x20000000   Section        4  stdout.o(.data)
     GPIO_CallBackTable                       0x20000048   Data          64  exti.o(.bss.GPIO_CallBackTable)
     [Anonymous Symbol]                       0x20000048   Section        0  exti.o(.bss.GPIO_CallBackTable)
@@ -2963,22 +2963,22 @@ Image Symbol Table
     fputc                                    0x080030b9   Thumb Code    36  uart.o(.text.fputc)
     getNum                                   0x080030dd   Thumb Code   164  main.o(.text.getNum)
     getPID                                   0x08003181   Thumb Code   592  main.o(.text.getPID)
-    main                                     0x080033f5   Thumb Code   364  main.o(.text.main)
-    oledInit                                 0x0800358d   Thumb Code   200  main.o(.text.oledInit)
-    timer3                                   0x08003655   Thumb Code   452  main.o(.text.timer3)
-    uart1                                    0x08003829   Thumb Code    82  main.o(.text.uart1)
-    __0printf                                0x0800387d   Thumb Code    22  printfa.o(i.__0printf)
-    __1printf                                0x0800387d   Thumb Code     0  printfa.o(i.__0printf)
-    __2printf                                0x0800387d   Thumb Code     0  printfa.o(i.__0printf)
-    __c89printf                              0x0800387d   Thumb Code     0  printfa.o(i.__0printf)
-    printf                                   0x0800387d   Thumb Code     0  printfa.o(i.__0printf)
-    __scatterload_copy                       0x0800389d   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x080038ab   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x080038ad   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    putchar                                  0x08004171   Thumb Code     6  putchar.o(i.putchar)
-    F8X16                                    0x0800419f   Data        1520  iic_ssd1306.o(.rodata.F8X16)
-    Region$$Table$$Base                      0x080047a0   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x080047c0   Number         0  anon$$obj.o(Region$$Table)
+    main                                     0x080033f5   Thumb Code   368  main.o(.text.main)
+    oledInit                                 0x08003591   Thumb Code   200  main.o(.text.oledInit)
+    timer3                                   0x08003659   Thumb Code   452  main.o(.text.timer3)
+    uart1                                    0x0800382d   Thumb Code    82  main.o(.text.uart1)
+    __0printf                                0x08003881   Thumb Code    22  printfa.o(i.__0printf)
+    __1printf                                0x08003881   Thumb Code     0  printfa.o(i.__0printf)
+    __2printf                                0x08003881   Thumb Code     0  printfa.o(i.__0printf)
+    __c89printf                              0x08003881   Thumb Code     0  printfa.o(i.__0printf)
+    printf                                   0x08003881   Thumb Code     0  printfa.o(i.__0printf)
+    __scatterload_copy                       0x080038a1   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x080038af   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x080038b1   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    putchar                                  0x08004175   Thumb Code     6  putchar.o(i.putchar)
+    F8X16                                    0x080041a3   Data        1520  iic_ssd1306.o(.rodata.F8X16)
+    Region$$Table$$Base                      0x080047a4   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x080047c4   Number         0  anon$$obj.o(Region$$Table)
     __stdout                                 0x20000000   Data           4  stdout.o(.data)
     MAX_TMP_PWM                              0x20000004   Data           4  main.o(.data.MAX_TMP_PWM)
     SystemCoreClock                          0x20000008   Data           4  system_stm32f10x.o(.data.SystemCoreClock)
@@ -3000,9 +3000,9 @@ Memory Map of the image
 
   Image Entry point : 0x080000ed
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00004808, Max: 0x00010000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00004810, Max: 0x00010000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000047c0, Max: 0x00010000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000047c4, Max: 0x00010000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -3163,40 +3163,40 @@ Memory Map of the image
     0x080030b8   0x080030b8   0x00000024   Code   RO         1208    .text.fputc         uart.o
     0x080030dc   0x080030dc   0x000000a4   Code   RO           28    .text.getNum        main.o
     0x08003180   0x08003180   0x00000274   Code   RO           24    .text.getPID        main.o
-    0x080033f4   0x080033f4   0x00000198   Code   RO            4    .text.main          main.o
-    0x0800358c   0x0800358c   0x000000c8   Code   RO           10    .text.oledInit      main.o
-    0x08003654   0x08003654   0x000001d4   Code   RO           14    .text.timer3        main.o
-    0x08003828   0x08003828   0x00000052   Code   RO            6    .text.uart1         main.o
-    0x0800387a   0x0800387a   0x00000002   PAD
-    0x0800387c   0x0800387c   0x00000020   Code   RO         1749    i.__0printf         mc_w.l(printfa.o)
-    0x0800389c   0x0800389c   0x0000000e   Code   RO         1858    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x080038aa   0x080038aa   0x00000002   Code   RO         1859    i.__scatterload_null  mc_w.l(handlers.o)
-    0x080038ac   0x080038ac   0x0000000e   Code   RO         1860    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x080038ba   0x080038ba   0x00000002   PAD
-    0x080038bc   0x080038bc   0x00000184   Code   RO         1756    i._fp_digits        mc_w.l(printfa.o)
-    0x08003a40   0x08003a40   0x000006dc   Code   RO         1757    i._printf_core      mc_w.l(printfa.o)
-    0x0800411c   0x0800411c   0x00000024   Code   RO         1758    i._printf_post_padding  mc_w.l(printfa.o)
-    0x08004140   0x08004140   0x0000002e   Code   RO         1759    i._printf_pre_padding  mc_w.l(printfa.o)
-    0x0800416e   0x0800416e   0x00000002   PAD
-    0x08004170   0x08004170   0x0000000c   Code   RO         1510    i.putchar           mc_w.l(putchar.o)
-    0x0800417c   0x0800417c   0x0000000f   Data   RO         1453    .rodata..Lswitch.table.EXTI_IRQcmd  exti.o
-    0x0800418b   0x0800418b   0x00000004   Data   RO          731    .rodata.ADCPrescTable  stm32f10x_rcc.o
-    0x0800418f   0x0800418f   0x00000010   Data   RO          730    .rodata.APBAHBPrescTable  stm32f10x_rcc.o
-    0x0800419f   0x0800419f   0x000005f0   Data   RO         1377    .rodata.F8X16       iic_ssd1306.o
-    0x0800478f   0x0800478f   0x00000011   Data   RO           39    .rodata.str1.1      main.o
-    0x080047a0   0x080047a0   0x00000020   Data   RO         1857    Region$$Table       anon$$obj.o
+    0x080033f4   0x080033f4   0x0000019c   Code   RO            4    .text.main          main.o
+    0x08003590   0x08003590   0x000000c8   Code   RO           10    .text.oledInit      main.o
+    0x08003658   0x08003658   0x000001d4   Code   RO           14    .text.timer3        main.o
+    0x0800382c   0x0800382c   0x00000052   Code   RO            6    .text.uart1         main.o
+    0x0800387e   0x0800387e   0x00000002   PAD
+    0x08003880   0x08003880   0x00000020   Code   RO         1749    i.__0printf         mc_w.l(printfa.o)
+    0x080038a0   0x080038a0   0x0000000e   Code   RO         1858    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x080038ae   0x080038ae   0x00000002   Code   RO         1859    i.__scatterload_null  mc_w.l(handlers.o)
+    0x080038b0   0x080038b0   0x0000000e   Code   RO         1860    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x080038be   0x080038be   0x00000002   PAD
+    0x080038c0   0x080038c0   0x00000184   Code   RO         1756    i._fp_digits        mc_w.l(printfa.o)
+    0x08003a44   0x08003a44   0x000006dc   Code   RO         1757    i._printf_core      mc_w.l(printfa.o)
+    0x08004120   0x08004120   0x00000024   Code   RO         1758    i._printf_post_padding  mc_w.l(printfa.o)
+    0x08004144   0x08004144   0x0000002e   Code   RO         1759    i._printf_pre_padding  mc_w.l(printfa.o)
+    0x08004172   0x08004172   0x00000002   PAD
+    0x08004174   0x08004174   0x0000000c   Code   RO         1510    i.putchar           mc_w.l(putchar.o)
+    0x08004180   0x08004180   0x0000000f   Data   RO         1453    .rodata..Lswitch.table.EXTI_IRQcmd  exti.o
+    0x0800418f   0x0800418f   0x00000004   Data   RO          731    .rodata.ADCPrescTable  stm32f10x_rcc.o
+    0x08004193   0x08004193   0x00000010   Data   RO          730    .rodata.APBAHBPrescTable  stm32f10x_rcc.o
+    0x080041a3   0x080041a3   0x000005f0   Data   RO         1377    .rodata.F8X16       iic_ssd1306.o
+    0x08004793   0x08004793   0x00000011   Data   RO           39    .rodata.str1.1      main.o
+    0x080047a4   0x080047a4   0x00000020   Data   RO         1857    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080047c0, Size: 0x000004e0, Max: 0x00005000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080047c8, Size: 0x000004e0, Max: 0x00005000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x080047c0   0x00000004   Data   RW         1823    .data               mc_w.l(stdout.o)
-    0x20000004   0x080047c4   0x00000004   Data   RW           34    .data.MAX_TMP_PWM   main.o
-    0x20000008   0x080047c8   0x00000004   Data   RW         1496    .data.SystemCoreClock  system_stm32f10x.o
-    0x2000000c   0x080047cc   0x00000037   Data   RW           30    .data.rxbuf         main.o
-    0x20000043   0x08004803   0x00000001   PAD
-    0x20000044   0x08004804   0x00000004   Data   RW           31    .data.targetTemp    main.o
+    0x20000000   0x080047c8   0x00000004   Data   RW         1823    .data               mc_w.l(stdout.o)
+    0x20000004   0x080047cc   0x00000004   Data   RW           34    .data.MAX_TMP_PWM   main.o
+    0x20000008   0x080047d0   0x00000004   Data   RW         1496    .data.SystemCoreClock  system_stm32f10x.o
+    0x2000000c   0x080047d4   0x00000037   Data   RW           30    .data.rxbuf         main.o
+    0x20000043   0x0800480b   0x00000001   PAD
+    0x20000044   0x0800480c   0x00000004   Data   RW           31    .data.targetTemp    main.o
     0x20000048        -       0x00000040   Zero   RW         1452    .bss.GPIO_CallBackTable  exti.o
     0x20000088        -       0x00000018   Zero   RW         1275    .bss.TIMER_CallBackTable  timer.o
     0x200000a0        -       0x00000004   Zero   RW           33    .bss.TMP_PWM        main.o
@@ -3206,7 +3206,7 @@ Memory Map of the image
     0x200000ba        -       0x00000001   Zero   RW         1198    .bss.fac_us         systick.o
     0x200000bb        -       0x00000001   Zero   RW           35    .bss.flag_rev       main.o
     0x200000bc        -       0x00000001   Zero   RW           36    .bss.flag_rev_num   main.o
-    0x200000bd   0x08004808   0x00000003   PAD
+    0x200000bd   0x08004810   0x00000003   PAD
     0x200000c0        -       0x0000000c   Zero   RW           37    .bss.rError         main.o
     0x200000cc        -       0x00000014   Zero   RW           38    .bss.rPID           main.o
     0x200000e0        -       0x00000400   Zero   RW         1482    STACK               startup_stm32f10x_md.o
@@ -3219,27 +3219,27 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-      1136          0          0          0          0       5181   ds18b20.o
-       688          0         15          0         64       5100   exti.o
-       222          6          0          0          0       3037   gpio.o
-       388          0          0          0          0       3339   i2c.o
-      2850          0       1520          0          0       9642   iic_ssd1306.o
-      2390         96         17         63         42       7413   main.o
-       138          0          0          0          0       3650   misc.o
-         8          0          0          0          0        768   nvic.o
-        36          8        236          0       1024        904   startup_stm32f10x_md.o
-       146          0          0          0          0       3089   stm32f10x_exti.o
-       370          0          0          0          0       6216   stm32f10x_gpio.o
-       236          0         20          0          0       8570   stm32f10x_rcc.o
-       744          0          0          0          0      29252   stm32f10x_tim.o
-       488          0          0          0          0       8944   stm32f10x_usart.o
-       272          0          0          4          0       2833   system_stm32f10x.o
-       212          0          0          0          3       2446   systick.o
-       992         60          0          0         24      12028   timer.o
-       610          0          0          0         16       6768   uart.o
+      1136          0          0          0          0       5088   ds18b20.o
+       688          0         15          0         64       5007   exti.o
+       222          6          0          0          0       2944   gpio.o
+       388          0          0          0          0       3246   i2c.o
+      2850          0       1520          0          0       9549   iic_ssd1306.o
+      2394         96         17         63         42       7334   main.o
+       138          0          0          0          0       3557   misc.o
+         8          0          0          0          0        675   nvic.o
+        36          8        236          0       1024        836   startup_stm32f10x_md.o
+       146          0          0          0          0       2996   stm32f10x_exti.o
+       370          0          0          0          0       6123   stm32f10x_gpio.o
+       236          0         20          0          0       8477   stm32f10x_rcc.o
+       744          0          0          0          0      29159   stm32f10x_tim.o
+       488          0          0          0          0       8851   stm32f10x_usart.o
+       272          0          0          4          0       2740   system_stm32f10x.o
+       212          0          0          0          3       2353   systick.o
+       992         60          0          0         24      11935   timer.o
+       610          0          0          0         16       6675   uart.o
 
     ----------------------------------------------------------------------
-     11988        170       1840         68       1176     119180   Object Totals
+     11992        170       1840         68       1176     117545   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         62          0          0          1          3          0   (incl. Padding)
 
@@ -3308,15 +3308,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     16528        284       1840         72       1176     120316   Grand Totals
-     16528        284       1840         72       1176     120316   ELF Image Totals
-     16528        284       1840         72          0          0   ROM Totals
+     16532        284       1840         72       1176     118681   Grand Totals
+     16532        284       1840         72       1176     118681   ELF Image Totals
+     16532        284       1840         72          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                18368 (  17.94kB)
+    Total RO  Size (Code + RO Data)                18372 (  17.94kB)
     Total RW  Size (RW Data + ZI Data)              1248 (   1.22kB)
-    Total ROM Size (Code + RO Data + RW Data)      18440 (  18.01kB)
+    Total ROM Size (Code + RO Data + RW Data)      18444 (  18.01kB)
 
 ==============================================================================
 

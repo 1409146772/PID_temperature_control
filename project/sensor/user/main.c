@@ -118,7 +118,7 @@ void keyInit(void){
 
 //PID与Error参数初始化函数
 void PidAndErrorInit(){
-	rPID.P = 4000;  rPID.D = 500;  rPID.I = 10; rPID.PWMLIMITE = MAX_TMP_PWM; 
+	rPID.P = 4000;  rPID.D = 500;  rPID.I = 6; rPID.PWMLIMITE = MAX_TMP_PWM; 
 //	rPID.I_limit = 300;
 	rPID.I_limit = 600;
 	rError.Current_Error = targetTemp - (float)(DS18B20_Get_Temp())/10;
