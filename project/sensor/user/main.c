@@ -52,6 +52,10 @@ int main(void)
 	UART_CallbackInstall(HW_UART1, uart1);          // 串口中断函数注册
 	
 	GPIO_QuickInit(HW_GPIOC, GPIO_Pin_13, GPIO_Mode_Out_PP); // 初始化LED连接的硬件接口
+
+	GPIO_QuickInit(HW_GPIOB, GPIO_Pin_9, GPIO_Mode_Out_PP); // 初始化fan连接的硬件接口
+
+	GPIO_QuickInit(HW_GPIOB, GPIO_Pin_8, GPIO_Mode_Out_PP); // 初始化hum连接的硬件接口
 	
 	PidAndErrorInit();  // PID和Error参数初始化
 	
@@ -62,7 +66,7 @@ int main(void)
 	OLED_CLS();      // 清屏
 
 	//keyInit();          // 按键初始化
-  Key_Init();
+  	Key_Init();
 	//DS18B20初始化
 	while( DS18B20_Init() ){ 
 		printf("未检测到温度传感器" ); 
@@ -82,6 +86,13 @@ int main(void)
 	
 	while(1)
 	{
+		if(LED_switch==1)PCout(13) = 1;
+		else PCout(13) = 0;
+		if(fan_switch==1)PBout(9) = 1;
+		else PBout(9) = 0;
+		if(humidifier_switch==1)PBout(8) = 1;
+		else PBout(8) = 0;
+
 		if(oled_show_flag==1 )//0.2s刷新一次屏幕
 		{
 			oled_show();
@@ -101,6 +112,12 @@ int main(void)
 			DHT11_Read_Data();
 			SS = Get_humidity();
 
+			if(control_state==0)//自动模式
+			{
+				if(SS<SETSS)humidifier_switch=1;
+				else humidifier_switch=0;
+			}
+
 			printf("qh-0-%.1f-ed\n", curTmp );  // 上传数据到上位机 
 			data_manage_flag=0;
 		}
@@ -113,6 +130,7 @@ int main(void)
 // 定时器中断处理函数
 //===================================================================================
 uint64_t TIM3_CNT = 0;
+uint64_t TIM3_CNT_big = 0;
 void timer3()//1ms中断1次
 {	
 	
@@ -122,6 +140,17 @@ void timer3()//1ms中断1次
 		TIM3_CNT++;
 		if(1000==TIM3_CNT){
 			TIM3_CNT=0; 
+			TIM3_CNT_big++;
+		}
+
+		if(TIM3_CNT_big==3600)//一小时
+		{
+			TIM3_CNT_big=0;
+			if(control_state==0)fan_switch=1;
+		}
+		if(TIM3_CNT_big==360)//十分钟
+		{
+			if(control_state==0)fan_switch=0;
 		}
 
 		if(TIM3_CNT%100==0)

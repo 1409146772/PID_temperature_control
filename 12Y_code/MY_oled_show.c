@@ -4,7 +4,7 @@
 
 char control_state=0;//0自动模式 1手动模式
 char LED_switch=0;// 0关闭 1打开
-char fan_switch=0;
+char fan_switch=1;
 char humidifier_switch=0;
 void oled_show(void) { 
     if(page == 0)
