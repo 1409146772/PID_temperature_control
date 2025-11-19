@@ -60,6 +60,8 @@ virtualFolder:
         - path: ../12Y_code/MY_oled_show.h
         - path: ../12Y_code/MY_pid.c
         - path: ../12Y_code/MY_pid.h
+        - path: ../12Y_code/MY_Key.h
+        - path: ../12Y_code/MY_Key.c
       folders: []
     - name: ::CMSIS
       files: []

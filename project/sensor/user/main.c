@@ -5,7 +5,7 @@
 
 #include "my_oled_show.h"
 #include "my_pid.h"
-
+#include "MY_Key.h"
 //===================================================================================
 // 全局变量定义
 //===================================================================================
@@ -24,7 +24,7 @@ int MAX_TMP_PWM = 9999;        // 最大加热温度的PWM值
 
 u8 flag_rev = 0;               // 串口中断接收标志位
 u8 flag_rev_num = 0;           // 接收数据计数
-int page = 1;
+int page = 0;
 char text[50];
 
 
@@ -34,13 +34,8 @@ char text[50];
 //===================================================================================
 void timer3(void);
 void uart1(uint16_t Res);
-void extiB1(void);             // 按键1中断服务函数
-void extiB2(void);             // 按键2中断服务函数
-void extiB3(void);             // 设置按键3中断服务函数
-void extiB4(void);
-void oledInit(void);           // OLED屏幕初始化函数
-void keyInit(void);            // 按键初始化函数
-void PidAndErrorInit(void);    // PID和Error参数初始化函数
+
+
 void getPID(void);
 void getPraVue(void);
 
@@ -49,6 +44,7 @@ void getPraVue(void);
 //===================================================================================
 
 uint64_t TIM3_CNT = 0;//0表示不显示 1表示显示
+uint16_t select_object = 0;
 int main(void)
 { 
 	NVIC_init();                       // 中断管理初始化
@@ -67,8 +63,8 @@ int main(void)
 	SYSTICK_DelayMs(500);
 	OLED_CLS();      // 清屏
 
-	keyInit();          // 按键初始化
-  
+	//keyInit();          // 按键初始化
+  Key_Init();
 	//DS18B20初始化
 	while( DS18B20_Init() ){ 
 		printf("未检测到温度传感器" ); 
@@ -88,11 +84,10 @@ int main(void)
 	
 	while(1)
 	{
-		if(TIM3_CNT%500==0)//0.5s刷新一次屏幕
+		if(TIM3_CNT%200==0 )//0.2s刷新一次屏幕
 		{
 			oled_show();
-
-			PCout(13) = !PCout(13);
+			//PCout(13) = !PCout(13);
 		}
 		if(TIM3_CNT%200==0)//0.2s处理一次数据
 		{
@@ -110,13 +105,14 @@ int main(void)
 			printf("qh-0-%.1f-ed\n", curTmp );  // 上传数据到上位机 
 		}
 
+		key_scan();
 	}
 }
 
 //===================================================================================
 // 定时器中断处理函数
 //===================================================================================
-void timer3()//10ms中断1次
+void timer3()//1ms中断1次
 {	
 	
 	if (TIM_GetITStatus(TIM3, TIM_IT_Update) != RESET)
@@ -126,24 +122,14 @@ void timer3()//10ms中断1次
 		if(1000==TIM3_CNT){
 			TIM3_CNT=0; 
 		}
+
+		Key_Tick();
 		
 	  	TIM_ClearITPendingBit(TIM3, TIM_IT_Update);  // 清除TIMx更新中断标志位 
 	}
 } 
 
-//===================================================================================
-// 按键初始化函数
-//===================================================================================
-void keyInit(void){
-	EXTI_QuickInit(HW_EXTIA, EXTI_Pin_8, 3, 3);   
-	EXTI_CallbackInstall(EXTI_Pin_8, extiB3);  
-	EXTI_QuickInit(HW_EXTIA, EXTI_Pin_11, 3, 3);  
-	EXTI_CallbackInstall(EXTI_Pin_11, extiB2);
-	EXTI_QuickInit(HW_EXTIA, EXTI_Pin_12, 3, 3);  
-	EXTI_CallbackInstall(EXTI_Pin_12, extiB1);
-	EXTI_QuickInit(HW_EXTIB, EXTI_Pin_15, 3, 3); 
-	EXTI_CallbackInstall(EXTI_Pin_15, extiB4);
-}
+
 
 
 

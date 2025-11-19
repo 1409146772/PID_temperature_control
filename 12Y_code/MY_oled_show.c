@@ -2,7 +2,7 @@
 #include "my_oled_show.h"
 #include "my_pid.h"
 void oled_show(void) { 
-    if(page == 1)
+    if(page == 0)
     {
         sprintf(text,"NOWTEMP:%.1f   ",curTmp);
         OLED_P8x16Str(0, 0,  text); 
@@ -13,7 +13,7 @@ void oled_show(void) {
         sprintf(text,"SETHUM:%.1f   ",SETSS);
         OLED_P8x16Str(0, 6,  text);
     }
-    else if(page == 2)
+    else if(page == 1)
     {
         sprintf(text,"TMP_PWM:%d    ",TMP_PWM);
         OLED_P8x16Str(0, 0,  text);
