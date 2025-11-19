@@ -32,6 +32,9 @@ char oled_show_flag = 0;
 char data_manage_flag = 0;
 uint16_t select_object = 0;
 
+// 要发送的十六进制数据数组
+uint8_t hexData[] = {0xA5, 0x26, 0x50, 0x55, 0x30, 0x12,0x34, 0x56, 0x78,0x5a};
+
 //===================================================================================
 // 函数声明
 //===================================================================================
@@ -40,6 +43,45 @@ void uart1(uint16_t Res);
 void getPID(void);
 void getPraVue(void);
 
+// 数据包结构体
+typedef struct {
+    uint8_t header;     // 包头 0xA5
+    uint8_t temp_int;   // 温度整数部分
+    uint8_t temp_frac;  // 温度小数部分
+    uint8_t hum_int;    // 湿度整数部分  
+    uint8_t hum_frac;   // 湿度小数部分
+    uint32_t timestamp; // 时间戳（4字节）
+    uint8_t footer;     // 包尾 0x5A
+} SensorDataPacket_t;
+
+// 打包传感器数据
+void PackSensorData(uint8_t *buffer, float temperature, float humidity, uint32_t time_sec)
+{
+    // 包头
+    buffer[0] = 0xA5;
+    
+    // 温度数据转换（26.50 -> 0x26 0x50）
+    uint8_t temp_int = ((uint8_t)temperature)/10*16+((uint8_t)temperature)%10;
+    uint8_t temp_frac = ((uint8_t)((temperature - (uint8_t)temperature) * 10))*16;
+    buffer[1] = temp_int;   // 温度整数
+    buffer[2] = temp_frac;  // 温度小数
+    
+    // 湿度数据转换（55.3 -> 0x55 0x30）
+    uint8_t hum_int = ((uint8_t)humidity)/10*16+((uint8_t)humidity)%10;
+    uint8_t hum_frac = ((uint8_t)((humidity - (uint8_t)humidity) * 10))*16;
+    buffer[3] = hum_int;    // 湿度整数
+    buffer[4] = hum_frac;   // 湿度小数
+    
+    // 时间戳（大端序）
+    buffer[5] = (time_sec >> 24) & 0xFF;  // 最高字节
+    buffer[6] = (time_sec >> 16) & 0xFF;
+    buffer[7] = (time_sec >> 8) & 0xFF;
+    buffer[8] = time_sec & 0xFF;         // 最低字节
+    
+    // 包尾
+    buffer[9] = 0x5A;
+}
+uint64_t time_sec;
 //===================================================================================
 // 主函数
 //===================================================================================
@@ -118,8 +160,21 @@ int main(void)
 				else humidifier_switch=0;
 			}
 
-			printf("qh-0-%.1f-ed\n", curTmp );  // 上传数据到上位机 
+			
+			PackSensorData(hexData, curTmp, SS, time_sec);
+			for(uint16_t i = 0; i < 10; i++)
+			{
+				// 等待发送缓冲区为空
+				while(USART_GetFlagStatus(USART1, USART_FLAG_TXE) == RESET);
+				
+				// 发送一个字节
+				USART_SendData(USART1, hexData[i]);
+			}
+			
+			
 			data_manage_flag=0;
+
+			
 		}
 
 		key_scan();
@@ -141,6 +196,7 @@ void timer3()//1ms中断1次
 		if(1000==TIM3_CNT){
 			TIM3_CNT=0; 
 			TIM3_CNT_big++;
+			time_sec++;
 		}
 
 		if(TIM3_CNT_big==3600)//一小时
@@ -155,12 +211,12 @@ void timer3()//1ms中断1次
 
 		if(TIM3_CNT%100==0)
 		{
-			//data_manage_flag=1;
+			data_manage_flag=1;
 			//oled_show_flag=1;
 		}
 		if(TIM3_CNT%200==0)
 		{
-			data_manage_flag=1;
+			//data_manage_flag=1;
 			oled_show_flag=1;
 		}
 		if(TIM3_CNT%500==0)
