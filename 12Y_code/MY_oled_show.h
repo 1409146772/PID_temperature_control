@@ -13,7 +13,7 @@ extern float SETSS;		// 目标湿度值
 extern int page ;
 extern char text[50];
 
-
+extern uint16_t select_object;
 
  void oled_show(void);
 #endif

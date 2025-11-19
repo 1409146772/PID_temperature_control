@@ -4,13 +4,15 @@
 void oled_show(void) { 
     if(page == 0)
     {
-        sprintf(text,"NOWTEMP:%.1f   ",curTmp);
+        sprintf(text,"NOWTEMP:%2.1f   ",curTmp);
         OLED_P8x16Str(0, 0,  text); 
-        sprintf(text,"SETTEMP:%.1f   ",setTmp);
+        if(select_object==0)sprintf(text,"SETTEMP:%2.1f <--",setTmp);
+        else sprintf(text,"SETTEMP:%2.1f    ",setTmp);
         OLED_P8x16Str(0, 2,  text); 
-        sprintf(text,"NOWHUM:%.1f    ",SS);
+        sprintf(text,"NOWHUM:%2.1f    ",SS);
         OLED_P8x16Str(0, 4,  text); 
-        sprintf(text,"SETHUM:%.1f   ",SETSS);
+        if(select_object==1)sprintf(text,"SETHUM:%2.1f  <--",SETSS);
+        else sprintf(text,"SETHUM:%2.1f     ",SETSS);
         OLED_P8x16Str(0, 6,  text);
     }
     else if(page == 1)

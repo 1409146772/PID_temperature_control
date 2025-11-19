@@ -11,23 +11,26 @@
 //===================================================================================
 u8 rxbuf[55] = {1, 9, 3, 4};  //串口中断接收数据BUFF
 
-realizePID rPID;               // PID参数
-realizeError rError;           // 误差参数
+realizePID rPID;                // PID参数
+realizeError rError;            // 误差参数
 
-float setTmp = 37.0;       // 目标温度值
-float curTmp = 0;              // 当前温度值
-float SS=0;				// 目标湿度值
-float SETSS = 50.0;		// 目标湿度值
+float setTmp = 37.0;       		// 目标温度值
+float curTmp = 0;               // 当前温度值
+float SS=0;						// 目标湿度值
+float SETSS = 50.0;				// 目标湿度值
 
-int TMP_PWM = 0;               // 加热温度的PWM值
-int MAX_TMP_PWM = 9999;        // 最大加热温度的PWM值
+int TMP_PWM = 0;               	// 加热温度的PWM值
+int MAX_TMP_PWM = 9999;        	// 最大加热温度的PWM值
 
-uint8_t flag_rev = 0;               // 串口中断接收标志位
-uint8_t flag_rev_num = 0;           // 接收数据计数
+uint8_t flag_rev = 0;           // 串口中断接收标志位
+uint8_t flag_rev_num = 0;       // 接收数据计数
+
 int page = 0;
 char text[50];
 
-
+char oled_show_flag = 0;
+char data_manage_flag = 0;
+uint16_t select_object = 0;
 
 //===================================================================================
 // 函数声明
@@ -40,11 +43,6 @@ void getPraVue(void);
 //===================================================================================
 // 主函数
 //===================================================================================
-
-uint64_t TIM3_CNT = 0;//0表示不显示 1表示显示
-char oled_show_flag = 0;
-char data_manage_flag = 0;
-uint16_t select_object = 0;
 int main(void)
 { 
 	NVIC_init();                       // 中断管理初始化
@@ -114,6 +112,7 @@ int main(void)
 //===================================================================================
 // 定时器中断处理函数
 //===================================================================================
+uint64_t TIM3_CNT = 0;
 void timer3()//1ms中断1次
 {	
 	
@@ -123,6 +122,12 @@ void timer3()//1ms中断1次
 		TIM3_CNT++;
 		if(1000==TIM3_CNT){
 			TIM3_CNT=0; 
+		}
+
+		if(TIM3_CNT%100==0)
+		{
+			//data_manage_flag=1;
+			//oled_show_flag=1;
 		}
 		if(TIM3_CNT%200==0)
 		{
