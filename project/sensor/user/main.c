@@ -22,8 +22,8 @@ float SETSS = 50.0;		// 目标湿度值
 int TMP_PWM = 0;               // 加热温度的PWM值
 int MAX_TMP_PWM = 9999;        // 最大加热温度的PWM值
 
-u8 flag_rev = 0;               // 串口中断接收标志位
-u8 flag_rev_num = 0;           // 接收数据计数
+uint8_t flag_rev = 0;               // 串口中断接收标志位
+uint8_t flag_rev_num = 0;           // 接收数据计数
 int page = 0;
 char text[50];
 
@@ -34,8 +34,6 @@ char text[50];
 //===================================================================================
 void timer3(void);
 void uart1(uint16_t Res);
-
-
 void getPID(void);
 void getPraVue(void);
 
@@ -131,30 +129,17 @@ void timer3()//1ms中断1次
 			data_manage_flag=1;
 			oled_show_flag=1;
 		}
+		if(TIM3_CNT%500==0)
+		{
+			// data_manage_flag=1;
+			// oled_show_flag=1;
+		}
 
 		Key_Tick();
 		
 	  	TIM_ClearITPendingBit(TIM3, TIM_IT_Update);  // 清除TIMx更新中断标志位 
 	}
 } 
-
-
-
-
-
-//===================================================================================
-// 获取命令参数函数
-//===================================================================================
-void getPraVue(){
-	int pra = rxbuf[3]-48;
-	//printf("pra is %d \n", pra);
-	switch(pra){
-		case 0: break;
-		case 1: getPID(); break;
-		case 2:  break;
-		case 3:  break;
-	}
-}
 
 //===================================================================================
 // 串口中断处理函数
@@ -168,163 +153,4 @@ void uart1(uint16_t Res)
 		//UART_WriteByte(HW_UART1,rxbuf[flag_rev_num-1]);
 		if(Res == 'e'){ flag_rev = 0; getPraVue(); }  // 收到e表示接收完一帧数据结束
 	}
-}
-
-//===================================================================================
-// 按键1中断服务函数
-//===================================================================================
-void extiB1(void) {      
-	SYSTICK_DelayMs(5);
-	if(PAin(12) == 1){
-		printf("zwczwc \n");
-		page++;
-		if(page>2)page=1;
-	}	
-}
-
-//===================================================================================
-// 按键2中断服务函数
-//===================================================================================
-void extiB2(void) { 			
-	SYSTICK_DelayMs(5);	
-	if(PAin(11) == 1)
-	{
-		page++;
-		if(page>2)page=1;
-		OLED_CLS();   // 清屏
-	}
-}
-
-//===================================================================================
-// 目标温度++
-//===================================================================================
-void extiB3(void) { 		
-	unsigned long cnt=0;	
-	SYSTICK_DelayMs(5);	
-	if(PAin(8) == 1){
-		if(page==1)
-		{
-			setTmp+=0.1;
-			while(PAin(8) == 1)
-			{
-				cnt++;
-				if(cnt>=999999)
-				{
-					cnt=859999;
-					setTmp+=0.1;
-					sprintf(text,"SETTEMP:%.1f",setTmp);
-					OLED_P8x16Str(0, 2,  text); 
-				}
-			}
-			sprintf(text,"SETTEMP:%.1f",setTmp);
-			OLED_P8x16Str(0, 2,  text); 
-		} 
-	}
-}
-
-//===================================================================================
-// 目标温度--
-//===================================================================================
-void extiB4(void) { 			
-	unsigned long cnt=0;
-	SYSTICK_DelayMs(5);	
-	if(PBin(15) == 1){
-		if(page==1)
-		{
-			setTmp-=0.1;
-			while(PBin(15) == 1)
-			{
-				cnt++;
-				if(cnt>=999999)
-				{
-					cnt=859999;
-					setTmp-=0.1;
-					sprintf(text,"SETTEMP:%.1f",setTmp);
-					OLED_P8x16Str(0, 2,  text); 
-				}
-			}
-			sprintf(text,"SETTEMP:%.1f",setTmp);
-			OLED_P8x16Str(0, 2,  text); 
-		}  
-	}
-}
-
-//===================================================================================
-// 字符串转数字函数
-//===================================================================================
-float getNum(u8 rb[]){
-	float data = 0;
-	int i;
-	for( i = 0; i < 8; i++){
-		if( i == 0 && rb[i] == '-' ) continue;
-		if(rb[i] != '.' && rb[i] != 121 && rb[i] != ','  ){
-			data = (data)*10 + rb[i]-48;
-		}else{
-			break;
-		}
-	}
-	if(rb[i] == '.'){ data = (data*10 + rb[i+1]-48)/10; }
-	if(rb[0] == '-'){ data = -1*data; }
-	return data;
-}
-
-//===================================================================================
-// 从字符串中得到PID参数
-//===================================================================================
-void getPID(){
-	u8 i = 0; flag_rev_num = 5;
-	u8 buf[15];
-	for(i =0; i < 15 && rxbuf[4] == '-'; i++){
-		buf[i] = 121; buf[i+1] = 121;  buf[i+2] = 121;
-		buf[i] = rxbuf[flag_rev_num]; flag_rev_num++;
-		//printf("%c", buf[i]);
-		if(rxbuf[flag_rev_num] == ','){ break;}
-	}
-	rPID.P = getNum(buf);
-
-	if( rxbuf[flag_rev_num++] == ',' ){
-			for(i =0; i < 15 ; i++){
-				buf[i] = 121;	buf[i+1] = 121;  buf[i+2] = 121;
-				buf[i] = rxbuf[flag_rev_num]; flag_rev_num++;
-				printf("%c", buf[i]);
-				if(rxbuf[flag_rev_num] == ','){ break;}
-			}
-	}
-	rPID.I = getNum(buf);
-	
-	if( rxbuf[flag_rev_num++] == ',' ){
-			for(i =0; i < 15 ; i++){
-				buf[i] = 121;	buf[i+1] = 121;  buf[i+2] = 121;
-				buf[i] = rxbuf[flag_rev_num]; flag_rev_num++;
-				printf("%c", buf[i]);
-				if(rxbuf[flag_rev_num] == ','){ break;}
-			}
-	}
-	rPID.D = getNum(buf);
-	
-		
-	if( rxbuf[flag_rev_num++] == ',' ){
-			for(i =0; i < 15 ; i++){
-				buf[i] = 121;	buf[i+1] = 121;  buf[i+2] = 121;
-				buf[i] = rxbuf[flag_rev_num]; flag_rev_num++;
-				printf("%c", buf[i]);
-				if(rxbuf[flag_rev_num] == ','){ break;}
-			}
-	}
-	setTmp = getNum(buf);
-	
-	if( rxbuf[flag_rev_num++] == ',' ){
-			for(i =0; i < 15 ; i++){
-				buf[i] = 121; buf[i+1] = 121; buf[i+2] = 121;
-				buf[i] = rxbuf[flag_rev_num]; flag_rev_num++;
-				//printf("%c", buf[i]);
-				if(rxbuf[flag_rev_num] == '-'){ break;}
-			}
-	}
-	rPID.PWMLIMITE = getNum(buf);
-	
-	printf("qh-1-%.1f,%.1f,%.1f,%.1f,%.1f-ed", rPID.P, rPID.I, rPID.D, setTmp, rPID.PWMLIMITE );
-	// OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, rPID.P, 1);
-	// OLED_P8x16Str(0,4," I:"); OLED_P8x16Num(32, 4, rPID.I, 1);
-	// OLED_P8x16Str(0,6," D:"); OLED_P8x16Num(32, 6, rPID.D, 1);
 }

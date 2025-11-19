@@ -22,6 +22,16 @@ extern int MAX_TMP_PWM;
 extern realizePID rPID;               // PID参数
 extern realizeError rError;           // 误差参数
 
+extern uint8_t rxbuf[55];
+
 void PidAndErrorInit(void);
 float PID_Realize( realizeError *error, realizePID *pid);
+
+//串口修改pid相关
+
+extern uint8_t flag_rev_num;
+
+void getPraVue(void);
+float getNum(u8 rb[]);
+void getPID(void);
 #endif
