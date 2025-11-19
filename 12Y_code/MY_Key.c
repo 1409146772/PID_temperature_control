@@ -63,12 +63,21 @@ void key_scan(void)
 	{
 		if (Key_Check(KEY_1, KEY_SINGLE))
 		{
-			if(select_object==0)LED_switch=!LED_switch;
-			if(select_object==1)control_state=!control_state;
-			if(control_state==1)
+			if(select_object==1)
 			{
-				if(select_object==2)fan_switch=!fan_switch;
-				else if (select_object==3)humidifier_switch=!humidifier_switch;
+				control_state=!control_state;
+			}
+			else if(select_object==0)
+			{
+				LED_switch=!LED_switch;
+			}
+			else if(select_object==2)
+			{
+				if(control_state==1)fan_switch=!fan_switch;
+			}
+			else if(select_object==3)
+			{
+				if(control_state==1)humidifier_switch=!humidifier_switch;
 			}
 		}
 		if (Key_Check(KEY_3, KEY_SINGLE))

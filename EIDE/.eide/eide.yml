@@ -62,6 +62,8 @@ virtualFolder:
         - path: ../12Y_code/MY_pid.h
         - path: ../12Y_code/MY_Key.h
         - path: ../12Y_code/MY_Key.c
+        - path: ../12Y_code/MY_uart.c
+        - path: ../12Y_code/MY_uart.h
       folders: []
     - name: ::CMSIS
       files: []
