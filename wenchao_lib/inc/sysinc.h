@@ -38,7 +38,7 @@
 #include "quaternion_fix.h"
 #include "hmc5883.h"
 #include "hmc5883+mpu6050+kalman.h"
-#include "pid.h"
+//#include "pid.h"
 #include "four_axis_aircraft.h"
 #include "iic_ssd1306.h"
 #include "common_filter.h"

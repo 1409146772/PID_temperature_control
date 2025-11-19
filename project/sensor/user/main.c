@@ -4,6 +4,7 @@
 #include "string.h"
 
 #include "my_oled_show.h"
+#include "my_pid.h"
 
 //===================================================================================
 // 全局变量定义
@@ -26,7 +27,6 @@ u8 flag_rev_num = 0;           // 接收数据计数
 int page = 1;
 char text[50];
 
-float TT;
 
 
 //===================================================================================
@@ -48,8 +48,7 @@ void getPraVue(void);
 // 主函数
 //===================================================================================
 
-char oled_show_flag = 0;//0表示不显示 1表示显示
-
+uint64_t TIM3_CNT = 0;//0表示不显示 1表示显示
 int main(void)
 { 
 	NVIC_init();                       // 中断管理初始化
@@ -59,37 +58,56 @@ int main(void)
 	UART_CallbackInstall(HW_UART1, uart1);          // 串口中断函数注册
 	
 	GPIO_QuickInit(HW_GPIOC, GPIO_Pin_13, GPIO_Mode_Out_PP); // 初始化LED连接的硬件接口
+	
 	PidAndErrorInit();  // PID和Error参数初始化
 	
+	//oled初始化
 	IIC_Init();      // IIC协议初始化 
 	OLED_Init();     // OLED屏幕初始化
 	SYSTICK_DelayMs(500);
 	OLED_CLS();      // 清屏
 
-
 	keyInit();          // 按键初始化
   
+	//DS18B20初始化
 	while( DS18B20_Init() ){ 
 		printf("未检测到温度传感器" ); 
 		SYSTICK_DelayMs(900); 
 	}  // 温度传感器初始化
 	printf("成功检测到温度传感器" );	
 	
+	//加热垫输出PWM
 	TIM_PWM_Init(TIM2, PWM_CH2, 1000, ENABLE);  // PWM初始化
 	TIM_SetCompare(TIM2, PWM_CH2, 0);           // 设置PWM占空比
 	
 	
-	TIM_ms_Init(TIM3, 1000, TIM_IT_Update, 2, ENABLE);	 // 定时器初始化
+	TIM_ms_Init(TIM3, 1, TIM_IT_Update, 2, ENABLE);	 // 定时器初始化
  	TIMER_CallbackInstall(HW_TIMER3, timer3);            // 定时器中断回调函数
 	
 	DHT11_GPIO_Init();
 	
 	while(1)
 	{
-		if(oled_show_flag==1)
+		if(TIM3_CNT%500==0)//0.5s刷新一次屏幕
 		{
 			oled_show();
-			oled_show_flag=0;
+
+			PCout(13) = !PCout(13);
+		}
+		if(TIM3_CNT%200==0)//0.2s处理一次数据
+		{
+			curTmp = (float)(DS18B20_Get_Temp())/10;     // 获取当前温度
+			rError.Current_Error = setTmp - curTmp;  // 获取当前误差
+			TMP_PWM = (int)PID_Realize( &rError, &rPID ); // 调用PID计算函数得到PWM
+			
+			if(TMP_PWM < 0){ TMP_PWM = 0; }
+			TIM_SetCompare(TIM2, PWM_CH2, TMP_PWM);   // 设置PWM值
+			
+			//获取当前湿度
+			DHT11_Read_Data();
+			SS = Get_humidity();
+
+			printf("qh-0-%.1f-ed\n", curTmp );  // 上传数据到上位机 
 		}
 
 	}
@@ -98,27 +116,16 @@ int main(void)
 //===================================================================================
 // 定时器中断处理函数
 //===================================================================================
-void timer3()
+void timer3()//10ms中断1次
 {	
-	if (TIM_GetITStatus(TIM3, TIM_IT_Update) != RESET){  // 判断TIM3中断发生标志
+	
+	if (TIM_GetITStatus(TIM3, TIM_IT_Update) != RESET)
+	{  // 判断TIM3中断发生标志
 		
-		  curTmp = (float)(DS18B20_Get_Temp())/10;     // 获取当前温度
-			rError.Current_Error = setTmp - curTmp;  // 获取当前误差
-			TMP_PWM = (int)PID_Realize( &rError, &rPID ); // 调用PID计算函数得到PWM
-			
-			if(TMP_PWM < 0){ TMP_PWM = 0; }
-			TIM_SetCompare(TIM2, PWM_CH2, TMP_PWM);   // 设置PWM值
-			
-			DHT11_Read_Data();
-			TT = Get_temperature();
-			SS = Get_humidity();
-
-			oled_show_flag=1;
-			
-			
-		  PCout(13) = !PCout(13);
-			//printf(" CURTMP = %.1f , PWM = %d  , curError = %.1f,  tarTMP = %.1f\n", curTmp, TMP_PWM , rError.Current_Error, targetTemp );
-			printf("qh-0-%.1f-ed\n", curTmp );  // 上传数据到上位机 
+		TIM3_CNT++;
+		if(1000==TIM3_CNT){
+			TIM3_CNT=0; 
+		}
 		
 	  	TIM_ClearITPendingBit(TIM3, TIM_IT_Update);  // 清除TIMx更新中断标志位 
 	}
@@ -138,19 +145,7 @@ void keyInit(void){
 	EXTI_CallbackInstall(EXTI_Pin_15, extiB4);
 }
 
-//===================================================================================
-// PID和Error参数初始化函数
-//===================================================================================
-void PidAndErrorInit(){
-	rPID.P = 4000;  
-	rPID.D = 500;  
-	rPID.I = 6; 
-	rPID.PWMLIMITE = MAX_TMP_PWM; 
-//	rPID.I_limit = 300;
-	rPID.I_limit = 600;
-	rError.Current_Error = setTmp - (float)(DS18B20_Get_Temp())/10;
-	rError.Last_Error = rError.Current_Error;
-}
+
 
 //===================================================================================
 // 获取命令参数函数
@@ -334,7 +329,7 @@ void getPID(){
 	rPID.PWMLIMITE = getNum(buf);
 	
 	printf("qh-1-%.1f,%.1f,%.1f,%.1f,%.1f-ed", rPID.P, rPID.I, rPID.D, setTmp, rPID.PWMLIMITE );
-	OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, rPID.P, 1);
-	OLED_P8x16Str(0,4," I:"); OLED_P8x16Num(32, 4, rPID.I, 1);
-	OLED_P8x16Str(0,6," D:"); OLED_P8x16Num(32, 6, rPID.D, 1);
+	// OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, rPID.P, 1);
+	// OLED_P8x16Str(0,4," I:"); OLED_P8x16Num(32, 4, rPID.I, 1);
+	// OLED_P8x16Str(0,6," D:"); OLED_P8x16Num(32, 6, rPID.D, 1);
 }
