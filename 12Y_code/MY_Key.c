@@ -1,7 +1,7 @@
 #include "stm32f10x.h"                  // Device header
 #include "MY_Key.h"
 #include "my_oled_show.h"
-
+#include "iic_ssd1306.h"
 #define KEY_PRESSED				1
 #define KEY_UNPRESSED			0
 
@@ -59,10 +59,31 @@ void key_scan(void)
 			select_object = !select_object;
 		}
 	}
+	else if(page==1)
+	{
+		if (Key_Check(KEY_1, KEY_SINGLE))
+		{
+			if(select_object==0)LED_switch=!LED_switch;
+			if(select_object==1)control_state=!control_state;
+			if(control_state==1)
+			{
+				if(select_object==2)fan_switch=!fan_switch;
+				else if (select_object==3)humidifier_switch=!humidifier_switch;
+			}
+		}
+		if (Key_Check(KEY_3, KEY_SINGLE))
+		{
+			select_object ++;
+			if(select_object>3)select_object=0;
+		}
+	}
+
 	if (Key_Check(KEY_4, KEY_SINGLE))
 	{
 		page++;
-		if(page>1)page=0;
+		OLED_CLS();                            // ÇåÆÁ²Ù×÷
+		select_object = 0;
+		if(page>2)page=0;
 	}
 }
 

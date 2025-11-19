@@ -31,7 +31,7 @@
   ..\..\wenchao_lib\inc\complemen_filter.h \
   ..\..\wenchao_lib\inc\quaternion_fix.h ..\..\wenchao_lib\inc\hmc5883.h \
   ..\..\wenchao_lib\inc\hmc5883+mpu6050+kalman.h \
-  ..\..\wenchao_lib\inc\pid.h ..\..\wenchao_lib\inc\four_axis_aircraft.h \
+  ..\..\wenchao_lib\inc\four_axis_aircraft.h \
   ..\..\wenchao_lib\inc\iic_ssd1306.h \
   ..\..\wenchao_lib\inc\common_filter.h \
   ..\..\wenchao_lib\inc\dac_0832_chip.h \
@@ -50,4 +50,5 @@
   ..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_pwr.h \
   ..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_rtc.h \
   ..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_sdio.h \
-  ..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h
+  ..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h \
+  ..\..\wenchao_lib\inc\pid.h

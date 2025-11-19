@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>STM32F10X_MD,USE_STDPERIPH_DRIVER</Define>
               <Undefine></Undefine>
-              <IncludePath>..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc;..\..\wenchao_lib\inc;..\..\core;..\..\12Y_code</IncludePath>
+              <IncludePath>..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc;..\..\wenchao_lib\inc;..\..\core;..\..\12Y_code;..\..\12Y_code</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -588,6 +588,41 @@
               <FileName>DHT11.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\12Y_code\DHT11.h</FilePath>
+            </File>
+            <File>
+              <FileName>MY_global_vars.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\12Y_code\MY_global_vars.c</FilePath>
+            </File>
+            <File>
+              <FileName>MY_Key.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\12Y_code\MY_Key.c</FilePath>
+            </File>
+            <File>
+              <FileName>MY_Key.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\12Y_code\MY_Key.h</FilePath>
+            </File>
+            <File>
+              <FileName>MY_oled_show.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\12Y_code\MY_oled_show.c</FilePath>
+            </File>
+            <File>
+              <FileName>MY_oled_show.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\12Y_code\MY_oled_show.h</FilePath>
+            </File>
+            <File>
+              <FileName>MY_pid.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\12Y_code\MY_pid.c</FilePath>
+            </File>
+            <File>
+              <FileName>MY_pid.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\12Y_code\MY_pid.h</FilePath>
             </File>
           </Files>
         </Group>

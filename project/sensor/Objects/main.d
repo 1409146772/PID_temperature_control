@@ -31,7 +31,7 @@
   ..\..\wenchao_lib\inc\complemen_filter.h \
   ..\..\wenchao_lib\inc\quaternion_fix.h ..\..\wenchao_lib\inc\hmc5883.h \
   ..\..\wenchao_lib\inc\hmc5883+mpu6050+kalman.h \
-  ..\..\wenchao_lib\inc\pid.h ..\..\wenchao_lib\inc\four_axis_aircraft.h \
+  ..\..\wenchao_lib\inc\four_axis_aircraft.h \
   ..\..\wenchao_lib\inc\iic_ssd1306.h \
   ..\..\wenchao_lib\inc\common_filter.h \
   ..\..\wenchao_lib\inc\dac_0832_chip.h \
@@ -51,6 +51,7 @@
   ..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_rtc.h \
   ..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_sdio.h \
   ..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h \
-  ..\..\wenchao_lib\inc\ds18b20.h ..\..\wenchao_lib\inc\PID_Realize.h \
-  ..\..\12Y_code\dht11.h \
-  D:\MCU\KeilMDK5_39\ARM\ARMCLANG\include\string.h
+  ..\..\wenchao_lib\inc\ds18b20.h ..\..\12Y_code\dht11.h \
+  D:\MCU\KeilMDK5_39\ARM\ARMCLANG\include\string.h \
+  ..\..\12Y_code\my_oled_show.h ..\..\wenchao_lib\inc\PID_Realize.h \
+  ..\..\12Y_code\my_pid.h ..\..\12Y_code\MY_Key.h
