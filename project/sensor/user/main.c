@@ -44,6 +44,8 @@ void getPraVue(void);
 //===================================================================================
 
 uint64_t TIM3_CNT = 0;//0表示不显示 1表示显示
+char oled_show_flag = 0;
+char data_manage_flag = 0;
 uint16_t select_object = 0;
 int main(void)
 { 
@@ -84,12 +86,13 @@ int main(void)
 	
 	while(1)
 	{
-		if(TIM3_CNT%200==0 )//0.2s刷新一次屏幕
+		if(oled_show_flag==1 )//0.2s刷新一次屏幕
 		{
 			oled_show();
 			//PCout(13) = !PCout(13);
+			oled_show_flag=0;
 		}
-		if(TIM3_CNT%200==0)//0.2s处理一次数据
+		if(data_manage_flag==1)//0.2s处理一次数据
 		{
 			curTmp = (float)(DS18B20_Get_Temp())/10;     // 获取当前温度
 			rError.Current_Error = setTmp - curTmp;  // 获取当前误差
@@ -103,6 +106,7 @@ int main(void)
 			SS = Get_humidity();
 
 			printf("qh-0-%.1f-ed\n", curTmp );  // 上传数据到上位机 
+			data_manage_flag=0;
 		}
 
 		key_scan();
@@ -121,6 +125,11 @@ void timer3()//1ms中断1次
 		TIM3_CNT++;
 		if(1000==TIM3_CNT){
 			TIM3_CNT=0; 
+		}
+		if(TIM3_CNT%200==0)
+		{
+			data_manage_flag=1;
+			oled_show_flag=1;
 		}
 
 		Key_Tick();
