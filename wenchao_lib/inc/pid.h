@@ -17,6 +17,19 @@
 
 #define PWM_BASE_F    2000
 
+typedef struct realizePID
+{ 
+  float P,I,D,I_limit, PWMLIMITE;
+}realizePID;
+
+  
+typedef struct realizeError
+{
+  float Current_Error;  //当前误差
+  float Last_Error;   //上次误差
+	float Accu_Error;  //累计误差
+}realizeError;
+
 typedef struct
 {		
 	  short pid_out_p;                       //外环比例系数
@@ -64,5 +77,6 @@ void PID_CASCADE_DATE_Init(PID_CASCADE_DATE *pid_date);
 void PID_Cascade(short target_val,short now_val,PID_CASCADE_DATE *pid_date);
 void PID_Out(short target_val,short now_val,PID_CASCADE_DATE *pid_date);
 void PID_In(short target_val,short now_val,PID_CASCADE_DATE *pid_date);
+float PID_Realize( realizeError *error, realizePID *pid);
 
 #endif

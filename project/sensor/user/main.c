@@ -1,142 +1,132 @@
 #include "sysinc.h"
 #include "ds18b20.h"
-#include "PID_Realize.h"
 #include "dht11.h"
 #include "string.h"
 
-u8 rxbuf[55]={1,9,3,4};  //´®¿ÚÖĞ¶Ï½ÓÊÕÊı¾İBUFF
+#include "my_oled_show.h"
 
-realizePID rPID;        //pid²ÎÊı
-realizeError rError;    //Îó²î²ÎÊı
+//===================================================================================
+// å…¨å±€å˜é‡å®šä¹‰
+//===================================================================================
+u8 rxbuf[55] = {1, 9, 3, 4};  //ä¸²å£ä¸­æ–­æ¥æ”¶æ•°æ®BUFF
 
-float targetTemp = 37.0;  //Ä¿±êÎÂ¶ÈÖµ
-float curTmp = 0;       //µ±Ç°ÎÂ¶ÈÖµ
-int TMP_PWM = 0;        //¿ØÖÆÎÂ¶ÈµÄPWMÊä³ö
-int MAX_TMP_PWM = 9999;        //¿ØÖÆÎÂ¶ÈµÄPWMÊä³ö
+realizePID rPID;               // PIDå‚æ•°
+realizeError rError;           // è¯¯å·®å‚æ•°
 
-u8 flag_rev = 0;         //´®¿ÚÖĞ¶Ï½ÓÊÕ±êÖ¾Î»
-u8 flag_rev_num = 0;   //´®¿ÚÊı¾İË÷Òı
-int page=1;
+float setTmp = 37.0;       // ç›®æ ‡æ¸©åº¦å€¼
+float curTmp = 0;              // å½“å‰æ¸©åº¦å€¼
+float SS=0;				// ç›®æ ‡æ¹¿åº¦å€¼
+float SETSS = 50.0;		// ç›®æ ‡æ¹¿åº¦å€¼
+
+int TMP_PWM = 0;               // åŠ çƒ­æ¸©åº¦çš„PWMå€¼
+int MAX_TMP_PWM = 9999;        // æœ€å¤§åŠ çƒ­æ¸©åº¦çš„PWMå€¼
+
+u8 flag_rev = 0;               // ä¸²å£ä¸­æ–­æ¥æ”¶æ ‡å¿—ä½
+u8 flag_rev_num = 0;           // æ¥æ”¶æ•°æ®è®¡æ•°
+int page = 1;
 char text[50];
 
+float TT;
+
+
+//===================================================================================
+// å‡½æ•°å£°æ˜
+//===================================================================================
 void timer3(void);
 void uart1(uint16_t Res);
-void extiB1(void);//¼õ°´¼ü´¦Àíº¯Êı
-void extiB2(void);//¼Ó°´¼ü´¦Àíº¯Êı
-void extiB3(void) ;//ÉèÖÃ°´¼ü´¦Àíº¯Êı
-void extiB4(void) ;
-void oledInit(void);  //oledÆÁÄ»³õÊ¼»¯º¯Êı
-void keyInit(void);   //°´¼ü³õÊ¼»¯º¯Êı
-void PidAndErrorInit(void); //PIDÓëError²ÎÊı³õÊ¼»¯º¯Êı
+void extiB1(void);             // æŒ‰é”®1ä¸­æ–­æœåŠ¡å‡½æ•°
+void extiB2(void);             // æŒ‰é”®2ä¸­æ–­æœåŠ¡å‡½æ•°
+void extiB3(void);             // è®¾ç½®æŒ‰é”®3ä¸­æ–­æœåŠ¡å‡½æ•°
+void extiB4(void);
+void oledInit(void);           // OLEDå±å¹•åˆå§‹åŒ–å‡½æ•°
+void keyInit(void);            // æŒ‰é”®åˆå§‹åŒ–å‡½æ•°
+void PidAndErrorInit(void);    // PIDå’ŒErrorå‚æ•°åˆå§‹åŒ–å‡½æ•°
 void getPID(void);
+void getPraVue(void);
 
-int main(void){ 
-	NVIC_init();                       //ÖĞ¶ÏÏòÁ¿³õÊ¼»¯
-	SYSTICK_DelayInit();	    	       //ÑÓÊ±º¯Êı³õÊ¼»¯	
+//===================================================================================
+// ä¸»å‡½æ•°
+//===================================================================================
+
+char oled_show_flag = 0;//0è¡¨ç¤ºä¸æ˜¾ç¤º 1è¡¨ç¤ºæ˜¾ç¤º
+
+int main(void)
+{ 
+	NVIC_init();                       // ä¸­æ–­ç®¡ç†åˆå§‹åŒ–
+	SYSTICK_DelayInit();	           // å®šæ—¶å™¨åˆå§‹åŒ–	
 	
-	UART_QuickInit(HW_UART1, 9600, 2, 2, ENABLE);   //´®¿Ú³õÊ¼»¯
-	UART_CallbackInstall(HW_UART1, uart1);          //´®¿ÚÖĞ¶Ïº¯Êı×¢²á
+	UART_QuickInit(HW_UART1, 9600, 2, 2, ENABLE);   // ä¸²å£åˆå§‹åŒ–
+	UART_CallbackInstall(HW_UART1, uart1);          // ä¸²å£ä¸­æ–­å‡½æ•°æ³¨å†Œ
 	
-	GPIO_QuickInit(HW_GPIOC, GPIO_Pin_13, GPIO_Mode_Out_PP);//³õÊ¼»¯ÓëLEDÁ¬½ÓµÄÓ²¼ş½Ó¿Ú
-	PidAndErrorInit();  //PIDÓëError²ÎÊı³õÊ¼»¯
-	oledInit();   //oledÆÁÄ»³õÊ¼»¯
-	keyInit();    //°´¼ü³õÊ¼»¯
+	GPIO_QuickInit(HW_GPIOC, GPIO_Pin_13, GPIO_Mode_Out_PP); // åˆå§‹åŒ–LEDè¿æ¥çš„ç¡¬ä»¶æ¥å£
+	PidAndErrorInit();  // PIDå’ŒErrorå‚æ•°åˆå§‹åŒ–
+	
+	IIC_Init();      // IICåè®®åˆå§‹åŒ– 
+	OLED_Init();     // OLEDå±å¹•åˆå§‹åŒ–
+	SYSTICK_DelayMs(500);
+	OLED_CLS();      // æ¸…å±
+
+
+	keyInit();          // æŒ‰é”®åˆå§‹åŒ–
   
-	while( DS18B20_Init() ){ printf("Î´¼ì²âµ½ÎÂ¶È´«¸ĞÆ÷" ); SYSTICK_DelayMs(900); }  //ÎÂ¶È´«¸ĞÆ÷³õÊ¼»¯
-	printf("³É¹¦¼ì²âµ½ÎÂ¶È´«¸ĞÆ÷" );	
+	while( DS18B20_Init() ){ 
+		printf("æœªæ£€æµ‹åˆ°æ¸©åº¦ä¼ æ„Ÿå™¨" ); 
+		SYSTICK_DelayMs(900); 
+	}  // æ¸©åº¦ä¼ æ„Ÿå™¨åˆå§‹åŒ–
+	printf("æˆåŠŸæ£€æµ‹åˆ°æ¸©åº¦ä¼ æ„Ÿå™¨" );	
 	
-	TIM_PWM_Init(TIM2, PWM_CH2, 1000, ENABLE);  //PWM³õÊ¼»¯
-	TIM_SetCompare(TIM2, PWM_CH2, 0);           //ÉèÖÃPWMÕ¼¿Õ±È
-	
-//	 // ³õÊ¼»¯ TIM4_CH3 (PB8)£¬110kHz PWM
-//    TIM_PWM_Init(TIM4, PWM_CH3, 110000, ENABLE);
-//    TIM_SetCompare(TIM4, PWM_CH3, 2000);
-// 1. Ê¹ÄÜ GPIOB Ê±ÖÓ
-//    RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB, ENABLE);
-
-//    // 2. ÅäÖÃ PB8 ÎªÍÆÍìÊä³ö
-//    GPIO_InitTypeDef GPIO_InitStruct;
-//    GPIO_InitStruct.GPIO_Pin = GPIO_Pin_8;
-//    GPIO_InitStruct.GPIO_Mode = GPIO_Mode_Out_PP;  // ÍÆÍìÊä³ö
-//    GPIO_InitStruct.GPIO_Speed = GPIO_Speed_50MHz; // ¸ßËÙÄ£Ê½
-//    GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-//    // 3. ÉèÖÃ PB8 Îª¸ßµçÆ½
-//    GPIO_SetBits(GPIOB, GPIO_Pin_8);
+	TIM_PWM_Init(TIM2, PWM_CH2, 1000, ENABLE);  // PWMåˆå§‹åŒ–
+	TIM_SetCompare(TIM2, PWM_CH2, 0);           // è®¾ç½®PWMå ç©ºæ¯”
 	
 	
-	TIM_ms_Init(TIM3, 1000, TIM_IT_Update,2, ENABLE);	 //¶¨Ê±Æ÷³õÊ¼»¯
- 	TIMER_CallbackInstall(HW_TIMER3, timer3);   //¶¨Ê±Æ÷ÖĞ¶Ï»Øµ÷º¯Êı
+	TIM_ms_Init(TIM3, 1000, TIM_IT_Update, 2, ENABLE);	 // å®šæ—¶å™¨åˆå§‹åŒ–
+ 	TIMER_CallbackInstall(HW_TIMER3, timer3);            // å®šæ—¶å™¨ä¸­æ–­å›è°ƒå‡½æ•°
 	
 	DHT11_GPIO_Init();
 	
-	while(1);   //¿ÕÑ­»·
+	while(1)
+	{
+		if(oled_show_flag==1)
+		{
+			oled_show();
+			oled_show_flag=0;
+		}
+
+	}
 }
 
-float TT,SS;
-float SETSS=50.0;
-//¶¨Ê±Æ÷´¦Àíº¯Êı
+//===================================================================================
+// å®šæ—¶å™¨ä¸­æ–­å¤„ç†å‡½æ•°
+//===================================================================================
 void timer3()
 {	
-	if (TIM_GetITStatus(TIM3, TIM_IT_Update) != RESET){  //¼ì²éTIM3¸üĞÂÖĞ¶Ï·¢ÉúÓë·ñ
+	if (TIM_GetITStatus(TIM3, TIM_IT_Update) != RESET){  // åˆ¤æ–­TIM3ä¸­æ–­å‘ç”Ÿæ ‡å¿—
 		
-		  curTmp = (float)(DS18B20_Get_Temp())/10;     //ÇóµÃµ±Ç°ÎÂ¶È
-			rError.Current_Error = targetTemp - curTmp;  //ÇóµÃµ±Ç°Îó²î
-			TMP_PWM = (int)PID_Realize( &rError, &rPID ); //¸ù¾İPID²ÎÊıÇóµÃÊä³öµÄPWM
-		
+		  curTmp = (float)(DS18B20_Get_Temp())/10;     // è·å–å½“å‰æ¸©åº¦
+			rError.Current_Error = setTmp - curTmp;  // è·å–å½“å‰è¯¯å·®
+			TMP_PWM = (int)PID_Realize( &rError, &rPID ); // è°ƒç”¨PIDè®¡ç®—å‡½æ•°å¾—åˆ°PWM
+			
 			if(TMP_PWM < 0){ TMP_PWM = 0; }
-			TIM_SetCompare(TIM2, PWM_CH2, TMP_PWM);   //ÉèÖÃPWMÖµ
+			TIM_SetCompare(TIM2, PWM_CH2, TMP_PWM);   // è®¾ç½®PWMå€¼
 			
 			DHT11_Read_Data();
-			TT=Get_temperature();
-			SS=Get_humidity();
-			if(page==1)
-			{
-				sprintf(text,"NOWTEMP:%.1f",curTmp);
-				OLED_P8x16Str(0, 0,  text); 
-				sprintf(text,"SETTEMP:%.1f",targetTemp);
-				OLED_P8x16Str(0, 2,  text); 
-				sprintf(text,"NOWHUM:%.1f",SS);
-				OLED_P8x16Str(0, 4,  text); 
-				sprintf(text,"SETHUM:%.1f%",SETSS);
-				OLED_P8x16Str(0, 6,  text);
-			}
-			else if(page==2)
-			{
-				sprintf(text,"TMP_PWM:%d    ",TMP_PWM);
-				OLED_P8x16Str(0, 0,  text);
-				sprintf(text,"P:%.1f%           ",rPID.P);
-				OLED_P8x16Str(0, 2,  text);
-				sprintf(text,"I:%.1f%           ",rPID.I);
-				OLED_P8x16Str(0, 4,  text);
-				sprintf(text,"D:%.1f%           ",rPID.D);
-				OLED_P8x16Str(0, 6,  text);
-			}
+			TT = Get_temperature();
+			SS = Get_humidity();
+
+			oled_show_flag=1;
 			
-		  PCout(13)= !PCout(13);
+			
+		  PCout(13) = !PCout(13);
 			//printf(" CURTMP = %.1f , PWM = %d  , curError = %.1f,  tarTMP = %.1f\n", curTmp, TMP_PWM , rError.Current_Error, targetTemp );
-			printf("qh-0-%.1f-ed\n", curTmp );  //·¢ËÍÊı¾İµ½ÉÏÎ»»ú 
+			printf("qh-0-%.1f-ed\n", curTmp );  // ä¸Šä¼ æ•°æ®åˆ°ä¸Šä½æœº 
 		
-	  	TIM_ClearITPendingBit(TIM3, TIM_IT_Update);  //Çå³ıTIMx¸üĞÂÖĞ¶Ï±êÖ¾ 
+	  	TIM_ClearITPendingBit(TIM3, TIM_IT_Update);  // æ¸…é™¤TIMxæ›´æ–°ä¸­æ–­æ ‡å¿—ä½ 
 	}
 } 
 
-
- //oledÆÁÄ»³õÊ¼»¯º¯Êı
-void oledInit(){
-	IIC_Init();  //IICĞ­Òé³õÊ¼»¯ 
-	OLED_Init();  //oledÆÁÄ»³õÊ¼»¯
-	SYSTICK_DelayMs(1000);
-	OLED_CLS();   //ÇåÆÁ
-//	OLED_P8x16Num(0, 0, curTmp, 1); OLED_P8x16Num(40, 0, targetTemp, 1);
-//	OLED_P8x16Str(80,0,"    ");
-//	OLED_P8x16Num(80, 0, TMP_PWM, 0);
-//	OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, rPID.P, 1);  //ÏÔÊ¾PÖµ
-//	OLED_P8x16Str(0,4," I:"); OLED_P8x16Num(32, 4, rPID.I, 1);  //ÏÔÊ¾IÖµ
-//	OLED_P8x16Str(0,6," D:"); OLED_P8x16Num(32, 6, rPID.D, 1);  //ÏÔÊ¾DÖµ
-}
-
-//°´¼ü³õÊ¼»¯º¯Êı
+//===================================================================================
+// æŒ‰é”®åˆå§‹åŒ–å‡½æ•°
+//===================================================================================
 void keyInit(void){
 	EXTI_QuickInit(HW_EXTIA, EXTI_Pin_8, 3, 3);   
 	EXTI_CallbackInstall(EXTI_Pin_8, extiB3);  
@@ -148,18 +138,24 @@ void keyInit(void){
 	EXTI_CallbackInstall(EXTI_Pin_15, extiB4);
 }
 
-//PIDÓëError²ÎÊı³õÊ¼»¯º¯Êı
+//===================================================================================
+// PIDå’ŒErrorå‚æ•°åˆå§‹åŒ–å‡½æ•°
+//===================================================================================
 void PidAndErrorInit(){
-	rPID.P = 4000;  rPID.D = 500;  rPID.I = 6; rPID.PWMLIMITE = MAX_TMP_PWM; 
+	rPID.P = 4000;  
+	rPID.D = 500;  
+	rPID.I = 6; 
+	rPID.PWMLIMITE = MAX_TMP_PWM; 
 //	rPID.I_limit = 300;
 	rPID.I_limit = 600;
-	rError.Current_Error = targetTemp - (float)(DS18B20_Get_Temp())/10;
+	rError.Current_Error = setTmp - (float)(DS18B20_Get_Temp())/10;
 	rError.Last_Error = rError.Current_Error;
 }
 
-
-//µÃµ½²ÎÊıÖ¸Áî·ÖÀà
-void  getPraVue(){
+//===================================================================================
+// è·å–å‘½ä»¤å‚æ•°å‡½æ•°
+//===================================================================================
+void getPraVue(){
 	int pra = rxbuf[3]-48;
 	//printf("pra is %d \n", pra);
 	switch(pra){
@@ -170,19 +166,23 @@ void  getPraVue(){
 	}
 }
 
-//´®¿ÚÖĞ¶Ïº¯Êı
+//===================================================================================
+// ä¸²å£ä¸­æ–­å¤„ç†å‡½æ•°
+//===================================================================================
 void uart1(uint16_t Res)
 {		
-	if(Res == 'q'){ flag_rev = 1; flag_rev_num = 0; }  //Èç¹û½ÓÊÕµ½q£¬Ôò¿ªÊ¼½ÓÊÕÊı¾İ
+	if(Res == 'q'){ flag_rev = 1; flag_rev_num = 0; }  // å¦‚æœæ”¶åˆ°qåˆ™å¼€å§‹æ¥æ”¶æ•°æ®
 	
 	if(flag_rev == 1 && flag_rev_num < 50 ){
-		rxbuf[flag_rev_num++] = Res;   //½ÓÊÕÊı¾İ
+		rxbuf[flag_rev_num++] = Res;   // å­˜å‚¨æ•°æ®
 		//UART_WriteByte(HW_UART1,rxbuf[flag_rev_num-1]);
-		if(Res == 'e'){ flag_rev = 0; getPraVue(); }  //½ÓÊÕµ½e£¬½áÊø½ÓÊÕÊı¾İ£¬Ò»Ö¡Êı¾İ½ÓÊÕÍê±Ï
+		if(Res == 'e'){ flag_rev = 0; getPraVue(); }  // æ”¶åˆ°eè¡¨ç¤ºæ¥æ”¶å®Œä¸€å¸§æ•°æ®ç»“æŸ
 	}
 }
 
-//ÉèÖÃ°´¼ü´¦Àíº¯Êı
+//===================================================================================
+// æŒ‰é”®1ä¸­æ–­æœåŠ¡å‡½æ•°
+//===================================================================================
 void extiB1(void) {      
 	SYSTICK_DelayMs(5);
 	if(PAin(12) == 1){
@@ -192,70 +192,76 @@ void extiB1(void) {
 	}	
 }
 
-//¼Ó°´¼ü´¦Àíº¯Êı
+//===================================================================================
+// æŒ‰é”®2ä¸­æ–­æœåŠ¡å‡½æ•°
+//===================================================================================
 void extiB2(void) { 			
 	SYSTICK_DelayMs(5);	
 	if(PAin(11) == 1)
 	{
 		page++;
 		if(page>2)page=1;
-		OLED_CLS();   //ÇåÆÁ
+		OLED_CLS();   // æ¸…å±
 	}
 }
 
-//Ä¿±êÎÂ¶È--
+//===================================================================================
+// ç›®æ ‡æ¸©åº¦++
+//===================================================================================
 void extiB3(void) { 		
-unsigned long cnt=0;	
+	unsigned long cnt=0;	
 	SYSTICK_DelayMs(5);	
 	if(PAin(8) == 1){
 		if(page==1)
 		{
-			targetTemp+=0.1;
+			setTmp+=0.1;
 			while(PAin(8) == 1)
 			{
 				cnt++;
 				if(cnt>=999999)
 				{
 					cnt=859999;
-					targetTemp+=0.1;
-					sprintf(text,"SETTEMP:%.1f",targetTemp);
+					setTmp+=0.1;
+					sprintf(text,"SETTEMP:%.1f",setTmp);
 					OLED_P8x16Str(0, 2,  text); 
 				}
 			}
-			sprintf(text,"SETTEMP:%.1f",targetTemp);
+			sprintf(text,"SETTEMP:%.1f",setTmp);
 			OLED_P8x16Str(0, 2,  text); 
 		} 
 	}
 }
 
-
-//Ä¿±êÎÂ¶È--
+//===================================================================================
+// ç›®æ ‡æ¸©åº¦--
+//===================================================================================
 void extiB4(void) { 			
 	unsigned long cnt=0;
 	SYSTICK_DelayMs(5);	
 	if(PBin(15) == 1){
 		if(page==1)
 		{
-			targetTemp-=0.1;
+			setTmp-=0.1;
 			while(PBin(15) == 1)
 			{
 				cnt++;
 				if(cnt>=999999)
 				{
 					cnt=859999;
-					targetTemp-=0.1;
-					sprintf(text,"SETTEMP:%.1f",targetTemp);
+					setTmp-=0.1;
+					sprintf(text,"SETTEMP:%.1f",setTmp);
 					OLED_P8x16Str(0, 2,  text); 
 				}
 			}
-			sprintf(text,"SETTEMP:%.1f",targetTemp);
+			sprintf(text,"SETTEMP:%.1f",setTmp);
 			OLED_P8x16Str(0, 2,  text); 
 		}  
 	}
 }
 
-
-//×Ö·û´®×ªÊı×Öº¯Êı
+//===================================================================================
+// å­—ç¬¦ä¸²è½¬æ•°å­—å‡½æ•°
+//===================================================================================
 float getNum(u8 rb[]){
 	float data = 0;
 	int i;
@@ -272,7 +278,9 @@ float getNum(u8 rb[]){
 	return data;
 }
 
-//×Ö·û´®ÖĞµÃµ½PIDº¯Êı
+//===================================================================================
+// ä»å­—ç¬¦ä¸²ä¸­å¾—åˆ°PIDå‚æ•°
+//===================================================================================
 void getPID(){
 	u8 i = 0; flag_rev_num = 5;
 	u8 buf[15];
@@ -313,7 +321,7 @@ void getPID(){
 				if(rxbuf[flag_rev_num] == ','){ break;}
 			}
 	}
-	targetTemp = getNum(buf);
+	setTmp = getNum(buf);
 	
 	if( rxbuf[flag_rev_num++] == ',' ){
 			for(i =0; i < 15 ; i++){
@@ -325,10 +333,8 @@ void getPID(){
 	}
 	rPID.PWMLIMITE = getNum(buf);
 	
-	printf("qh-1-%.1f,%.1f,%.1f,%.1f,%.1f-ed", rPID.P, rPID.I, rPID.D, targetTemp, rPID.PWMLIMITE );
+	printf("qh-1-%.1f,%.1f,%.1f,%.1f,%.1f-ed", rPID.P, rPID.I, rPID.D, setTmp, rPID.PWMLIMITE );
 	OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, rPID.P, 1);
 	OLED_P8x16Str(0,4," I:"); OLED_P8x16Num(32, 4, rPID.I, 1);
 	OLED_P8x16Str(0,6," D:"); OLED_P8x16Num(32, 6, rPID.D, 1);
 }
-
-

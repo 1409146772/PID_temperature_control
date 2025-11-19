@@ -2,7 +2,7 @@ version: "4.1"
 name: exm
 type: ARM
 deviceName: null
-packDir: null
+packDir: .pack/Keil/STM32F1xx_DFP.2.3.0
 srcDirs: []
 virtualFolder:
   name: <virtual_root>
@@ -57,6 +57,8 @@ virtualFolder:
       files:
         - path: ../12Y_code/DHT11.c
         - path: ../12Y_code/DHT11.h
+        - path: ../12Y_code/MY_oled_show.c
+        - path: ../12Y_code/MY_oled_show.h
       folders: []
     - name: ::CMSIS
       files: []
@@ -78,6 +80,7 @@ targets:
         - STM32F10X_MD
         - USE_STDPERIPH_DRIVER
       incList:
+        - .
         - ../STM32F10x_StdPeriph_Lib_V3.5.0/Libraries/STM32F10x_StdPeriph_Driver/inc
         - ../wenchao_lib/inc
         - ../core
@@ -85,6 +88,7 @@ targets:
         - .cmsis/include
         - ../project/sensor/RTE/Device/STM32F103C8
         - ../project/sensor/RTE/_exm
+        - ../STM32F10x_StdPeriph_Lib_V3.5.0/Libraries/CMSIS/CM3/DeviceSupport/ST/STM32F10x
       libList: []
     excludeList: []
     toolchain: AC6
@@ -199,9 +203,19 @@ targets:
         baseAddr: ""
         bin: ""
         cpuInfo:
-          cpuName: "null"
-          vendor: "null"
+          cpuName: STM32F103C8
+          vendor: ST
         otherCmds: ""
         proType: 1
         speed: 8000
+      STLink:
+        address: "0x8000000"
+        bin: ""
+        elFile: None
+        optionBytes: .eide/exm.st.option.bytes.ini
+        otherCmds: ""
+        proType: SWD
+        resetMode: default
+        runAfterProgram: true
+        speed: 4000
     uploader: JLink

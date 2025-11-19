@@ -1,31 +1,1473 @@
-
-T16B0 000:060 SEGGER J-Link V4.80g Log File (0001ms, 0027ms total)
-T16B0 000:060 DLL Compiled: Feb 13 2014 20:50:02 (0001ms, 0027ms total)
-T16B0 000:060 Logging started @ 2017-08-14 11:43 (0001ms, 0027ms total)
-T16B0 000:061 JLINK_SetWarnOutHandler(...) (0000ms, 0027ms total)
-T16B0 000:061 JLINK_OpenEx(...)
-Firmware: J-Link ARM-OB STM32 compiled Aug 22 2012 19:52:04
-Hardware: V7.00
-S/N: 20090928
-Feature(s): RDI,FlashDL,FlashBP,JFlash,GDBFull  returns O.K. (0022ms, 0049ms total)
-T16B0 000:083 JLINK_SetErrorOutHandler(...) (0000ms, 0049ms total)
-T16B0 000:083 JLINK_ExecCommand("ProjectFile = "E:\四轴\stm32\例程zhangwenchao\project\3.uart实验\JLinkSettings.ini"", ...)  returns 0x00 (0001ms, 0050ms total)
-T16B0 000:089 JLINK_ExecCommand("Device = STM32F103C8", ...)Device "STM32F103C8" selected (64 KB flash, 20 KB RAM).  returns 0x00 (0006ms, 0056ms total)
-T16B0 000:096 JLINK_ExecCommand("DisableConnectionTimeout", ...)  returns 0x01 (0000ms, 0057ms total)
-T16B0 000:096 JLINK_GetHardwareVersion()  returns 0x11170 (0000ms, 0057ms total)
-T16B0 000:096 JLINK_GetDLLVersion()  returns 48007 (0000ms, 0057ms total)
-T16B0 000:096 JLINK_GetFirmwareString(...) (0000ms, 0057ms total)
-T16B0 000:107 JLINK_GetDLLVersion()  returns 48007 (0000ms, 0057ms total)
-T16B0 000:107 JLINK_GetCompileDateTime() (0001ms, 0058ms total)
-T16B0 000:111 JLINK_GetFirmwareString(...) (0000ms, 0058ms total)
-T16B0 000:116 JLINK_GetHardwareVersion()  returns 0x11170 (0000ms, 0059ms total)
-T16B0 000:132 JLINK_TIF_Select(JLINKARM_TIF_JTAG)  returns 0x00 (1278ms, 1337ms total)
-T16B0 001:412 JLINK_SetSpeed(2000) (0001ms, 1338ms total)
-T16B0 001:413 JLINK_GetIdData(...) >0x108 TIF>Found SWD-DP with ID 0x2BA01477 >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x21 TIF> >0x108 TIF>Found SWD-DP with ID 0x2BA01477 >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF>
- >0x21 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x28 TIF> >0x0D TIF> >0x21 TIF> >0x0D TIF> >0x21 TIF>Found Cortex-M4 r0p1, Little endian.Identified core does not match configuration. (Found: Cortex-M4, Configured: Cortex-M3) -- CPU_WriteMem(4 bytes @ 0xE0002000) -- CPU_ReadMem(4 bytes @ 0xE000EDF0)
- -- CPU_ReadMem(4 bytes @ 0xE0002000)FPUnit: 6 code (BP) slots and 2 literal slots -- CPU_ReadMem(4 bytes @ 0xE000EDFC) -- CPU_ReadMem(4 bytes @ 0xE0001000) -- CPU_WriteMem(4 bytes @ 0xE0001000) -- CPU_ReadMem(4 bytes @ 0xE00FF010)TPIU fitted. -- CPU_ReadMem(4 bytes @ 0xE00FF014)ETM fitted. -- CPU_ReadMem(4 bytes @ 0xE00FF018) >0x0D TIF> >0x21 TIF> ScanLen=4 NumDevices=1 aId[0]=0x2BA01477 aIrRead[0]=0 aScanLen[0]=0 aScanRead[0]=0 (0104ms, 1442ms total)
-T16B0 001:517 JLINK_JTAG_GetDeviceID(DeviceIndex = 0)  returns 0x00 (0000ms, 1442ms total)
-T16B0 001:517 JLINK_JTAG_GetDeviceInfo(DeviceIndex = 0)  returns 0x00 (0000ms, 1442ms total)
-T16B0 002:601 JLINK_Close() (0004ms, 1446ms total)
-T16B0 002:601  (0004ms, 1446ms total)
-T16B0 002:601 Closed (0004ms, 1446ms total)
+T1338 000:257.671   SEGGER J-Link V8.86 Log File
+T1338 000:258.283   DLL Compiled: Nov 12 2025 12:19:42
+T1338 000:258.320   Logging started @ 2025-11-19 03:49
+T1338 000:258.347   Process: D:\MCU\KeilMDK5_39\UV4\UV4.exe
+T1338 000:258.859 - 258.377ms 
+T1338 000:259.050 JLINK_SetWarnOutHandler(...)
+T1338 000:259.081 - 0.171ms 
+T1338 000:259.116 JLINK_OpenEx(...)
+T1338 000:267.544   Firmware: J-Link ARM-OB STM32 compiled Aug 22 2012 19:52:04
+T1338 000:268.437   Firmware: J-Link ARM-OB STM32 compiled Aug 22 2012 19:52:04
+T1338 000:270.221   Hardware: V7.00
+T1338 000:270.280   S/N: 20090928
+T1338 000:270.320   OEM: SEGGER
+T1338 000:270.360   Feature(s): JFlash, RDI, GDB, FlashDL, FlashBP
+T1338 000:270.967   Bootloader: (FW returned invalid version)
+T1338 000:271.730   TELNET listener socket opened on port 19021
+T1338 000:272.086   WEBSRV WEBSRV_Init(): Starting webserver thread(s)
+T1338 000:272.323   WEBSRV Webserver running on local port 19080
+T1338 000:272.616   Looking for J-Link GUI Server exe at: D:\MCU\KeilMDK5_39\ARM\Segger\JLinkGUIServer.exe
+T1338 000:273.059   Looking for J-Link GUI Server exe at: C:\Program Files\SEGGER\JLink_V886\JLinkGUIServer.exe
+T1338 000:273.355   Forking J-Link GUI Server: C:\Program Files\SEGGER\JLink_V886\JLinkGUIServer.exe
+T1338 000:585.926   Failed to connect to J-Link GUI Server.
+T1338 000:586.162 - 326.851ms returns "O.K."
+T1338 000:586.211 JLINK_GetEmuCaps()
+T1338 000:586.235 - 0.020ms returns 0x88EA5833
+T1338 000:586.262 JLINK_TIF_GetAvailable(...)
+T1338 000:586.438 - 0.175ms 
+T1338 000:586.480 JLINK_SetErrorOutHandler(...)
+T1338 000:586.507 - 0.026ms 
+T1338 000:586.853 JLINK_ExecCommand("ProjectFile = "D:\项目\PID温控\project\sensor\JLinkSettings.ini"", ...). 
+T1338 000:624.648   XML file found at: C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Nations-JLinkDevices.xml
+T1338 000:625.634   C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Nations-JLinkDevices.xml evaluated successfully.
+T1338 000:625.666     Device entry modified: N32G452CB
+T1338 000:625.827       ChipInfo:
+T1338 000:625.862         WorkRAMSize:     0x00014000
+T1338 000:625.891       FlashBankInfo:
+T1338 000:625.919         Name:            Internal Flash
+T1338 000:625.947         BaseAddr:        0x08000000
+T1338 000:626.284         AlwaysPresent:   1
+T1338 000:626.454         LoaderInfo:
+T1338 000:626.495           Name:            Internal_Flash
+T1338 000:626.535           MaxSize:         0x00020000
+T1338 000:626.575           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_128K.FLM
+T1338 000:626.615           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:626.658     Device entry modified: N32G452MB
+T1338 000:626.680       ChipInfo:
+T1338 000:626.708         WorkRAMSize:     0x00014000
+T1338 000:626.740       FlashBankInfo:
+T1338 000:626.779         Name:            Internal Flash
+T1338 000:626.817         BaseAddr:        0x08000000
+T1338 000:627.175         AlwaysPresent:   1
+T1338 000:627.208         LoaderInfo:
+T1338 000:627.237           Name:            Internal_Flash
+T1338 000:627.264           MaxSize:         0x00020000
+T1338 000:627.293           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_128K.FLM
+T1338 000:627.321           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:627.351     Device entry modified: N32G452RB
+T1338 000:627.376       ChipInfo:
+T1338 000:627.404         WorkRAMSize:     0x00014000
+T1338 000:627.432       FlashBankInfo:
+T1338 000:627.459         Name:            Internal Flash
+T1338 000:627.487         BaseAddr:        0x08000000
+T1338 000:627.757         AlwaysPresent:   1
+T1338 000:627.789         LoaderInfo:
+T1338 000:627.817           Name:            Internal_Flash
+T1338 000:627.845           MaxSize:         0x00020000
+T1338 000:627.873           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_128K.FLM
+T1338 000:627.901           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:627.983     Device entry created:  N32G452VB
+T1338 000:628.003       ChipInfo:
+T1338 000:628.031         Vendor:          Nationstech
+T1338 000:628.058         Name:            N32G452VB
+T1338 000:628.087         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:628.115         WorkRAMAddr:     0x20000000
+T1338 000:628.143         WorkRAMSize:     0x00014000
+T1338 000:628.170       FlashBankInfo:
+T1338 000:628.198         Name:            Internal Flash
+T1338 000:628.225         BaseAddr:        0x08000000
+T1338 000:628.492         AlwaysPresent:   1
+T1338 000:628.524         LoaderInfo:
+T1338 000:628.552           Name:            Internal_Flash
+T1338 000:628.579           MaxSize:         0x00020000
+T1338 000:628.608           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_128K.FLM
+T1338 000:628.635           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:628.845     Device entry modified: N32G452CC
+T1338 000:628.886       ChipInfo:
+T1338 000:628.927         WorkRAMSize:     0x00024000
+T1338 000:628.962       FlashBankInfo:
+T1338 000:628.994         Name:            Internal Flash
+T1338 000:629.023         BaseAddr:        0x08000000
+T1338 000:629.319         AlwaysPresent:   1
+T1338 000:629.352         LoaderInfo:
+T1338 000:629.380           Name:            Internal_Flash
+T1338 000:629.408           MaxSize:         0x00040000
+T1338 000:629.436           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:629.464           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:629.494     Device entry modified: N32G452MC
+T1338 000:629.515       ChipInfo:
+T1338 000:629.543         WorkRAMSize:     0x00024000
+T1338 000:629.571       FlashBankInfo:
+T1338 000:629.599         Name:            Internal Flash
+T1338 000:629.627         BaseAddr:        0x08000000
+T1338 000:629.925         AlwaysPresent:   1
+T1338 000:629.969         LoaderInfo:
+T1338 000:630.008           Name:            Internal_Flash
+T1338 000:630.047           MaxSize:         0x00040000
+T1338 000:630.086           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:630.124           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:630.166     Device entry modified: N32G452QC
+T1338 000:630.196       ChipInfo:
+T1338 000:630.235         WorkRAMSize:     0x00024000
+T1338 000:630.274       FlashBankInfo:
+T1338 000:630.312         Name:            Internal Flash
+T1338 000:630.351         BaseAddr:        0x08000000
+T1338 000:630.784         AlwaysPresent:   1
+T1338 000:630.828         LoaderInfo:
+T1338 000:630.867           Name:            Internal_Flash
+T1338 000:630.905           MaxSize:         0x00040000
+T1338 000:630.945           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:630.984           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:631.029     Device entry modified: N32G452RC
+T1338 000:631.059       ChipInfo:
+T1338 000:631.098         WorkRAMSize:     0x00024000
+T1338 000:631.141       FlashBankInfo:
+T1338 000:631.180         Name:            Internal Flash
+T1338 000:631.219         BaseAddr:        0x08000000
+T1338 000:631.658         AlwaysPresent:   1
+T1338 000:631.701         LoaderInfo:
+T1338 000:631.740           Name:            Internal_Flash
+T1338 000:631.783           MaxSize:         0x00040000
+T1338 000:631.824           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:631.862           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:631.903     Device entry modified: N32G452VC
+T1338 000:631.933       ChipInfo:
+T1338 000:631.975         WorkRAMSize:     0x00024000
+T1338 000:632.013       FlashBankInfo:
+T1338 000:632.052         Name:            Internal Flash
+T1338 000:632.096         BaseAddr:        0x08000000
+T1338 000:632.508         AlwaysPresent:   1
+T1338 000:632.562         LoaderInfo:
+T1338 000:632.601           Name:            Internal_Flash
+T1338 000:632.639           MaxSize:         0x00040000
+T1338 000:632.679           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:632.719           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:632.760     Device entry modified: N32G452CE
+T1338 000:632.790       ChipInfo:
+T1338 000:632.833         WorkRAMSize:     0x00024000
+T1338 000:632.872       FlashBankInfo:
+T1338 000:632.912         Name:            Internal Flash
+T1338 000:632.957         BaseAddr:        0x08000000
+T1338 000:633.361         AlwaysPresent:   1
+T1338 000:633.394         LoaderInfo:
+T1338 000:633.422           Name:            Internal_Flash
+T1338 000:633.456           MaxSize:         0x00080000
+T1338 000:633.485           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:633.513           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:633.543     Device entry modified: N32G452ME
+T1338 000:633.564       ChipInfo:
+T1338 000:633.593         WorkRAMSize:     0x00024000
+T1338 000:633.625       FlashBankInfo:
+T1338 000:633.652         Name:            Internal Flash
+T1338 000:633.680         BaseAddr:        0x08000000
+T1338 000:633.976         AlwaysPresent:   1
+T1338 000:634.009         LoaderInfo:
+T1338 000:634.036           Name:            Internal_Flash
+T1338 000:634.064           MaxSize:         0x00080000
+T1338 000:634.093           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:634.121           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:634.150     Device entry modified: N32G452QE
+T1338 000:634.171       ChipInfo:
+T1338 000:634.199         WorkRAMSize:     0x00024000
+T1338 000:634.226       FlashBankInfo:
+T1338 000:634.254         Name:            Internal Flash
+T1338 000:634.282         BaseAddr:        0x08000000
+T1338 000:634.557         AlwaysPresent:   1
+T1338 000:634.589         LoaderInfo:
+T1338 000:634.617           Name:            Internal_Flash
+T1338 000:634.644           MaxSize:         0x00080000
+T1338 000:634.678           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:634.706           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:634.736     Device entry modified: N32G452RE
+T1338 000:634.757       ChipInfo:
+T1338 000:634.795         WorkRAMSize:     0x00024000
+T1338 000:634.834       FlashBankInfo:
+T1338 000:634.873         Name:            Internal Flash
+T1338 000:634.913         BaseAddr:        0x08000000
+T1338 000:635.323         AlwaysPresent:   1
+T1338 000:635.367         LoaderInfo:
+T1338 000:635.406           Name:            Internal_Flash
+T1338 000:635.445           MaxSize:         0x00080000
+T1338 000:635.485           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:635.524           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:635.566     Device entry modified: N32G452VE
+T1338 000:635.595       ChipInfo:
+T1338 000:635.634         WorkRAMSize:     0x00024000
+T1338 000:635.673       FlashBankInfo:
+T1338 000:635.711         Name:            Internal Flash
+T1338 000:635.749         BaseAddr:        0x08000000
+T1338 000:636.013         AlwaysPresent:   1
+T1338 000:636.044         LoaderInfo:
+T1338 000:636.086           Name:            Internal_Flash
+T1338 000:636.124           MaxSize:         0x00080000
+T1338 000:636.163           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:636.201           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:636.240     Device entry modified: N32G455CB
+T1338 000:636.261       ChipInfo:
+T1338 000:636.288         WorkRAMSize:     0x00014000
+T1338 000:636.316       FlashBankInfo:
+T1338 000:636.346         Name:            Internal Flash
+T1338 000:636.374         BaseAddr:        0x08000000
+T1338 000:636.635         AlwaysPresent:   1
+T1338 000:636.667         LoaderInfo:
+T1338 000:636.695           Name:            Internal_Flash
+T1338 000:636.722           MaxSize:         0x00020000
+T1338 000:636.750           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_128K.FLM
+T1338 000:636.778           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:636.808     Device entry modified: N32G455MB
+T1338 000:636.828       ChipInfo:
+T1338 000:636.856         WorkRAMSize:     0x00014000
+T1338 000:636.883       FlashBankInfo:
+T1338 000:636.910         Name:            Internal Flash
+T1338 000:636.938         BaseAddr:        0x08000000
+T1338 000:637.186         AlwaysPresent:   1
+T1338 000:637.218         LoaderInfo:
+T1338 000:637.245           Name:            Internal_Flash
+T1338 000:637.273           MaxSize:         0x00020000
+T1338 000:637.301           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_128K.FLM
+T1338 000:637.329           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:637.359     Device entry modified: N32G455RB
+T1338 000:637.380       ChipInfo:
+T1338 000:637.407         WorkRAMSize:     0x00014000
+T1338 000:637.434       FlashBankInfo:
+T1338 000:637.462         Name:            Internal Flash
+T1338 000:637.489         BaseAddr:        0x08000000
+T1338 000:637.735         AlwaysPresent:   1
+T1338 000:637.766         LoaderInfo:
+T1338 000:637.794           Name:            Internal_Flash
+T1338 000:637.821           MaxSize:         0x00020000
+T1338 000:637.849           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_128K.FLM
+T1338 000:637.877           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:637.907     Device entry modified: N32G455VB
+T1338 000:637.927       ChipInfo:
+T1338 000:637.955         WorkRAMSize:     0x00014000
+T1338 000:637.982       FlashBankInfo:
+T1338 000:638.009         Name:            Internal Flash
+T1338 000:638.037         BaseAddr:        0x08000000
+T1338 000:638.292         AlwaysPresent:   1
+T1338 000:638.323         LoaderInfo:
+T1338 000:638.351           Name:            Internal_Flash
+T1338 000:638.379           MaxSize:         0x00020000
+T1338 000:638.407           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_128K.FLM
+T1338 000:638.435           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:638.464     Device entry modified: N32G455CC
+T1338 000:638.484       ChipInfo:
+T1338 000:638.512         WorkRAMSize:     0x00024000
+T1338 000:638.539       FlashBankInfo:
+T1338 000:638.567         Name:            Internal Flash
+T1338 000:638.594         BaseAddr:        0x08000000
+T1338 000:638.915         AlwaysPresent:   1
+T1338 000:638.957         LoaderInfo:
+T1338 000:638.993           Name:            Internal_Flash
+T1338 000:639.030           MaxSize:         0x00040000
+T1338 000:639.068           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:639.105           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:639.144     Device entry modified: N32G455MC
+T1338 000:639.177       ChipInfo:
+T1338 000:639.216         WorkRAMSize:     0x00024000
+T1338 000:639.253       FlashBankInfo:
+T1338 000:639.296         Name:            Internal Flash
+T1338 000:639.329         BaseAddr:        0x08000000
+T1338 000:639.612         AlwaysPresent:   1
+T1338 000:639.643         LoaderInfo:
+T1338 000:639.671           Name:            Internal_Flash
+T1338 000:639.698           MaxSize:         0x00040000
+T1338 000:639.727           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:639.754           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:639.784     Device entry modified: N32G455RC
+T1338 000:639.855       ChipInfo:
+T1338 000:639.892         WorkRAMSize:     0x00024000
+T1338 000:639.929       FlashBankInfo:
+T1338 000:639.966         Name:            Internal Flash
+T1338 000:640.003         BaseAddr:        0x08000000
+T1338 000:640.346         AlwaysPresent:   1
+T1338 000:640.378         LoaderInfo:
+T1338 000:640.406           Name:            Internal_Flash
+T1338 000:640.443           MaxSize:         0x00040000
+T1338 000:640.476           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:640.510           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:640.542     Device entry modified: N32G455VC
+T1338 000:640.564       ChipInfo:
+T1338 000:640.591         WorkRAMSize:     0x00024000
+T1338 000:640.618       FlashBankInfo:
+T1338 000:640.645         Name:            Internal Flash
+T1338 000:640.673         BaseAddr:        0x08000000
+T1338 000:641.027         AlwaysPresent:   1
+T1338 000:641.073         LoaderInfo:
+T1338 000:641.110           Name:            Internal_Flash
+T1338 000:641.148           MaxSize:         0x00040000
+T1338 000:641.186           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:641.224           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:641.265     Device entry modified: N32G455CE
+T1338 000:641.294       ChipInfo:
+T1338 000:641.331         WorkRAMSize:     0x00024000
+T1338 000:641.369       FlashBankInfo:
+T1338 000:641.406         Name:            Internal Flash
+T1338 000:641.444         BaseAddr:        0x08000000
+T1338 000:641.832         AlwaysPresent:   1
+T1338 000:641.875         LoaderInfo:
+T1338 000:641.912           Name:            Internal_Flash
+T1338 000:641.949           MaxSize:         0x00080000
+T1338 000:641.989           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:642.027           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:642.068     Device entry modified: N32G455ME
+T1338 000:642.098       ChipInfo:
+T1338 000:642.137         WorkRAMSize:     0x00024000
+T1338 000:642.165       FlashBankInfo:
+T1338 000:642.192         Name:            Internal Flash
+T1338 000:642.220         BaseAddr:        0x08000000
+T1338 000:642.491         AlwaysPresent:   1
+T1338 000:642.522         LoaderInfo:
+T1338 000:642.550           Name:            Internal_Flash
+T1338 000:642.577           MaxSize:         0x00080000
+T1338 000:642.605           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:642.633           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:642.663     Device entry modified: N32G455RE
+T1338 000:642.683       ChipInfo:
+T1338 000:642.710         WorkRAMSize:     0x00024000
+T1338 000:642.738       FlashBankInfo:
+T1338 000:642.765         Name:            Internal Flash
+T1338 000:642.792         BaseAddr:        0x08000000
+T1338 000:643.043         AlwaysPresent:   1
+T1338 000:643.077         LoaderInfo:
+T1338 000:643.104           Name:            Internal_Flash
+T1338 000:643.131           MaxSize:         0x00080000
+T1338 000:643.159           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:643.187           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:643.217     Device entry modified: N32G455VE
+T1338 000:643.237       ChipInfo:
+T1338 000:643.264         WorkRAMSize:     0x00024000
+T1338 000:643.291       FlashBankInfo:
+T1338 000:643.318         Name:            Internal Flash
+T1338 000:643.347         BaseAddr:        0x08000000
+T1338 000:643.637         AlwaysPresent:   1
+T1338 000:643.668         LoaderInfo:
+T1338 000:643.695           Name:            Internal_Flash
+T1338 000:643.722           MaxSize:         0x00080000
+T1338 000:643.750           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:643.781           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:643.812     Device entry modified: N32G457MC
+T1338 000:643.832       ChipInfo:
+T1338 000:643.859         WorkRAMSize:     0x00024000
+T1338 000:643.887       FlashBankInfo:
+T1338 000:643.914         Name:            Internal Flash
+T1338 000:643.941         BaseAddr:        0x08000000
+T1338 000:644.188         AlwaysPresent:   1
+T1338 000:644.218         LoaderInfo:
+T1338 000:644.246           Name:            Internal_Flash
+T1338 000:644.273           MaxSize:         0x00040000
+T1338 000:644.301           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:644.329           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:644.358     Device entry modified: N32G457RC
+T1338 000:644.379       ChipInfo:
+T1338 000:644.406         WorkRAMSize:     0x00024000
+T1338 000:644.433       FlashBankInfo:
+T1338 000:644.463         Name:            Internal Flash
+T1338 000:644.490         BaseAddr:        0x08000000
+T1338 000:644.742         AlwaysPresent:   1
+T1338 000:644.773         LoaderInfo:
+T1338 000:644.800           Name:            Internal_Flash
+T1338 000:644.827           MaxSize:         0x00040000
+T1338 000:644.856           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:644.883           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:644.912     Device entry modified: N32G457VC
+T1338 000:644.933       ChipInfo:
+T1338 000:644.960         WorkRAMSize:     0x00024000
+T1338 000:644.987       FlashBankInfo:
+T1338 000:645.015         Name:            Internal Flash
+T1338 000:645.052         BaseAddr:        0x08000000
+T1338 000:645.435         AlwaysPresent:   1
+T1338 000:645.478         LoaderInfo:
+T1338 000:645.511           Name:            Internal_Flash
+T1338 000:645.539           MaxSize:         0x00040000
+T1338 000:645.567           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_256K.FLM
+T1338 000:645.595           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:645.630     Device entry modified: N32G457ME
+T1338 000:645.651       ChipInfo:
+T1338 000:645.679         WorkRAMSize:     0x00024000
+T1338 000:645.706       FlashBankInfo:
+T1338 000:645.734         Name:            Internal Flash
+T1338 000:645.761         BaseAddr:        0x08000000
+T1338 000:646.020         AlwaysPresent:   1
+T1338 000:646.051         LoaderInfo:
+T1338 000:646.079           Name:            Internal_Flash
+T1338 000:646.106           MaxSize:         0x00080000
+T1338 000:646.134           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:646.162           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:646.192     Device entry modified: N32G457QE
+T1338 000:646.213       ChipInfo:
+T1338 000:646.240         WorkRAMSize:     0x00024000
+T1338 000:646.267       FlashBankInfo:
+T1338 000:646.294         Name:            Internal Flash
+T1338 000:646.322         BaseAddr:        0x08000000
+T1338 000:646.594         AlwaysPresent:   1
+T1338 000:646.639         LoaderInfo:
+T1338 000:646.677           Name:            Internal_Flash
+T1338 000:646.715           MaxSize:         0x00080000
+T1338 000:646.755           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:646.796           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:646.836     Device entry modified: N32G457RE
+T1338 000:646.865       ChipInfo:
+T1338 000:646.903         WorkRAMSize:     0x00024000
+T1338 000:646.941       FlashBankInfo:
+T1338 000:646.983         Name:            Internal Flash
+T1338 000:647.024         BaseAddr:        0x08000000
+T1338 000:647.458         AlwaysPresent:   1
+T1338 000:647.501         LoaderInfo:
+T1338 000:647.538           Name:            Internal_Flash
+T1338 000:647.579           MaxSize:         0x00080000
+T1338 000:647.618           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:647.655           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:647.696     Device entry modified: N32G457VE
+T1338 000:647.726       ChipInfo:
+T1338 000:647.765         WorkRAMSize:     0x00024000
+T1338 000:647.804       FlashBankInfo:
+T1338 000:647.832         Name:            Internal Flash
+T1338 000:647.859         BaseAddr:        0x08000000
+T1338 000:648.163         AlwaysPresent:   1
+T1338 000:648.195         LoaderInfo:
+T1338 000:648.222           Name:            Internal_Flash
+T1338 000:648.249           MaxSize:         0x00080000
+T1338 000:648.277           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:648.312           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:648.353     Device entry created:  N32G45X_UNLOCKOPT
+T1338 000:648.379       ChipInfo:
+T1338 000:648.417         Vendor:          Nationstech
+T1338 000:648.457         Name:            N32G45X_UNLOCKOPT
+T1338 000:648.497         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:648.525         WorkRAMAddr:     0x20000000
+T1338 000:648.552         WorkRAMSize:     0x00014000
+T1338 000:648.589       FlashBankInfo:
+T1338 000:648.627         Name:            Option Byte
+T1338 000:648.666         BaseAddr:        0x1FFFF800
+T1338 000:648.969         AlwaysPresent:   1
+T1338 000:649.005         LoaderInfo:
+T1338 000:649.033           Name:            Option_Byte
+T1338 000:649.060           MaxSize:         0x00000012
+T1338 000:649.089           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G45x_NRP_512K.FLM
+T1338 000:649.116           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:649.147     Device entry modified: N32G4FRHC
+T1338 000:649.167       ChipInfo:
+T1338 000:649.195         WorkRAMSize:     0x00024000
+T1338 000:649.222       FlashBankInfo:
+T1338 000:649.250         Name:            Internal Flash
+T1338 000:649.277         BaseAddr:        0x08000000
+T1338 000:649.533         AlwaysPresent:   1
+T1338 000:649.563         LoaderInfo:
+T1338 000:649.591           Name:            Internal_Flash
+T1338 000:649.618           MaxSize:         0x00040000
+T1338 000:649.646           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G4FR_NRP_256K.FLM
+T1338 000:649.674           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:649.703     Device entry modified: N32G4FRKC
+T1338 000:649.724       ChipInfo:
+T1338 000:649.751         WorkRAMSize:     0x00024000
+T1338 000:649.778       FlashBankInfo:
+T1338 000:649.805         Name:            Internal Flash
+T1338 000:649.833         BaseAddr:        0x08000000
+T1338 000:650.078         AlwaysPresent:   1
+T1338 000:650.108         LoaderInfo:
+T1338 000:650.136           Name:            Internal_Flash
+T1338 000:650.163           MaxSize:         0x00040000
+T1338 000:650.198           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G4FR_NRP_256K.FLM
+T1338 000:650.228           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:650.258     Device entry modified: N32G4FRHE
+T1338 000:650.278       ChipInfo:
+T1338 000:650.306         WorkRAMSize:     0x00024000
+T1338 000:650.333       FlashBankInfo:
+T1338 000:650.360         Name:            Internal Flash
+T1338 000:650.387         BaseAddr:        0x08000000
+T1338 000:650.654         AlwaysPresent:   1
+T1338 000:650.685         LoaderInfo:
+T1338 000:650.713           Name:            Internal_Flash
+T1338 000:650.740           MaxSize:         0x00080000
+T1338 000:650.768           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G4FR_NRP_512K.FLM
+T1338 000:650.795           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:650.824     Device entry modified: N32G4FRKE
+T1338 000:650.850       ChipInfo:
+T1338 000:650.879         WorkRAMSize:     0x00024000
+T1338 000:650.906       FlashBankInfo:
+T1338 000:650.933         Name:            Internal Flash
+T1338 000:650.965         BaseAddr:        0x08000000
+T1338 000:651.240         AlwaysPresent:   1
+T1338 000:651.271         LoaderInfo:
+T1338 000:651.298           Name:            Internal_Flash
+T1338 000:651.326           MaxSize:         0x00080000
+T1338 000:651.353           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G4FR_NRP_512K.FLM
+T1338 000:651.381           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:651.410     Device entry modified: N32G4FRME
+T1338 000:651.430       ChipInfo:
+T1338 000:651.458         WorkRAMSize:     0x00024000
+T1338 000:651.485       FlashBankInfo:
+T1338 000:651.512         Name:            Internal Flash
+T1338 000:651.539         BaseAddr:        0x08000000
+T1338 000:651.785         AlwaysPresent:   1
+T1338 000:651.816         LoaderInfo:
+T1338 000:651.850           Name:            Internal_Flash
+T1338 000:651.877           MaxSize:         0x00080000
+T1338 000:651.905           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G4FR_NRP_512K.FLM
+T1338 000:651.932           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:651.961     Device entry modified: N32G4FRRE
+T1338 000:651.986       ChipInfo:
+T1338 000:652.013         WorkRAMSize:     0x00024000
+T1338 000:652.040       FlashBankInfo:
+T1338 000:652.067         Name:            Internal Flash
+T1338 000:652.094         BaseAddr:        0x08000000
+T1338 000:652.342         AlwaysPresent:   1
+T1338 000:652.373         LoaderInfo:
+T1338 000:652.400           Name:            Internal_Flash
+T1338 000:652.428           MaxSize:         0x00080000
+T1338 000:652.467           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G4FR_NRP_512K.FLM
+T1338 000:652.505           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:652.547     Device entry created:  N32G4FR_UNLOCKOPT
+T1338 000:652.573       ChipInfo:
+T1338 000:652.613         Vendor:          Nationstech
+T1338 000:652.651         Name:            N32G4FR_UNLOCKOPT
+T1338 000:652.692         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:652.729         WorkRAMAddr:     0x20000000
+T1338 000:652.767         WorkRAMSize:     0x00024000
+T1338 000:652.803       FlashBankInfo:
+T1338 000:652.831         Name:            Option Byte
+T1338 000:652.862         BaseAddr:        0x1FFFF800
+T1338 000:653.253         AlwaysPresent:   1
+T1338 000:653.297         LoaderInfo:
+T1338 000:653.336           Name:            Option_Byte
+T1338 000:653.375           MaxSize:         0x00000012
+T1338 000:653.414           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G4FR_NRP_512K.FLM
+T1338 000:653.452           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:653.495     Device entry modified: N32WB452CE
+T1338 000:653.532       ChipInfo:
+T1338 000:653.572         WorkRAMSize:     0x00024000
+T1338 000:653.617       FlashBankInfo:
+T1338 000:653.655         Name:            Internal Flash
+T1338 000:653.693         BaseAddr:        0x08000000
+T1338 000:654.113         AlwaysPresent:   1
+T1338 000:654.157         LoaderInfo:
+T1338 000:654.194           Name:            Internal_Flash
+T1338 000:654.222           MaxSize:         0x00080000
+T1338 000:654.250           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32WB452_NRP_512K.FLM
+T1338 000:654.277           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:654.309     Device entry modified: N32WB452LE
+T1338 000:654.336       ChipInfo:
+T1338 000:654.367         WorkRAMSize:     0x00024000
+T1338 000:654.398       FlashBankInfo:
+T1338 000:654.426         Name:            Internal Flash
+T1338 000:654.459         BaseAddr:        0x08000000
+T1338 000:654.865         AlwaysPresent:   1
+T1338 000:654.979         LoaderInfo:
+T1338 000:655.008           Name:            Internal_Flash
+T1338 000:655.037           MaxSize:         0x00080000
+T1338 000:655.069           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32WB452_NRP_512K.FLM
+T1338 000:655.100           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:655.136     Device entry modified: N32WB452RE
+T1338 000:655.166       ChipInfo:
+T1338 000:655.204         WorkRAMSize:     0x00024000
+T1338 000:655.242       FlashBankInfo:
+T1338 000:655.276         Name:            Internal Flash
+T1338 000:655.304         BaseAddr:        0x08000000
+T1338 000:655.586         AlwaysPresent:   1
+T1338 000:655.618         LoaderInfo:
+T1338 000:655.651           Name:            Internal_Flash
+T1338 000:655.690           MaxSize:         0x00080000
+T1338 000:655.729           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32WB452_NRP_512K.FLM
+T1338 000:655.768           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:655.801     Device entry created:  N32WB452_UNLOCKOPT
+T1338 000:655.820       ChipInfo:
+T1338 000:655.848         Vendor:          Nationstech
+T1338 000:655.875         Name:            N32WB452_UNLOCKOPT
+T1338 000:655.909         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:655.947         WorkRAMAddr:     0x20000000
+T1338 000:655.985         WorkRAMSize:     0x00024000
+T1338 000:656.022       FlashBankInfo:
+T1338 000:656.057         Name:            Option Byte
+T1338 000:656.085         BaseAddr:        0x1FFFF800
+T1338 000:656.362         AlwaysPresent:   1
+T1338 000:656.399         LoaderInfo:
+T1338 000:656.426           Name:            Option_Byte
+T1338 000:656.454           MaxSize:         0x00000012
+T1338 000:656.482           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32WB452_NRP_512K.FLM
+T1338 000:656.512           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:656.546     Device entry created:  N32G432G8
+T1338 000:656.564       ChipInfo:
+T1338 000:656.592         Vendor:          Nationstech
+T1338 000:656.628         Name:            N32G432G8
+T1338 000:656.669         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:656.707         WorkRAMAddr:     0x20000000
+T1338 000:656.744         WorkRAMSize:     0x00006000
+T1338 000:656.779       FlashBankInfo:
+T1338 000:656.806         Name:            Internal Flash
+T1338 000:656.833         BaseAddr:        0x08000000
+T1338 000:657.108         AlwaysPresent:   1
+T1338 000:657.140         LoaderInfo:
+T1338 000:657.167           Name:            Internal_Flash
+T1338 000:657.194           MaxSize:         0x00010000
+T1338 000:657.232           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_64.FLM
+T1338 000:657.270           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:657.336     Device entry created:  N32G432GB
+T1338 000:657.365       ChipInfo:
+T1338 000:657.392         Vendor:          Nationstech
+T1338 000:657.419         Name:            N32G432GB
+T1338 000:657.448         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:657.478         WorkRAMAddr:     0x20000000
+T1338 000:657.516         WorkRAMSize:     0x00008000
+T1338 000:657.554       FlashBankInfo:
+T1338 000:657.591         Name:            Internal Flash
+T1338 000:657.629         BaseAddr:        0x08000000
+T1338 000:658.024         AlwaysPresent:   1
+T1338 000:658.068         LoaderInfo:
+T1338 000:658.106           Name:            Internal_Flash
+T1338 000:658.144           MaxSize:         0x00020000
+T1338 000:658.183           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_128.FLM
+T1338 000:658.222           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:658.264     Device entry modified: N32G432K8
+T1338 000:658.294       FlashBankInfo:
+T1338 000:658.332         Name:            Internal Flash
+T1338 000:658.371         BaseAddr:        0x08000000
+T1338 000:658.781         AlwaysPresent:   1
+T1338 000:659.024         LoaderInfo:
+T1338 000:659.090           Name:            Internal_Flash
+T1338 000:659.129           MaxSize:         0x00010000
+T1338 000:659.187           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_64.FLM
+T1338 000:659.228           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:659.269     Device entry modified: N32G432KB
+T1338 000:659.306       FlashBankInfo:
+T1338 000:659.345         Name:            Internal Flash
+T1338 000:659.383         BaseAddr:        0x08000000
+T1338 000:659.807         AlwaysPresent:   1
+T1338 000:659.852         LoaderInfo:
+T1338 000:659.891           Name:            Internal_Flash
+T1338 000:659.929           MaxSize:         0x00020000
+T1338 000:659.969           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_128.FLM
+T1338 000:660.008           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:660.048     Device entry modified: N32G432C8
+T1338 000:660.080       FlashBankInfo:
+T1338 000:660.109         Name:            Internal Flash
+T1338 000:660.136         BaseAddr:        0x08000000
+T1338 000:660.438         AlwaysPresent:   1
+T1338 000:660.470         LoaderInfo:
+T1338 000:660.497           Name:            Internal_Flash
+T1338 000:660.525           MaxSize:         0x00010000
+T1338 000:660.553           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_64.FLM
+T1338 000:660.580           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:660.610     Device entry modified: N32G432CB
+T1338 000:660.631       FlashBankInfo:
+T1338 000:660.658         Name:            Internal Flash
+T1338 000:660.685         BaseAddr:        0x08000000
+T1338 000:660.935         AlwaysPresent:   1
+T1338 000:660.966         LoaderInfo:
+T1338 000:660.993           Name:            Internal_Flash
+T1338 000:661.020           MaxSize:         0x00020000
+T1338 000:661.049           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_128.FLM
+T1338 000:661.076           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:661.106     Device entry modified: N32G432R8
+T1338 000:661.126       FlashBankInfo:
+T1338 000:661.153         Name:            Internal Flash
+T1338 000:661.180         BaseAddr:        0x08000000
+T1338 000:661.434         AlwaysPresent:   1
+T1338 000:661.465         LoaderInfo:
+T1338 000:661.492           Name:            Internal_Flash
+T1338 000:661.519           MaxSize:         0x00010000
+T1338 000:661.547           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_64.FLM
+T1338 000:661.574           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:661.603     Device entry modified: N32G432RB
+T1338 000:661.624       FlashBankInfo:
+T1338 000:661.651         Name:            Internal Flash
+T1338 000:661.678         BaseAddr:        0x08000000
+T1338 000:661.922         AlwaysPresent:   1
+T1338 000:661.952         LoaderInfo:
+T1338 000:661.979           Name:            Internal_Flash
+T1338 000:662.007           MaxSize:         0x00020000
+T1338 000:662.035           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_128.FLM
+T1338 000:662.062           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:662.092     Device entry modified: N32G435K8
+T1338 000:662.113       FlashBankInfo:
+T1338 000:662.140         Name:            Internal Flash
+T1338 000:662.167         BaseAddr:        0x08000000
+T1338 000:662.411         AlwaysPresent:   1
+T1338 000:662.442         LoaderInfo:
+T1338 000:662.469           Name:            Internal_Flash
+T1338 000:662.496           MaxSize:         0x00010000
+T1338 000:662.524           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_64.FLM
+T1338 000:662.552           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:662.581     Device entry modified: N32G435KB
+T1338 000:662.605       FlashBankInfo:
+T1338 000:662.632         Name:            Internal Flash
+T1338 000:662.659         BaseAddr:        0x08000000
+T1338 000:662.902         AlwaysPresent:   1
+T1338 000:662.933         LoaderInfo:
+T1338 000:662.960           Name:            Internal_Flash
+T1338 000:662.987           MaxSize:         0x00020000
+T1338 000:663.015           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_128.FLM
+T1338 000:663.043           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:663.072     Device entry modified: N32G435C8
+T1338 000:663.093       ChipInfo:
+T1338 000:663.120         WorkRAMSize:     0x00006000
+T1338 000:663.147       FlashBankInfo:
+T1338 000:663.174         Name:            Internal Flash
+T1338 000:663.201         BaseAddr:        0x08000000
+T1338 000:663.452         AlwaysPresent:   1
+T1338 000:663.483         LoaderInfo:
+T1338 000:663.510           Name:            Internal_Flash
+T1338 000:663.537           MaxSize:         0x00010000
+T1338 000:663.564           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_64.FLM
+T1338 000:663.592           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:663.621     Device entry created:  N32G435T8
+T1338 000:663.640       ChipInfo:
+T1338 000:663.667         Vendor:          Nationstech
+T1338 000:663.694         Name:            N32G435T8
+T1338 000:663.723         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:663.750         WorkRAMAddr:     0x20000000
+T1338 000:663.777         WorkRAMSize:     0x00006000
+T1338 000:663.804       FlashBankInfo:
+T1338 000:663.831         Name:            Internal Flash
+T1338 000:663.858         BaseAddr:        0x08000000
+T1338 000:664.100         AlwaysPresent:   1
+T1338 000:664.130         LoaderInfo:
+T1338 000:664.157           Name:            Internal_Flash
+T1338 000:664.184           MaxSize:         0x00010000
+T1338 000:664.212           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_64.FLM
+T1338 000:664.240           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:664.270     Device entry modified: N32G435CB
+T1338 000:664.290       FlashBankInfo:
+T1338 000:664.317         Name:            Internal Flash
+T1338 000:664.345         BaseAddr:        0x08000000
+T1338 000:664.588         AlwaysPresent:   1
+T1338 000:664.618         LoaderInfo:
+T1338 000:664.645           Name:            Internal_Flash
+T1338 000:664.672           MaxSize:         0x00020000
+T1338 000:664.700           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_128.FLM
+T1338 000:664.728           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:664.757     Device entry modified: N32G435R8
+T1338 000:664.778       ChipInfo:
+T1338 000:664.805         WorkRAMSize:     0x00006000
+T1338 000:664.832       FlashBankInfo:
+T1338 000:664.859         Name:            Internal Flash
+T1338 000:664.886         BaseAddr:        0x08000000
+T1338 000:665.176         AlwaysPresent:   1
+T1338 000:665.222         LoaderInfo:
+T1338 000:665.262           Name:            Internal_Flash
+T1338 000:665.302           MaxSize:         0x00010000
+T1338 000:665.332           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_64.FLM
+T1338 000:665.360           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:665.390     Device entry modified: N32G435RB
+T1338 000:665.411       FlashBankInfo:
+T1338 000:665.438         Name:            Internal Flash
+T1338 000:665.465         BaseAddr:        0x08000000
+T1338 000:665.733         AlwaysPresent:   1
+T1338 000:665.764         LoaderInfo:
+T1338 000:665.792           Name:            Internal_Flash
+T1338 000:665.820           MaxSize:         0x00020000
+T1338 000:665.848           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_128.FLM
+T1338 000:665.884           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:665.913     Device entry modified: N32G435GB
+T1338 000:665.934       FlashBankInfo:
+T1338 000:665.962         Name:            Internal Flash
+T1338 000:665.989         BaseAddr:        0x08000000
+T1338 000:666.266         AlwaysPresent:   1
+T1338 000:666.299         LoaderInfo:
+T1338 000:666.326           Name:            Internal_Flash
+T1338 000:666.353           MaxSize:         0x00020000
+T1338 000:666.381           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_128.FLM
+T1338 000:666.408           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:666.439     Device entry created:  N32G43X_UNLOCKOPT
+T1338 000:666.458       ChipInfo:
+T1338 000:666.485         Vendor:          Nationstech
+T1338 000:666.512         Name:            N32G43X_UNLOCKOPT
+T1338 000:666.540         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:666.568         WorkRAMAddr:     0x20000000
+T1338 000:666.595         WorkRAMSize:     0x00006000
+T1338 000:666.622       FlashBankInfo:
+T1338 000:666.648         Name:            Option Byte
+T1338 000:666.679         BaseAddr:        0x1FFFF800
+T1338 000:666.936         AlwaysPresent:   1
+T1338 000:666.967         LoaderInfo:
+T1338 000:666.995           Name:            Option_Byte
+T1338 000:667.022           MaxSize:         0x00000012
+T1338 000:667.050           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G43x_128.FLM
+T1338 000:667.077           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:667.107     Device entry modified: N32L433K8
+T1338 000:667.128       FlashBankInfo:
+T1338 000:667.155         Name:            Internal Flash
+T1338 000:667.182         BaseAddr:        0x08000000
+T1338 000:667.457         AlwaysPresent:   1
+T1338 000:667.488         LoaderInfo:
+T1338 000:667.516           Name:            Internal_Flash
+T1338 000:667.543           MaxSize:         0x00010000
+T1338 000:667.571           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L43x_64.FLM
+T1338 000:667.598           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:667.634     Device entry modified: N32L433KB
+T1338 000:667.660       FlashBankInfo:
+T1338 000:667.688         Name:            Internal Flash
+T1338 000:667.715         BaseAddr:        0x08000000
+T1338 000:667.971         AlwaysPresent:   1
+T1338 000:668.002         LoaderInfo:
+T1338 000:668.029           Name:            Internal_Flash
+T1338 000:668.057           MaxSize:         0x00020000
+T1338 000:668.085           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L43x_128.FLM
+T1338 000:668.112           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:668.142     Device entry modified: N32L436C8
+T1338 000:668.163       FlashBankInfo:
+T1338 000:668.190         Name:            Internal Flash
+T1338 000:668.217         BaseAddr:        0x08000000
+T1338 000:668.494         AlwaysPresent:   1
+T1338 000:668.525         LoaderInfo:
+T1338 000:668.553           Name:            Internal_Flash
+T1338 000:668.579           MaxSize:         0x00010000
+T1338 000:668.607           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L43x_64.FLM
+T1338 000:668.635           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:668.664     Device entry modified: N32L436CB
+T1338 000:668.685       FlashBankInfo:
+T1338 000:668.712         Name:            Internal Flash
+T1338 000:668.739         BaseAddr:        0x08000000
+T1338 000:668.995         AlwaysPresent:   1
+T1338 000:669.026         LoaderInfo:
+T1338 000:669.053           Name:            Internal_Flash
+T1338 000:669.080           MaxSize:         0x00020000
+T1338 000:669.108           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L43x_128.FLM
+T1338 000:669.136           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:669.166     Device entry modified: N32L436R8
+T1338 000:669.189       ChipInfo:
+T1338 000:669.216         WorkRAMSize:     0x00006000
+T1338 000:669.243       FlashBankInfo:
+T1338 000:669.270         Name:            Internal Flash
+T1338 000:669.297         BaseAddr:        0x08000000
+T1338 000:669.551         AlwaysPresent:   1
+T1338 000:669.582         LoaderInfo:
+T1338 000:669.609           Name:            Internal_Flash
+T1338 000:669.643           MaxSize:         0x00010000
+T1338 000:669.672           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L43x_64.FLM
+T1338 000:669.699           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:669.729     Device entry modified: N32L436RB
+T1338 000:669.750       FlashBankInfo:
+T1338 000:669.777         Name:            Internal Flash
+T1338 000:669.804         BaseAddr:        0x08000000
+T1338 000:670.069         AlwaysPresent:   1
+T1338 000:670.100         LoaderInfo:
+T1338 000:670.127           Name:            Internal_Flash
+T1338 000:670.154           MaxSize:         0x00020000
+T1338 000:670.182           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L43x_128.FLM
+T1338 000:670.209           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:670.239     Device entry modified: N32L436MB
+T1338 000:670.260       FlashBankInfo:
+T1338 000:670.287         Name:            Internal Flash
+T1338 000:670.314         BaseAddr:        0x08000000
+T1338 000:670.558         AlwaysPresent:   1
+T1338 000:670.588         LoaderInfo:
+T1338 000:670.616           Name:            Internal_Flash
+T1338 000:670.642           MaxSize:         0x00020000
+T1338 000:670.670           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L43x_128.FLM
+T1338 000:670.697           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:670.727     Device entry created:  N32L43X_UNLOCKOPT
+T1338 000:670.746       ChipInfo:
+T1338 000:670.773         Vendor:          Nationstech
+T1338 000:670.800         Name:            N32L43X_UNLOCKOPT
+T1338 000:670.829         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:670.869         WorkRAMAddr:     0x20000000
+T1338 000:670.906         WorkRAMSize:     0x00006000
+T1338 000:670.942       FlashBankInfo:
+T1338 000:670.979         Name:            Option Byte
+T1338 000:671.017         BaseAddr:        0x1FFFF800
+T1338 000:671.407         AlwaysPresent:   1
+T1338 000:671.451         LoaderInfo:
+T1338 000:671.489           Name:            Option_Byte
+T1338 000:671.531           MaxSize:         0x00000012
+T1338 000:671.569           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L43x_128.FLM
+T1338 000:671.608           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:671.652     Device entry modified: N32L403K8
+T1338 000:671.684       FlashBankInfo:
+T1338 000:671.723         Name:            Internal Flash
+T1338 000:671.762         BaseAddr:        0x08000000
+T1338 000:672.117         AlwaysPresent:   1
+T1338 000:672.155         LoaderInfo:
+T1338 000:672.187           Name:            Internal_Flash
+T1338 000:672.219           MaxSize:         0x00010000
+T1338 000:672.255           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L40x_64.FLM
+T1338 000:672.291           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:672.329     Device entry modified: N32L403KB
+T1338 000:672.356       FlashBankInfo:
+T1338 000:672.391         Name:            Internal Flash
+T1338 000:672.428         BaseAddr:        0x08000000
+T1338 000:672.822         AlwaysPresent:   1
+T1338 000:672.864         LoaderInfo:
+T1338 000:672.902           Name:            Internal_Flash
+T1338 000:672.938           MaxSize:         0x00020000
+T1338 000:672.975           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L40x_128.FLM
+T1338 000:673.010           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:673.050     Device entry modified: N32L406C8
+T1338 000:673.083       FlashBankInfo:
+T1338 000:673.118         Name:            Internal Flash
+T1338 000:673.153         BaseAddr:        0x08000000
+T1338 000:673.544         AlwaysPresent:   1
+T1338 000:673.587         LoaderInfo:
+T1338 000:673.624           Name:            Internal_Flash
+T1338 000:673.659           MaxSize:         0x00010000
+T1338 000:673.697           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L40x_64.FLM
+T1338 000:673.733           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:673.788     Device entry modified: N32L406CB
+T1338 000:673.816       FlashBankInfo:
+T1338 000:673.853         Name:            Internal Flash
+T1338 000:673.892         BaseAddr:        0x08000000
+T1338 000:674.256         AlwaysPresent:   1
+T1338 000:674.298         LoaderInfo:
+T1338 000:674.342           Name:            Internal_Flash
+T1338 000:674.378           MaxSize:         0x00020000
+T1338 000:674.415           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L40x_128.FLM
+T1338 000:674.455           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:674.495     Device entry modified: N32L406R8
+T1338 000:674.522       FlashBankInfo:
+T1338 000:674.556         Name:            Internal Flash
+T1338 000:674.597         BaseAddr:        0x08000000
+T1338 000:674.978         AlwaysPresent:   1
+T1338 000:675.019         LoaderInfo:
+T1338 000:675.055           Name:            Internal_Flash
+T1338 000:675.095           MaxSize:         0x00010000
+T1338 000:675.132           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L40x_64.FLM
+T1338 000:675.167           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:675.209     Device entry modified: N32L406RB
+T1338 000:675.236       FlashBankInfo:
+T1338 000:675.272         Name:            Internal Flash
+T1338 000:675.307         BaseAddr:        0x08000000
+T1338 000:675.640         AlwaysPresent:   1
+T1338 000:675.695         LoaderInfo:
+T1338 000:675.733           Name:            Internal_Flash
+T1338 000:675.772           MaxSize:         0x00020000
+T1338 000:675.819           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L40x_128.FLM
+T1338 000:675.849           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:675.879     Device entry modified: N32L406MB
+T1338 000:675.900       FlashBankInfo:
+T1338 000:675.930         Name:            Internal Flash
+T1338 000:675.957         BaseAddr:        0x08000000
+T1338 000:676.231         AlwaysPresent:   1
+T1338 000:676.269         LoaderInfo:
+T1338 000:676.302           Name:            Internal_Flash
+T1338 000:676.333           MaxSize:         0x00020000
+T1338 000:676.361           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L40x_128.FLM
+T1338 000:676.389           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:676.420     Device entry created:  N32L40X_UNLOCKOPT
+T1338 000:676.442       ChipInfo:
+T1338 000:676.470         Vendor:          Nationstech
+T1338 000:676.497         Name:            N32L40X_UNLOCKOPT
+T1338 000:676.526         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:676.553         WorkRAMAddr:     0x20000000
+T1338 000:676.580         WorkRAMSize:     0x00004000
+T1338 000:676.607       FlashBankInfo:
+T1338 000:676.634         Name:            Option Byte
+T1338 000:676.662         BaseAddr:        0x1FFFF800
+T1338 000:676.952         AlwaysPresent:   1
+T1338 000:676.984         LoaderInfo:
+T1338 000:677.011           Name:            Option_Byte
+T1338 000:677.051           MaxSize:         0x00000012
+T1338 000:677.080           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32L40x_128.FLM
+T1338 000:677.117           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:677.179     Device entry modified: N32G032F6
+T1338 000:677.201       FlashBankInfo:
+T1338 000:677.236         Name:            Internal Flash
+T1338 000:677.279         BaseAddr:        0x08000000
+T1338 000:677.697         AlwaysPresent:   1
+T1338 000:677.743         LoaderInfo:
+T1338 000:677.781           Name:            Internal_Flash
+T1338 000:677.817           MaxSize:         0x00008000
+T1338 000:677.857           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G032x_32.FLM
+T1338 000:677.887           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:677.917     Device entry modified: N32G032P6
+T1338 000:677.937       FlashBankInfo:
+T1338 000:677.964         Name:            Internal Flash
+T1338 000:677.991         BaseAddr:        0x08000000
+T1338 000:678.255         AlwaysPresent:   1
+T1338 000:678.286         LoaderInfo:
+T1338 000:678.313           Name:            Internal_Flash
+T1338 000:678.341           MaxSize:         0x00008000
+T1338 000:678.368           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G032x_32.FLM
+T1338 000:678.395           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:678.433     Device entry modified: N32G032P8
+T1338 000:678.455       FlashBankInfo:
+T1338 000:678.482         Name:            Internal Flash
+T1338 000:678.509         BaseAddr:        0x08000000
+T1338 000:678.764         AlwaysPresent:   1
+T1338 000:678.794         LoaderInfo:
+T1338 000:678.821           Name:            Internal_Flash
+T1338 000:678.848           MaxSize:         0x00010000
+T1338 000:678.876           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G032x_64.FLM
+T1338 000:678.903           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:678.932     Device entry modified: N32G032K6
+T1338 000:678.951       FlashBankInfo:
+T1338 000:678.981         Name:            Internal Flash
+T1338 000:679.008         BaseAddr:        0x08000000
+T1338 000:679.277         AlwaysPresent:   1
+T1338 000:679.308         LoaderInfo:
+T1338 000:679.343           Name:            Internal_Flash
+T1338 000:679.369           MaxSize:         0x00008000
+T1338 000:679.400           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G032x_32.FLM
+T1338 000:679.431           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:679.461     Device entry modified: N32G032C8
+T1338 000:679.480       FlashBankInfo:
+T1338 000:679.507         Name:            Internal Flash
+T1338 000:679.534         BaseAddr:        0x08000000
+T1338 000:679.795         AlwaysPresent:   1
+T1338 000:679.826         LoaderInfo:
+T1338 000:679.853           Name:            Internal_Flash
+T1338 000:679.880           MaxSize:         0x00010000
+T1338 000:679.908           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G032x_64.FLM
+T1338 000:679.936           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:679.965     Device entry modified: N32G032R8
+T1338 000:679.984       FlashBankInfo:
+T1338 000:680.011         Name:            Internal Flash
+T1338 000:680.039         BaseAddr:        0x08000000
+T1338 000:680.293         AlwaysPresent:   1
+T1338 000:680.323         LoaderInfo:
+T1338 000:680.350           Name:            Internal_Flash
+T1338 000:680.377           MaxSize:         0x00010000
+T1338 000:680.405           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G032x_64.FLM
+T1338 000:680.432           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:680.463     Device entry created:  N32G032_UNLOCKOPT
+T1338 000:680.481       ChipInfo:
+T1338 000:680.508         Vendor:          Nationstech
+T1338 000:680.535         Name:            N32G032_UNLOCKOPT
+T1338 000:680.563         Core:            JLINK_CORE_CORTEX_M0
+T1338 000:680.590         WorkRAMAddr:     0x20000000
+T1338 000:680.617         WorkRAMSize:     0x00002000
+T1338 000:680.646       FlashBankInfo:
+T1338 000:680.673         Name:            Option Byte
+T1338 000:680.699         BaseAddr:        0x08000000
+T1338 000:680.982         AlwaysPresent:   1
+T1338 000:681.016         LoaderInfo:
+T1338 000:681.043           Name:            Option_Byte
+T1338 000:681.070           MaxSize:         0x00000200
+T1338 000:681.098           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G032x_64.FLM
+T1338 000:681.125           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:681.177     Device entry modified: N32G030F6
+T1338 000:681.198       FlashBankInfo:
+T1338 000:681.225         Name:            Internal Flash
+T1338 000:681.252         BaseAddr:        0x08000000
+T1338 000:681.523         AlwaysPresent:   1
+T1338 000:681.553         LoaderInfo:
+T1338 000:681.585           Name:            Internal_Flash
+T1338 000:681.612           MaxSize:         0x00008000
+T1338 000:681.640           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G030x_32.FLM
+T1338 000:681.672           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:681.701     Device entry modified: N32G030K6
+T1338 000:681.722       FlashBankInfo:
+T1338 000:681.752         Name:            Internal Flash
+T1338 000:681.779         BaseAddr:        0x08000000
+T1338 000:682.045         AlwaysPresent:   1
+T1338 000:682.077         LoaderInfo:
+T1338 000:682.104           Name:            Internal_Flash
+T1338 000:682.131           MaxSize:         0x00008000
+T1338 000:682.163           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G030x_32.FLM
+T1338 000:682.190           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:682.219     Device entry modified: N32G030K8
+T1338 000:682.238       FlashBankInfo:
+T1338 000:682.265         Name:            Internal Flash
+T1338 000:682.294         BaseAddr:        0x08000000
+T1338 000:682.569         AlwaysPresent:   1
+T1338 000:682.600         LoaderInfo:
+T1338 000:682.627           Name:            Internal_Flash
+T1338 000:682.654           MaxSize:         0x00010000
+T1338 000:682.682           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G030x_64.FLM
+T1338 000:682.709           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:682.739     Device entry modified: N32G030C8
+T1338 000:682.758       FlashBankInfo:
+T1338 000:682.785         Name:            Internal Flash
+T1338 000:682.812         BaseAddr:        0x08000000
+T1338 000:683.068         AlwaysPresent:   1
+T1338 000:683.099         LoaderInfo:
+T1338 000:683.125           Name:            Internal_Flash
+T1338 000:683.152           MaxSize:         0x00010000
+T1338 000:683.180           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G030x_64.FLM
+T1338 000:683.207           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:683.237     Device entry created:  N32G030_UNLOCKOPT
+T1338 000:683.256       ChipInfo:
+T1338 000:683.283         Vendor:          Nationstech
+T1338 000:683.313         Name:            N32G030_UNLOCKOPT
+T1338 000:683.355         Core:            JLINK_CORE_CORTEX_M0
+T1338 000:683.397         WorkRAMAddr:     0x20000000
+T1338 000:683.438         WorkRAMSize:     0x00002000
+T1338 000:683.479       FlashBankInfo:
+T1338 000:683.520         Name:            Option Byte
+T1338 000:683.555         BaseAddr:        0x08000000
+T1338 000:683.823         AlwaysPresent:   1
+T1338 000:683.854         LoaderInfo:
+T1338 000:683.881           Name:            Option_Byte
+T1338 000:683.908           MaxSize:         0x00000200
+T1338 000:683.936           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G030x_64.FLM
+T1338 000:683.963           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:684.009     Device entry modified: N32G031F6
+T1338 000:684.030       FlashBankInfo:
+T1338 000:684.057         Name:            Internal Flash
+T1338 000:684.084         BaseAddr:        0x08000000
+T1338 000:684.330         AlwaysPresent:   1
+T1338 000:684.361         LoaderInfo:
+T1338 000:684.443           Name:            Internal_Flash
+T1338 000:684.474           MaxSize:         0x00008000
+T1338 000:684.504           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G031x_32.FLM
+T1338 000:684.531           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:684.560     Device entry modified: N32G031K6
+T1338 000:684.580       FlashBankInfo:
+T1338 000:684.607         Name:            Internal Flash
+T1338 000:684.634         BaseAddr:        0x08000000
+T1338 000:684.905         AlwaysPresent:   1
+T1338 000:684.943         LoaderInfo:
+T1338 000:684.970           Name:            Internal_Flash
+T1338 000:684.997           MaxSize:         0x00008000
+T1338 000:685.024           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G031x_32.FLM
+T1338 000:685.056           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:685.086     Device entry modified: N32G031F8
+T1338 000:685.105       FlashBankInfo:
+T1338 000:685.134         Name:            Internal Flash
+T1338 000:685.161         BaseAddr:        0x08000000
+T1338 000:685.414         AlwaysPresent:   1
+T1338 000:685.445         LoaderInfo:
+T1338 000:685.472           Name:            Internal_Flash
+T1338 000:685.499           MaxSize:         0x00010000
+T1338 000:685.527           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G031x_64.FLM
+T1338 000:685.555           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:685.583     Device entry modified: N32G031K8
+T1338 000:685.603       FlashBankInfo:
+T1338 000:685.630         Name:            Internal Flash
+T1338 000:685.657         BaseAddr:        0x08000000
+T1338 000:685.902         AlwaysPresent:   1
+T1338 000:685.936         LoaderInfo:
+T1338 000:685.966           Name:            Internal_Flash
+T1338 000:685.995           MaxSize:         0x00010000
+T1338 000:686.023           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G031x_64.FLM
+T1338 000:686.051           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:686.082     Device entry modified: N32G031C8
+T1338 000:686.102       FlashBankInfo:
+T1338 000:686.129         Name:            Internal Flash
+T1338 000:686.156         BaseAddr:        0x08000000
+T1338 000:686.404         AlwaysPresent:   1
+T1338 000:686.435         LoaderInfo:
+T1338 000:686.462           Name:            Internal_Flash
+T1338 000:686.489           MaxSize:         0x00010000
+T1338 000:686.517           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G031x_64.FLM
+T1338 000:686.544           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:686.574     Device entry created:  N32G031_UNLOCKOPT
+T1338 000:686.593       ChipInfo:
+T1338 000:686.622         Vendor:          Nationstech
+T1338 000:686.649         Name:            N32G031_UNLOCKOPT
+T1338 000:686.676         Core:            JLINK_CORE_CORTEX_M0
+T1338 000:686.703         WorkRAMAddr:     0x20000000
+T1338 000:686.730         WorkRAMSize:     0x00002000
+T1338 000:686.757       FlashBankInfo:
+T1338 000:686.784         Name:            Option Byte
+T1338 000:686.812         BaseAddr:        0x08000000
+T1338 000:687.057         AlwaysPresent:   1
+T1338 000:687.088         LoaderInfo:
+T1338 000:687.115           Name:            Option_Byte
+T1338 000:687.141           MaxSize:         0x00000200
+T1338 000:687.169           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G031x_64.FLM
+T1338 000:687.196           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:687.227     Device entry modified: N32G430C6
+T1338 000:687.248       FlashBankInfo:
+T1338 000:687.275         Name:            Internal Flash
+T1338 000:687.302         BaseAddr:        0x08000000
+T1338 000:687.551         AlwaysPresent:   1
+T1338 000:687.582         LoaderInfo:
+T1338 000:687.609           Name:            Internal_Flash
+T1338 000:687.636           MaxSize:         0x00008000
+T1338 000:687.667           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G430_32.FLM
+T1338 000:687.694           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:687.724     Device entry modified: N32G430C8
+T1338 000:687.744       FlashBankInfo:
+T1338 000:687.771         Name:            Internal Flash
+T1338 000:687.802         BaseAddr:        0x08000000
+T1338 000:688.067         AlwaysPresent:   1
+T1338 000:688.098         LoaderInfo:
+T1338 000:688.125           Name:            Internal_Flash
+T1338 000:688.152           MaxSize:         0x00010000
+T1338 000:688.180           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G430_64.FLM
+T1338 000:688.207           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:688.236     Device entry modified: N32G430K6
+T1338 000:688.257       FlashBankInfo:
+T1338 000:688.284         Name:            Internal Flash
+T1338 000:688.311         BaseAddr:        0x08000000
+T1338 000:688.560         AlwaysPresent:   1
+T1338 000:688.590         LoaderInfo:
+T1338 000:688.617           Name:            Internal_Flash
+T1338 000:688.644           MaxSize:         0x00008000
+T1338 000:688.672           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G430_32.FLM
+T1338 000:688.699           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:688.728     Device entry modified: N32G430K8
+T1338 000:688.749       FlashBankInfo:
+T1338 000:688.776         Name:            Internal Flash
+T1338 000:688.803         BaseAddr:        0x08000000
+T1338 000:689.046         AlwaysPresent:   1
+T1338 000:689.076         LoaderInfo:
+T1338 000:689.104           Name:            Internal_Flash
+T1338 000:689.131           MaxSize:         0x00010000
+T1338 000:689.158           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G430_64.FLM
+T1338 000:689.186           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:689.215     Device entry modified: N32G430G6
+T1338 000:689.235       FlashBankInfo:
+T1338 000:689.262         Name:            Internal Flash
+T1338 000:689.292         BaseAddr:        0x08000000
+T1338 000:689.646         AlwaysPresent:   1
+T1338 000:689.679         LoaderInfo:
+T1338 000:689.706           Name:            Internal_Flash
+T1338 000:689.733           MaxSize:         0x00008000
+T1338 000:689.761           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G430_32.FLM
+T1338 000:689.792           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:689.822     Device entry modified: N32G430G8
+T1338 000:689.842       FlashBankInfo:
+T1338 000:689.870         Name:            Internal Flash
+T1338 000:689.897         BaseAddr:        0x08000000
+T1338 000:690.179         AlwaysPresent:   1
+T1338 000:690.210         LoaderInfo:
+T1338 000:690.238           Name:            Internal_Flash
+T1338 000:690.265           MaxSize:         0x00010000
+T1338 000:690.293           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G430_64.FLM
+T1338 000:690.320           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:690.350     Device entry modified: N32G430F6
+T1338 000:690.370       FlashBankInfo:
+T1338 000:690.397         Name:            Internal Flash
+T1338 000:690.424         BaseAddr:        0x08000000
+T1338 000:690.689         AlwaysPresent:   1
+T1338 000:690.720         LoaderInfo:
+T1338 000:690.747           Name:            Internal_Flash
+T1338 000:690.774           MaxSize:         0x00008000
+T1338 000:690.802           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G430_32.FLM
+T1338 000:690.829           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:690.859     Device entry modified: N32G430F8
+T1338 000:690.879       FlashBankInfo:
+T1338 000:690.906         Name:            Internal Flash
+T1338 000:690.933         BaseAddr:        0x08000000
+T1338 000:691.182         AlwaysPresent:   1
+T1338 000:691.213         LoaderInfo:
+T1338 000:691.240           Name:            Internal_Flash
+T1338 000:691.267           MaxSize:         0x00010000
+T1338 000:691.294           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G430_64.FLM
+T1338 000:691.324           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:691.357     Device entry created:  N32G430_UNLOCKOPT
+T1338 000:691.375       ChipInfo:
+T1338 000:691.402         Vendor:          Nationstech
+T1338 000:691.429         Name:            N32G430_UNLOCKOPT
+T1338 000:691.457         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:691.484         WorkRAMAddr:     0x20000000
+T1338 000:691.512         WorkRAMSize:     0x00004000
+T1338 000:691.538       FlashBankInfo:
+T1338 000:691.565         Name:            Option Byte
+T1338 000:691.592         BaseAddr:        0x08000000
+T1338 000:691.836         AlwaysPresent:   1
+T1338 000:691.867         LoaderInfo:
+T1338 000:691.894           Name:            Option_Byte
+T1338 000:691.921           MaxSize:         0x00000010
+T1338 000:691.949           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G430_64.FLM
+T1338 000:691.976           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:692.007     Device entry created:  N32A455CE
+T1338 000:692.025       ChipInfo:
+T1338 000:692.052         Vendor:          Nationstech
+T1338 000:692.079         Name:            N32A455CE
+T1338 000:692.108         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:692.135         WorkRAMAddr:     0x20000000
+T1338 000:692.162         WorkRAMSize:     0x00024000
+T1338 000:692.191       FlashBankInfo:
+T1338 000:692.218         Name:            Internal Flash
+T1338 000:692.245         BaseAddr:        0x08000000
+T1338 000:692.493         AlwaysPresent:   1
+T1338 000:692.524         LoaderInfo:
+T1338 000:692.552           Name:            Internal_Flash
+T1338 000:692.579           MaxSize:         0x00080000
+T1338 000:692.607           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32A455_512K.FLM
+T1338 000:692.634           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:692.683     Device entry created:  N32A455RE
+T1338 000:692.703       ChipInfo:
+T1338 000:692.730         Vendor:          Nationstech
+T1338 000:692.757         Name:            N32A455RE
+T1338 000:692.785         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:692.812         WorkRAMAddr:     0x20000000
+T1338 000:692.839         WorkRAMSize:     0x00024000
+T1338 000:692.866       FlashBankInfo:
+T1338 000:692.893         Name:            Internal Flash
+T1338 000:692.920         BaseAddr:        0x08000000
+T1338 000:693.165         AlwaysPresent:   1
+T1338 000:693.195         LoaderInfo:
+T1338 000:693.222           Name:            Internal_Flash
+T1338 000:693.249           MaxSize:         0x00080000
+T1338 000:693.277           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32A455_512K.FLM
+T1338 000:693.304           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:693.334     Device entry created:  N32A455VE
+T1338 000:693.353       ChipInfo:
+T1338 000:693.379         Vendor:          Nationstech
+T1338 000:693.406         Name:            N32A455VE
+T1338 000:693.434         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:693.461         WorkRAMAddr:     0x20000000
+T1338 000:693.488         WorkRAMSize:     0x00024000
+T1338 000:693.515       FlashBankInfo:
+T1338 000:693.542         Name:            Internal Flash
+T1338 000:693.570         BaseAddr:        0x08000000
+T1338 000:693.814         AlwaysPresent:   1
+T1338 000:693.854         LoaderInfo:
+T1338 000:693.882           Name:            Internal_Flash
+T1338 000:693.909           MaxSize:         0x00080000
+T1338 000:693.937           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32A455_512K.FLM
+T1338 000:693.967           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:693.996     Device entry created:  N32G003F5
+T1338 000:694.014       ChipInfo:
+T1338 000:694.041         Vendor:          Nationstech
+T1338 000:694.068         Name:            N32G003F5
+T1338 000:694.097         Core:            JLINK_CORE_CORTEX_M0
+T1338 000:694.126         WorkRAMAddr:     0x20000000
+T1338 000:694.153         WorkRAMSize:     0x00000C00
+T1338 000:694.179       FlashBankInfo:
+T1338 000:694.206         Name:            Internal Flash
+T1338 000:694.233         BaseAddr:        0x08000000
+T1338 000:694.478         AlwaysPresent:   1
+T1338 000:694.509         LoaderInfo:
+T1338 000:694.536           Name:            Internal_Flash
+T1338 000:694.566           MaxSize:         0x00007600
+T1338 000:694.594           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G003x.FLM
+T1338 000:694.621           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:694.651     Device entry modified: N32G401F8
+T1338 000:694.671       ChipInfo:
+T1338 000:694.698         WorkRAMSize:     0x00002000
+T1338 000:694.725       FlashBankInfo:
+T1338 000:694.752         Name:            Internal Flash
+T1338 000:694.779         BaseAddr:        0x08000000
+T1338 000:695.048         AlwaysPresent:   1
+T1338 000:695.079         LoaderInfo:
+T1338 000:695.106           Name:            Internal_Flash
+T1338 000:695.133           MaxSize:         0x00010000
+T1338 000:695.161           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G401_64.FLM
+T1338 000:695.188           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:695.217     Device entry created:  N32G401F6
+T1338 000:695.236       ChipInfo:
+T1338 000:695.263         Vendor:          Nationstech
+T1338 000:695.290         Name:            N32G401F6
+T1338 000:695.318         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:695.347         WorkRAMAddr:     0x20000000
+T1338 000:695.374         WorkRAMSize:     0x00001000
+T1338 000:695.401       FlashBankInfo:
+T1338 000:695.435         Name:            Internal Flash
+T1338 000:695.472         BaseAddr:        0x08000000
+T1338 000:695.775         AlwaysPresent:   1
+T1338 000:695.815         LoaderInfo:
+T1338 000:695.842           Name:            Internal_Flash
+T1338 000:695.869           MaxSize:         0x00008000
+T1338 000:695.897           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G401_32.FLM
+T1338 000:695.926           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:695.962     Device entry created:  N32G401F8_1
+T1338 000:695.980       ChipInfo:
+T1338 000:696.007         Vendor:          Nationstech
+T1338 000:696.034         Name:            N32G401F8_1
+T1338 000:696.062         Core:            JLINK_CORE_CORTEX_M4
+T1338 000:696.090         WorkRAMAddr:     0x20000000
+T1338 000:696.117         WorkRAMSize:     0x00002000
+T1338 000:696.144       FlashBankInfo:
+T1338 000:696.171         Name:            Internal Flash
+T1338 000:696.198         BaseAddr:        0x08000000
+T1338 000:696.446         AlwaysPresent:   1
+T1338 000:696.482         LoaderInfo:
+T1338 000:696.510           Name:            Internal_Flash
+T1338 000:696.536           MaxSize:         0x00010000
+T1338 000:696.566           Loader:          C:\Users\LuZIyu\AppData\Roaming\SEGGER\JLinkDevices\Devices\Nationstech\N32G401F8S7_1.FLM
+T1338 000:696.593           LoaderType:      FLASH_ALGO_TYPE_OPEN
+T1338 000:696.924   Ref file found at: D:\MCU\KeilMDK5_39\ARM\Segger\JLinkDevices.ref
+T1338 000:697.240   REF file references invalid XML file: C:\Program Files\SEGGER\JLink_V886\JLinkDevices.xml
+T1338 000:698.504 - 111.653ms returns 0x00
+T1338 000:698.546 JLINK_ExecCommand("Device = STM32F103C8", ...). 
+T1338 000:699.853   Device "STM32F103C8" selected.
+T1338 000:700.710 - 2.139ms returns 0x00
+T1338 000:700.745 JLINK_ExecCommand("DisableConnectionTimeout", ...). 
+T1338 000:700.910   ERROR: Unknown command
+T1338 000:700.964 - 0.191ms returns 0x01
+T1338 000:700.994 JLINK_GetHardwareVersion()
+T1338 000:701.016 - 0.022ms returns 70000
+T1338 000:701.045 JLINK_GetDLLVersion()
+T1338 000:701.068 - 0.025ms returns 88600
+T1338 000:701.095 JLINK_GetOEMString(...)
+T1338 000:701.121 JLINK_GetFirmwareString(...)
+T1338 000:701.143 - 0.022ms 
+T1338 000:701.223 JLINK_GetDLLVersion()
+T1338 000:701.259 - 0.036ms returns 88600
+T1338 000:701.279 JLINK_GetCompileDateTime()
+T1338 000:701.297 - 0.018ms 
+T1338 000:701.321 JLINK_GetFirmwareString(...)
+T1338 000:701.342 - 0.021ms 
+T1338 000:701.375 JLINK_GetHardwareVersion()
+T1338 000:701.397 - 0.022ms returns 70000
+T1338 000:701.418 JLINK_GetSN()
+T1338 000:701.436 - 0.018ms returns 20090928
+T1338 000:701.459 JLINK_GetOEMString(...)
+T1338 000:701.496 JLINK_TIF_Select(JLINKARM_TIF_SWD)
+T1338 000:702.136 - 0.645ms returns 0x00
+T1338 000:702.174 JLINK_HasError()
+T1338 000:702.203 JLINK_SetSpeed(5000)
+T1338 000:702.310 - 0.109ms 
+T1338 000:702.807 JLINK_HasError()
+T1338 000:702.835 JLINK_SetResetType(JLINKARM_RESET_TYPE_NORMAL)
+T1338 000:702.854 - 0.019ms returns JLINKARM_RESET_TYPE_NORMAL
+T1338 000:702.875 JLINK_Reset()
+T1338 000:703.181   InitTarget() start
+T1338 000:703.237    J-Link Script File: Executing InitTarget()
+T1338 000:703.541   SWD selected. Executing JTAG -> SWD switching sequence.
+T1338 000:706.292   DAP initialized successfully.
+T1338 000:715.234   InitTarget() end - Took 11.9ms
+T1338 000:715.917   Found SW-DP with ID 0x1BA01477
+T1338 000:719.443   Old FW that does not support reading DPIDR via DAP jobs
+T1338 000:722.467   DPv0 detected
+T1338 000:722.516   CoreSight SoC-400 or earlier
+T1338 000:722.552   Scanning AP map to find all available APs
+T1338 000:724.642   AP[1]: Stopped AP scan as end of AP map has been reached
+T1338 000:724.687   AP[0]: AHB-AP (IDR: 0x14770011, ADDR: 0x00000000)
+T1338 000:724.721   Iterating through AP map to find AHB-AP to use
+T1338 000:728.063   AP[0]: Core found
+T1338 000:728.100   AP[0]: AHB-AP ROM base: 0xE00FF000
+T1338 000:729.794   CPUID register: 0x411FC231. Implementer code: 0x41 (ARM)
+T1338 000:729.967   Found Cortex-M3 r1p1, Little endian.
+T1338 000:730.256   -- Max. mem block: 0x00002C18
+T1338 000:730.665   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T1338 000:731.099   CPU_ReadMem(4 bytes @ 0xE0002000)
+T1338 000:731.542   FPUnit: 6 code (BP) slots and 2 literal slots
+T1338 000:731.593   CPU_ReadMem(4 bytes @ 0xE000EDFC)
+T1338 000:732.026   CPU_WriteMem(4 bytes @ 0xE000EDFC)
+T1338 000:732.499   CPU_ReadMem(4 bytes @ 0xE0001000)
+T1338 000:732.969   CPU_WriteMem(4 bytes @ 0xE0001000)
+T1338 000:733.441   CPU_ReadMem(4 bytes @ 0xE000ED88)
+T1338 000:733.897   CPU_WriteMem(4 bytes @ 0xE000ED88)
+T1338 000:734.377   CPU_ReadMem(4 bytes @ 0xE000ED88)
+T1338 000:734.859   CPU_WriteMem(4 bytes @ 0xE000ED88)
+T1338 000:735.357   CoreSight components:
+T1338 000:735.403   ROMTbl[0] @ E00FF000
+T1338 000:735.438   CPU_ReadMem(64 bytes @ 0xE00FF000)
+T1338 000:736.485   CPU_ReadMem(32 bytes @ 0xE000EFE0)
+T1338 000:737.233   [0][0]: E000E000 CID B105E00D PID 001BB000 SCS
+T1338 000:737.292   CPU_ReadMem(32 bytes @ 0xE0001FE0)
+T1338 000:738.046   [0][1]: E0001000 CID B105E00D PID 001BB002 DWT
+T1338 000:738.091   CPU_ReadMem(32 bytes @ 0xE0002FE0)
+T1338 000:738.836   [0][2]: E0002000 CID B105E00D PID 000BB003 FPB
+T1338 000:738.889   CPU_ReadMem(32 bytes @ 0xE0000FE0)
+T1338 000:739.683   [0][3]: E0000000 CID B105E00D PID 001BB001 ITM
+T1338 000:739.720   CPU_ReadMem(32 bytes @ 0xE0040FE0)
+T1338 000:740.445   [0][4]: E0040000 CID B105900D PID 001BB923 TPIU-Lite
+T1338 000:740.884   JLINK_GetResetTypeDesc
+T1338 000:740.917   - 0.033ms 
+T1338 000:740.946   Reset type: NORMAL (https://kb.segger.com/J-Link_Reset_Strategies)
+T1338 000:740.974   CPU is running
+T1338 000:741.012   CPU_WriteMem(4 bytes @ 0xE000EDF0)
+T1338 000:741.517   CPU is running
+T1338 000:741.568   CPU_WriteMem(4 bytes @ 0xE000EDFC)
+T1338 000:742.057   Reset: Halt core after reset via DEMCR.VC_CORERESET.
+T1338 000:742.503   Reset: Reset device via AIRCR.SYSRESETREQ.
+T1338 000:742.555   CPU is running
+T1338 000:742.591   CPU_WriteMem(4 bytes @ 0xE000ED0C)
+T1338 000:796.108   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T1338 000:796.548   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T1338 000:800.000   CPU_WriteMem(4 bytes @ 0xE000EDFC)
+T1338 000:806.243   CPU_ReadMem(4 bytes @ 0xE000EDF0)
+T1338 000:814.713   CPU_WriteMem(4 bytes @ 0xE0002000)
+T1338 000:815.222   CPU_ReadMem(4 bytes @ 0xE000EDFC)
+T1338 000:815.690   CPU_ReadMem(4 bytes @ 0xE0001000)
+T1338 000:816.175 - 113.299ms 
+T1338 000:816.228 JLINK_GetId()
+T1338 000:816.634 - 0.405ms returns 0x1BA01477
+T1338 000:824.868 JLINK_GetFirmwareString(...)
+T1338 000:824.907 - 0.039ms 
+T1338 006:257.698 JLINK_Close()
+T1338 006:258.137   OnDisconnectTarget() start
+T1338 006:258.185    J-Link Script File: Executing OnDisconnectTarget()
+T1338 006:258.228   CPU_WriteMem(4 bytes @ 0xE0042004)
+T1338 006:258.804   OnDisconnectTarget() end - Took 614us
+T1338 006:258.917   CPU_ReadMem(4 bytes @ 0xE0001000)
+T1338 006:259.417   CPU_WriteMem(4 bytes @ 0xE0001004)
+T1338 006:275.715 - 18.015ms
+T1338 006:275.776   
+T1338 006:275.811   Closed
