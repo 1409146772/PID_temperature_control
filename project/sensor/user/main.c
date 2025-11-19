@@ -1,19 +1,23 @@
 #include "sysinc.h"
 #include "ds18b20.h"
 #include "PID_Realize.h"
+#include "dht11.h"
+#include "string.h"
 
 u8 rxbuf[55]={1,9,3,4};  //串口中断接收数据BUFF
 
 realizePID rPID;        //pid参数
 realizeError rError;    //误差参数
 
-float targetTemp = 35.5;  //目标温度值
+float targetTemp = 37.0;  //目标温度值
 float curTmp = 0;       //当前温度值
 int TMP_PWM = 0;        //控制温度的PWM输出
 int MAX_TMP_PWM = 9999;        //控制温度的PWM输出
 
 u8 flag_rev = 0;         //串口中断接收标志位
 u8 flag_rev_num = 0;   //串口数据索引
+int page=1;
+char text[50];
 
 void timer3(void);
 void uart1(uint16_t Res);
@@ -64,9 +68,13 @@ int main(void){
 	TIM_ms_Init(TIM3, 1000, TIM_IT_Update,2, ENABLE);	 //定时器初始化
  	TIMER_CallbackInstall(HW_TIMER3, timer3);   //定时器中断回调函数
 	
+	DHT11_GPIO_Init();
+	
 	while(1);   //空循环
 }
 
+float TT,SS;
+float SETSS=50.0;
 //定时器处理函数
 void timer3()
 {	
@@ -79,8 +87,31 @@ void timer3()
 			if(TMP_PWM < 0){ TMP_PWM = 0; }
 			TIM_SetCompare(TIM2, PWM_CH2, TMP_PWM);   //设置PWM值
 			
-			OLED_P8x16Num(0, 0, curTmp, 1); OLED_P8x16Num(40, 0, targetTemp, 1);
-			OLED_P8x16Str(80,0,"    "); OLED_P8x16Num(80, 0, TMP_PWM, 0);
+			DHT11_Read_Data();
+			TT=Get_temperature();
+			SS=Get_humidity();
+			if(page==1)
+			{
+				sprintf(text,"NOWTEMP:%.1f",curTmp);
+				OLED_P8x16Str(0, 0,  text); 
+				sprintf(text,"SETTEMP:%.1f",targetTemp);
+				OLED_P8x16Str(0, 2,  text); 
+				sprintf(text,"NOWHUM:%.1f",SS);
+				OLED_P8x16Str(0, 4,  text); 
+				sprintf(text,"SETHUM:%.1f%",SETSS);
+				OLED_P8x16Str(0, 6,  text);
+			}
+			else if(page==2)
+			{
+				sprintf(text,"TMP_PWM:%d    ",TMP_PWM);
+				OLED_P8x16Str(0, 0,  text);
+				sprintf(text,"P:%.1f%           ",rPID.P);
+				OLED_P8x16Str(0, 2,  text);
+				sprintf(text,"I:%.1f%           ",rPID.I);
+				OLED_P8x16Str(0, 4,  text);
+				sprintf(text,"D:%.1f%           ",rPID.D);
+				OLED_P8x16Str(0, 6,  text);
+			}
 			
 		  PCout(13)= !PCout(13);
 			//printf(" CURTMP = %.1f , PWM = %d  , curError = %.1f,  tarTMP = %.1f\n", curTmp, TMP_PWM , rError.Current_Error, targetTemp );
@@ -97,22 +128,23 @@ void oledInit(){
 	OLED_Init();  //oled屏幕初始化
 	SYSTICK_DelayMs(1000);
 	OLED_CLS();   //清屏
-	OLED_P8x16Num(0, 0, curTmp, 1); OLED_P8x16Num(40, 0, targetTemp, 1);
-	OLED_P8x16Str(80,0,"    "); OLED_P8x16Num(80, 0, TMP_PWM, 0);
-	OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, rPID.P, 1);  //显示P值
-	OLED_P8x16Str(0,4," I:"); OLED_P8x16Num(32, 4, rPID.I, 1);  //显示I值
-	OLED_P8x16Str(0,6," D:"); OLED_P8x16Num(32, 6, rPID.D, 1);  //显示D值
+//	OLED_P8x16Num(0, 0, curTmp, 1); OLED_P8x16Num(40, 0, targetTemp, 1);
+//	OLED_P8x16Str(80,0,"    ");
+//	OLED_P8x16Num(80, 0, TMP_PWM, 0);
+//	OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, rPID.P, 1);  //显示P值
+//	OLED_P8x16Str(0,4," I:"); OLED_P8x16Num(32, 4, rPID.I, 1);  //显示I值
+//	OLED_P8x16Str(0,6," D:"); OLED_P8x16Num(32, 6, rPID.D, 1);  //显示D值
 }
 
 //按键初始化函数
 void keyInit(void){
-	EXTI_QuickInit(HW_EXTIA, EXTI_Pin_8, 3, 3);   //设置按键初始化
+	EXTI_QuickInit(HW_EXTIA, EXTI_Pin_8, 3, 3);   
 	EXTI_CallbackInstall(EXTI_Pin_8, extiB3);  
-	EXTI_QuickInit(HW_EXTIA, EXTI_Pin_11, 3, 3);  //加按键初始化
+	EXTI_QuickInit(HW_EXTIA, EXTI_Pin_11, 3, 3);  
 	EXTI_CallbackInstall(EXTI_Pin_11, extiB2);
-	EXTI_QuickInit(HW_EXTIA, EXTI_Pin_12, 3, 3);  //减按键初始化
-	EXTI_CallbackInstall(EXTI_Pin_12, extiB3);
-	EXTI_QuickInit(HW_EXTIB, EXTI_Pin_15, 3, 3);  //减按键初始化
+	EXTI_QuickInit(HW_EXTIA, EXTI_Pin_12, 3, 3);  
+	EXTI_CallbackInstall(EXTI_Pin_12, extiB1);
+	EXTI_QuickInit(HW_EXTIB, EXTI_Pin_15, 3, 3); 
 	EXTI_CallbackInstall(EXTI_Pin_15, extiB4);
 }
 
@@ -152,39 +184,47 @@ void uart1(uint16_t Res)
 
 //设置按键处理函数
 void extiB1(void) {      
-	SYSTICK_DelayMs(30);
+	SYSTICK_DelayMs(5);
 	if(PAin(12) == 1){
 		printf("zwczwc \n");
+		page++;
+		if(page>2)page=1;
 	}	
 }
 
 //加按键处理函数
 void extiB2(void) { 			
-	SYSTICK_DelayMs(30);	
+	SYSTICK_DelayMs(5);	
 	if(PAin(11) == 1)
 	{
-		OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, ++rPID.P, 1);  
+		page++;
+		if(page>2)page=1;
+		OLED_CLS();   //清屏
 	}
 }
 
 //目标温度--
 void extiB3(void) { 		
 unsigned long cnt=0;	
-	SYSTICK_DelayMs(30);	
+	SYSTICK_DelayMs(5);	
 	if(PAin(8) == 1){
-		targetTemp+=0.1;
-		while(PAin(8) == 1)
+		if(page==1)
 		{
-			cnt++;
-			if(cnt>=999999)
+			targetTemp+=0.1;
+			while(PAin(8) == 1)
 			{
-				cnt=859999;
-				targetTemp+=0.1;
-				OLED_P8x16Num(40, 0, targetTemp, 1);
+				cnt++;
+				if(cnt>=999999)
+				{
+					cnt=859999;
+					targetTemp+=0.1;
+					sprintf(text,"SETTEMP:%.1f",targetTemp);
+					OLED_P8x16Str(0, 2,  text); 
+				}
 			}
-		}
-		OLED_P8x16Num(40, 0, targetTemp, 1);
-//		OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, --rPID.P, 1);  
+			sprintf(text,"SETTEMP:%.1f",targetTemp);
+			OLED_P8x16Str(0, 2,  text); 
+		} 
 	}
 }
 
@@ -192,21 +232,25 @@ unsigned long cnt=0;
 //目标温度--
 void extiB4(void) { 			
 	unsigned long cnt=0;
-	SYSTICK_DelayMs(30);	
+	SYSTICK_DelayMs(5);	
 	if(PBin(15) == 1){
-			targetTemp-=0.1;
-		while(PBin(15) == 1)
+		if(page==1)
 		{
-			cnt++;
-			if(cnt>=999999)
+			targetTemp-=0.1;
+			while(PBin(15) == 1)
 			{
-				cnt=859999;
-				targetTemp-=0.1;
-				OLED_P8x16Num(40, 0, targetTemp, 1);
+				cnt++;
+				if(cnt>=999999)
+				{
+					cnt=859999;
+					targetTemp-=0.1;
+					sprintf(text,"SETTEMP:%.1f",targetTemp);
+					OLED_P8x16Str(0, 2,  text); 
+				}
 			}
-		}
-		OLED_P8x16Num(40, 0, targetTemp, 1);
-//		OLED_P8x16Str(0,2," P:"); OLED_P8x16Num(32, 2, --rPID.P, 1);  
+			sprintf(text,"SETTEMP:%.1f",targetTemp);
+			OLED_P8x16Str(0, 2,  text); 
+		}  
 	}
 }
 

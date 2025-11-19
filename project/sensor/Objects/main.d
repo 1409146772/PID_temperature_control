@@ -51,4 +51,6 @@
   ..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_rtc.h \
   ..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_sdio.h \
   ..\..\STM32F10x_StdPeriph_Lib_V3.5.0\Libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h \
-  ..\..\wenchao_lib\inc\ds18b20.h ..\..\wenchao_lib\inc\PID_Realize.h
+  ..\..\wenchao_lib\inc\ds18b20.h ..\..\wenchao_lib\inc\PID_Realize.h \
+  ..\..\12Y_code\dht11.h \
+  D:\MCU\KeilMDK5_39\ARM\ARMCLANG\include\string.h
