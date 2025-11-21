@@ -590,11 +590,6 @@
               <FilePath>..\..\12Y_code\DHT11.h</FilePath>
             </File>
             <File>
-              <FileName>MY_global_vars.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\12Y_code\MY_global_vars.c</FilePath>
-            </File>
-            <File>
               <FileName>MY_Key.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\12Y_code\MY_Key.c</FilePath>
@@ -623,6 +618,16 @@
               <FileName>MY_pid.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\12Y_code\MY_pid.h</FilePath>
+            </File>
+            <File>
+              <FileName>MY_uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\12Y_code\MY_uart.c</FilePath>
+            </File>
+            <File>
+              <FileName>MY_uart.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\12Y_code\MY_uart.h</FilePath>
             </File>
           </Files>
         </Group>

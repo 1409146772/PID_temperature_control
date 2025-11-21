@@ -24,41 +24,48 @@ Section Cross References
     main.o(.text.main) refers to main.o(.text.timer3) for timer3
     main.o(.text.main) refers to timer.o(.text.TIMER_CallbackInstall) for TIMER_CallbackInstall
     main.o(.text.main) refers to dht11.o(.text.DHT11_GPIO_Init) for DHT11_GPIO_Init
+    main.o(.text.main) refers to main.o(.bss.humidifier_switch) for humidifier_switch
     main.o(.text.main) refers to main.o(.bss.oled_show_flag) for oled_show_flag
     main.o(.text.main) refers to main.o(.bss.data_manage_flag) for data_manage_flag
     main.o(.text.main) refers to main.o(.bss.curTmp) for curTmp
-    main.o(.text.main) refers to my_global_vars.o(.bss.curTmp) for curTmp
-    main.o(.text.main) refers to main.o(.bss.rError) for rError
-    main.o(.text.main) refers to my_global_vars.o(.bss.rError) for rError
-    main.o(.text.main) refers to main.o(.bss.rPID) for rPID
-    main.o(.text.main) refers to my_global_vars.o(.bss.rPID) for rPID
-    main.o(.text.main) refers to main.o(.bss.SS) for SS
-    main.o(.text.main) refers to my_global_vars.o(.bss.SS) for SS
+    main.o(.text.main) refers to main.o(.data.hexData) for hexData
     main.o(.text.main) refers to my_key.o(.text.key_scan) for key_scan
+    main.o(.text.main) refers to main.o(.bss.LED_switch) for LED_switch
+    main.o(.text.main) refers to main.o(.data.fan_switch) for fan_switch
     main.o(.text.main) refers to my_oled_show.o(.text.oled_show) for oled_show
     main.o(.text.main) refers to ds18b20.o(.text.DS18B20_Get_Temp) for DS18B20_Get_Temp
     main.o(.text.main) refers to fflti.o(.text) for __aeabi_i2f
     main.o(.text.main) refers to fdiv.o(.text) for __aeabi_fdiv
     main.o(.text.main) refers to main.o(.data.setTmp) for setTmp
-    main.o(.text.main) refers to my_global_vars.o(.data.setTmp) for setTmp
     main.o(.text.main) refers to fadd.o(.text) for __aeabi_fsub
+    main.o(.text.main) refers to main.o(.bss.rError) for rError
+    main.o(.text.main) refers to main.o(.bss.rPID) for rPID
     main.o(.text.main) refers to my_pid.o(.text.PID_Realize) for PID_Realize
     main.o(.text.main) refers to ffixi.o(.text) for __aeabi_f2iz
     main.o(.text.main) refers to main.o(.bss.TMP_PWM) for TMP_PWM
-    main.o(.text.main) refers to my_global_vars.o(.bss.TMP_PWM) for TMP_PWM
     main.o(.text.main) refers to dht11.o(.text.DHT11_Read_Data) for DHT11_Read_Data
     main.o(.text.main) refers to dht11.o(.text.Get_humidity) for Get_humidity
+    main.o(.text.main) refers to main.o(.bss.control_state) for control_state
+    main.o(.text.main) refers to main.o(.bss.SS) for SS
+    main.o(.text.main) refers to main.o(.data.SETSS) for SETSS
+    main.o(.text.main) refers to fcmplt.o(.text) for __aeabi_fcmplt
+    main.o(.text.main) refers to main.o(.bss.time_sec) for time_sec
+    main.o(.text.main) refers to my_uart.o(.text.PackSensorData) for PackSensorData
+    main.o(.text.main) refers to stm32f10x_usart.o(.text.USART_SendData) for USART_SendData
+    main.o(.text.main) refers to stm32f10x_usart.o(.text.USART_GetFlagStatus) for USART_GetFlagStatus
     main.o(.text.main) refers to f2d.o(.text) for __aeabi_f2d
     main.o(.ARM.exidx.text.main) refers to main.o(.text.main) for [Anonymous Symbol]
     main.o(.text.uart1) refers to main.o(.bss.flag_rev) for flag_rev
     main.o(.text.uart1) refers to main.o(.bss.flag_rev_num) for flag_rev_num
-    main.o(.text.uart1) refers to my_global_vars.o(.bss.flag_rev_num) for flag_rev_num
     main.o(.text.uart1) refers to main.o(.data.rxbuf) for rxbuf
-    main.o(.text.uart1) refers to my_global_vars.o(.bss.rxbuf) for rxbuf
     main.o(.text.uart1) refers to my_pid.o(.text.getPraVue) for getPraVue
     main.o(.ARM.exidx.text.uart1) refers to main.o(.text.uart1) for [Anonymous Symbol]
     main.o(.text.timer3) refers to stm32f10x_tim.o(.text.TIM_GetITStatus) for TIM_GetITStatus
     main.o(.text.timer3) refers to main.o(.bss.TIM3_CNT) for TIM3_CNT
+    main.o(.text.timer3) refers to main.o(.bss.TIM3_CNT_big) for TIM3_CNT_big
+    main.o(.text.timer3) refers to main.o(.bss.time_sec) for time_sec
+    main.o(.text.timer3) refers to main.o(.bss.control_state) for control_state
+    main.o(.text.timer3) refers to main.o(.data.fan_switch) for fan_switch
     main.o(.text.timer3) refers to main.o(.bss.data_manage_flag) for data_manage_flag
     main.o(.text.timer3) refers to main.o(.bss.oled_show_flag) for oled_show_flag
     main.o(.text.timer3) refers to my_key.o(.text.Key_Tick) for Key_Tick
@@ -956,21 +963,19 @@ Section Cross References
     dht11.o(.text.Get_humidity) refers to dht11.o(.bss.humidity) for humidity
     dht11.o(.ARM.exidx.text.Get_humidity) refers to dht11.o(.text.Get_humidity) for [Anonymous Symbol]
     my_key.o(.text.key_scan) refers to main.o(.bss.page) for page
-    my_key.o(.text.key_scan) refers to my_global_vars.o(.bss.page) for page
     my_key.o(.text.key_scan) refers to my_key.o(.bss.Key_Flag) for Key_Flag
     my_key.o(.text.key_scan) refers to main.o(.bss.select_object) for select_object
-    my_key.o(.text.key_scan) refers to my_global_vars.o(.bss.select_object) for select_object
     my_key.o(.text.key_scan) refers to main.o(.data.setTmp) for setTmp
-    my_key.o(.text.key_scan) refers to my_global_vars.o(.data.setTmp) for setTmp
     my_key.o(.text.key_scan) refers to f2d.o(.text) for __aeabi_f2d
     my_key.o(.text.key_scan) refers to dadd.o(.text) for __aeabi_dadd
     my_key.o(.text.key_scan) refers to d2f.o(.text) for __aeabi_d2f
     my_key.o(.text.key_scan) refers to fadd.o(.text) for __aeabi_fadd
-    my_key.o(.text.key_scan) refers to my_global_vars.o(.bss.control_state) for control_state
-    my_key.o(.text.key_scan) refers to my_oled_show.o(.bss.control_state) for control_state
-    my_key.o(.text.key_scan) refers to iic_ssd1306.o(.text.OLED_CLS) for OLED_CLS
+    my_key.o(.text.key_scan) refers to main.o(.bss.control_state) for control_state
+    my_key.o(.text.key_scan) refers to main.o(.bss.LED_switch) for LED_switch
     my_key.o(.text.key_scan) refers to main.o(.data.SETSS) for SETSS
-    my_key.o(.text.key_scan) refers to my_global_vars.o(.data.SETSS) for SETSS
+    my_key.o(.text.key_scan) refers to main.o(.data.fan_switch) for fan_switch
+    my_key.o(.text.key_scan) refers to main.o(.bss.humidifier_switch) for humidifier_switch
+    my_key.o(.text.key_scan) refers to iic_ssd1306.o(.text.OLED_CLS) for OLED_CLS
     my_key.o(.ARM.exidx.text.key_scan) refers to my_key.o(.text.key_scan) for [Anonymous Symbol]
     my_key.o(.text.Key_Check) refers to my_key.o(.bss.Key_Flag) for Key_Flag
     my_key.o(.ARM.exidx.text.Key_Check) refers to my_key.o(.text.Key_Check) for [Anonymous Symbol]
@@ -989,50 +994,32 @@ Section Cross References
     my_key.o(.text.Key_Tick) refers to stm32f10x_gpio.o(.text.GPIO_ReadInputDataBit) for GPIO_ReadInputDataBit
     my_key.o(.ARM.exidx.text.Key_Tick) refers to my_key.o(.text.Key_Tick) for [Anonymous Symbol]
     my_oled_show.o(.text.oled_show) refers to main.o(.bss.page) for page
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.bss.page) for page
     my_oled_show.o(.text.oled_show) refers to main.o(.bss.curTmp) for curTmp
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.bss.curTmp) for curTmp
     my_oled_show.o(.text.oled_show) refers to f2d.o(.text) for __aeabi_f2d
     my_oled_show.o(.text.oled_show) refers to main.o(.bss.text) for text
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.bss.text) for text
     my_oled_show.o(.text.oled_show) refers to my_oled_show.o(.rodata.str1.1) for .L.str
     my_oled_show.o(.text.oled_show) refers to printfa.o(i.__0sprintf) for __2sprintf
     my_oled_show.o(.text.oled_show) refers to iic_ssd1306.o(.text.OLED_P8x16Str) for OLED_P8x16Str
     my_oled_show.o(.text.oled_show) refers to main.o(.data.setTmp) for setTmp
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.data.setTmp) for setTmp
     my_oled_show.o(.text.oled_show) refers to main.o(.bss.select_object) for select_object
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.bss.select_object) for select_object
     my_oled_show.o(.text.oled_show) refers to main.o(.bss.SS) for SS
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.bss.SS) for SS
     my_oled_show.o(.text.oled_show) refers to main.o(.data.SETSS) for SETSS
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.data.SETSS) for SETSS
     my_oled_show.o(.text.oled_show) refers to main.o(.bss.TMP_PWM) for TMP_PWM
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.bss.TMP_PWM) for TMP_PWM
     my_oled_show.o(.text.oled_show) refers to main.o(.bss.rPID) for rPID
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.bss.rPID) for rPID
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.bss.control_state) for control_state
-    my_oled_show.o(.text.oled_show) refers to my_oled_show.o(.bss.control_state) for control_state
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.bss.LED_switch) for LED_switch
-    my_oled_show.o(.text.oled_show) refers to my_oled_show.o(.bss.LED_switch) for LED_switch
+    my_oled_show.o(.text.oled_show) refers to main.o(.bss.control_state) for control_state
+    my_oled_show.o(.text.oled_show) refers to main.o(.bss.LED_switch) for LED_switch
     my_oled_show.o(.text.oled_show) refers to memcpya.o(.text) for __aeabi_memcpy
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.bss.fan_switch) for fan_switch
-    my_oled_show.o(.text.oled_show) refers to my_oled_show.o(.bss.fan_switch) for fan_switch
-    my_oled_show.o(.text.oled_show) refers to my_global_vars.o(.bss.humidifier_switch) for humidifier_switch
-    my_oled_show.o(.text.oled_show) refers to my_oled_show.o(.bss.humidifier_switch) for humidifier_switch
+    my_oled_show.o(.text.oled_show) refers to main.o(.data.fan_switch) for fan_switch
+    my_oled_show.o(.text.oled_show) refers to main.o(.bss.humidifier_switch) for humidifier_switch
     my_oled_show.o(.text.oled_show) refers to my_oled_show.o(.rodata.str1.4) for .L.str.18
     my_oled_show.o(.ARM.exidx.text.oled_show) refers to my_oled_show.o(.text.oled_show) for [Anonymous Symbol]
     my_pid.o(.text.PidAndErrorInit) refers to main.o(.bss.rPID) for rPID
-    my_pid.o(.text.PidAndErrorInit) refers to my_global_vars.o(.bss.rPID) for rPID
     my_pid.o(.text.PidAndErrorInit) refers to main.o(.data.MAX_TMP_PWM) for MAX_TMP_PWM
-    my_pid.o(.text.PidAndErrorInit) refers to my_global_vars.o(.data.MAX_TMP_PWM) for MAX_TMP_PWM
     my_pid.o(.text.PidAndErrorInit) refers to fflti.o(.text) for __aeabi_i2f
     my_pid.o(.text.PidAndErrorInit) refers to main.o(.data.setTmp) for setTmp
-    my_pid.o(.text.PidAndErrorInit) refers to my_global_vars.o(.data.setTmp) for setTmp
     my_pid.o(.text.PidAndErrorInit) refers to main.o(.bss.curTmp) for curTmp
-    my_pid.o(.text.PidAndErrorInit) refers to my_global_vars.o(.bss.curTmp) for curTmp
     my_pid.o(.text.PidAndErrorInit) refers to fadd.o(.text) for __aeabi_fsub
     my_pid.o(.text.PidAndErrorInit) refers to main.o(.bss.rError) for rError
-    my_pid.o(.text.PidAndErrorInit) refers to my_global_vars.o(.bss.rError) for rError
     my_pid.o(.ARM.exidx.text.PidAndErrorInit) refers to my_pid.o(.text.PidAndErrorInit) for [Anonymous Symbol]
     my_pid.o(.text.PID_Realize) refers to fadd.o(.text) for __aeabi_fadd
     my_pid.o(.text.PID_Realize) refers to fcmpgt.o(.text) for __aeabi_fcmpgt
@@ -1042,19 +1029,14 @@ Section Cross References
     my_pid.o(.text.PID_Realize) refers to fflti.o(.text) for __aeabi_i2f
     my_pid.o(.ARM.exidx.text.PID_Realize) refers to my_pid.o(.text.PID_Realize) for [Anonymous Symbol]
     my_pid.o(.text.getPraVue) refers to main.o(.data.rxbuf) for rxbuf
-    my_pid.o(.text.getPraVue) refers to my_global_vars.o(.bss.rxbuf) for rxbuf
     my_pid.o(.text.getPraVue) refers to my_pid.o(.text.getPID) for getPID
     my_pid.o(.ARM.exidx.text.getPraVue) refers to my_pid.o(.text.getPraVue) for [Anonymous Symbol]
     my_pid.o(.text.getPID) refers to main.o(.data.rxbuf) for rxbuf
-    my_pid.o(.text.getPID) refers to my_global_vars.o(.bss.rxbuf) for rxbuf
     my_pid.o(.text.getPID) refers to main.o(.bss.flag_rev_num) for flag_rev_num
-    my_pid.o(.text.getPID) refers to my_global_vars.o(.bss.flag_rev_num) for flag_rev_num
     my_pid.o(.text.getPID) refers to my_pid.o(.text.getNum) for getNum
     my_pid.o(.text.getPID) refers to main.o(.bss.rPID) for rPID
-    my_pid.o(.text.getPID) refers to my_global_vars.o(.bss.rPID) for rPID
     my_pid.o(.text.getPID) refers to putchar.o(i.putchar) for putchar
     my_pid.o(.text.getPID) refers to main.o(.data.setTmp) for setTmp
-    my_pid.o(.text.getPID) refers to my_global_vars.o(.data.setTmp) for setTmp
     my_pid.o(.text.getPID) refers to f2d.o(.text) for __aeabi_f2d
     my_pid.o(.text.getPID) refers to printfa.o(i.__0printf) for __2printf
     my_pid.o(.ARM.exidx.text.getPID) refers to my_pid.o(.text.getPID) for [Anonymous Symbol]
@@ -1063,6 +1045,11 @@ Section Cross References
     my_pid.o(.text.getNum) refers to fadd.o(.text) for __aeabi_fadd
     my_pid.o(.text.getNum) refers to fdiv.o(.text) for __aeabi_fdiv
     my_pid.o(.ARM.exidx.text.getNum) refers to my_pid.o(.text.getNum) for [Anonymous Symbol]
+    my_uart.o(.text.PackSensorData) refers to ffixi.o(.text) for __aeabi_f2iz
+    my_uart.o(.text.PackSensorData) refers to ffltui.o(.text) for __aeabi_ui2f
+    my_uart.o(.text.PackSensorData) refers to fadd.o(.text) for __aeabi_fsub
+    my_uart.o(.text.PackSensorData) refers to fmul.o(.text) for __aeabi_fmul
+    my_uart.o(.ARM.exidx.text.PackSensorData) refers to my_uart.o(.text.PackSensorData) for [Anonymous Symbol]
     startup_stm32f10x_md.o(RESET) refers to startup_stm32f10x_md.o(STACK) for __initial_sp
     startup_stm32f10x_md.o(RESET) refers to startup_stm32f10x_md.o(.text) for Reset_Handler
     startup_stm32f10x_md.o(RESET) refers to exti.o(.text.EXTI0_IRQHandler) for EXTI0_IRQHandler
@@ -1380,4 +1367,2125 @@ Section Cross References
     dfixul.o(.text) refers to llshl.o(.text) for __aeabi_llsl
     cdrcmple.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
     init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
+
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing main.o(.text), (0 bytes).
+    Removing main.o(.ARM.exidx.text.main), (8 bytes).
+    Removing main.o(.ARM.exidx.text.uart1), (8 bytes).
+    Removing main.o(.ARM.exidx.text.timer3), (8 bytes).
+    Removing main.o(.ARM.use_no_argv), (4 bytes).
+    Removing misc.o(.text), (0 bytes).
+    Removing misc.o(.ARM.exidx.text.NVIC_PriorityGroupConfig), (8 bytes).
+    Removing misc.o(.ARM.exidx.text.NVIC_Init), (8 bytes).
+    Removing misc.o(.text.NVIC_SetVectorTable), (24 bytes).
+    Removing misc.o(.ARM.exidx.text.NVIC_SetVectorTable), (8 bytes).
+    Removing misc.o(.text.NVIC_SystemLPConfig), (24 bytes).
+    Removing misc.o(.ARM.exidx.text.NVIC_SystemLPConfig), (8 bytes).
+    Removing misc.o(.ARM.exidx.text.SysTick_CLKSourceConfig), (8 bytes).
+    Removing stm32f10x_adc.o(.text), (0 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_DeInit), (76 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_DeInit), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_Init), (82 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_Init), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_StructInit), (16 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_StructInit), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_Cmd), (16 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_Cmd), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_DMACmd), (18 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_DMACmd), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_ITConfig), (18 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_ITConfig), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_ResetCalibration), (10 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_ResetCalibration), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_GetResetCalibrationStatus), (8 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_GetResetCalibrationStatus), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_StartCalibration), (10 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_StartCalibration), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_GetCalibrationStatus), (8 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_GetCalibrationStatus), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_SoftwareStartConvCmd), (18 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_SoftwareStartConvCmd), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_GetSoftwareStartConvStatus), (8 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_GetSoftwareStartConvStatus), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_DiscModeChannelCountConfig), (24 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_DiscModeChannelCountConfig), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_DiscModeCmd), (18 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_DiscModeCmd), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_RegularChannelConfig), (96 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_RegularChannelConfig), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_ExternalTrigConvCmd), (18 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_ExternalTrigConvCmd), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_GetConversionValue), (6 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_GetConversionValue), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_GetDualModeConversionValue), (12 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_GetDualModeConversionValue), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_AutoInjectedConvCmd), (18 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_AutoInjectedConvCmd), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_InjectedDiscModeCmd), (18 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_InjectedDiscModeCmd), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_ExternalTrigInjectedConvConfig), (12 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_ExternalTrigInjectedConvConfig), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_ExternalTrigInjectedConvCmd), (18 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_ExternalTrigInjectedConvCmd), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_SoftwareStartInjectedConvCmd), (18 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_SoftwareStartInjectedConvCmd), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_GetSoftwareStartInjectedConvCmdStatus), (8 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_GetSoftwareStartInjectedConvCmdStatus), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_InjectedChannelConfig), (78 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_InjectedChannelConfig), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_InjectedSequencerLengthConfig), (22 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_InjectedSequencerLengthConfig), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_SetInjectedOffset), (22 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_SetInjectedOffset), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_GetInjectedConversionValue), (26 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_GetInjectedConversionValue), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_AnalogWatchdogCmd), (18 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_AnalogWatchdogCmd), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_AnalogWatchdogThresholdsConfig), (6 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_AnalogWatchdogThresholdsConfig), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_AnalogWatchdogSingleChannelConfig), (12 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_AnalogWatchdogSingleChannelConfig), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_TempSensorVrefintCmd), (26 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_TempSensorVrefintCmd), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_GetFlagStatus), (10 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_ClearFlag), (6 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_ClearFlag), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_GetITStatus), (26 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_GetITStatus), (8 bytes).
+    Removing stm32f10x_adc.o(.text.ADC_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_adc.o(.ARM.exidx.text.ADC_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_bkp.o(.text), (0 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_DeInit), (18 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_DeInit), (8 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_TamperPinLevelConfig), (12 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_TamperPinLevelConfig), (8 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_TamperPinCmd), (12 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_TamperPinCmd), (8 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_ITConfig), (12 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_ITConfig), (8 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_RTCOutputConfig), (20 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_RTCOutputConfig), (8 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_SetRTCCalibrationValue), (20 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_SetRTCCalibrationValue), (8 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_WriteBackupRegister), (30 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_WriteBackupRegister), (8 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_ReadBackupRegister), (30 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_ReadBackupRegister), (8 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_GetFlagStatus), (14 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_ClearFlag), (18 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_ClearFlag), (8 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_GetITStatus), (14 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_GetITStatus), (8 bytes).
+    Removing stm32f10x_bkp.o(.text.BKP_ClearITPendingBit), (18 bytes).
+    Removing stm32f10x_bkp.o(.ARM.exidx.text.BKP_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_can.o(.text), (0 bytes).
+    Removing stm32f10x_can.o(.text.CAN_DeInit), (42 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_DeInit), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_Init), (228 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_Init), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_FilterInit), (172 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_FilterInit), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_StructInit), (20 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_StructInit), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_SlaveStartBank), (44 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_SlaveStartBank), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_DBGFreeze), (18 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_DBGFreeze), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_TTComModeCmd), (92 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_TTComModeCmd), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_Transmit), (178 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_Transmit), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_TransmitStatus), (132 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_TransmitStatus), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_CancelTransmit), (36 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_CancelTransmit), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_Receive), (160 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_Receive), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_FIFORelease), (18 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_FIFORelease), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_MessagePending), (26 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_MessagePending), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_OperatingModeRequest), (146 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_OperatingModeRequest), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_Sleep), (26 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_Sleep), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_WakeUp), (44 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_WakeUp), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_GetLastErrorCode), (8 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_GetLastErrorCode), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_GetReceiveErrorCounter), (6 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_GetReceiveErrorCounter), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_GetLSBTransmitErrorCounter), (8 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_GetLSBTransmitErrorCounter), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_ITConfig), (16 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_ITConfig), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_GetFlagStatus), (50 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_ClearFlag), (48 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_ClearFlag), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_GetITStatus), (280 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_GetITStatus), (8 bytes).
+    Removing stm32f10x_can.o(.text.CAN_ClearITPendingBit), (164 bytes).
+    Removing stm32f10x_can.o(.ARM.exidx.text.CAN_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_cec.o(.text), (0 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_DeInit), (26 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_DeInit), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_Init), (28 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_Init), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_Cmd), (32 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_Cmd), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_ITConfig), (10 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_ITConfig), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_OwnAddressConfig), (12 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_OwnAddressConfig), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_SetPrescaler), (12 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_SetPrescaler), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_SendDataByte), (12 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_SendDataByte), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_ReceiveDataByte), (14 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_ReceiveDataByte), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_StartOfMessage), (14 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_StartOfMessage), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_EndOfMessageCmd), (12 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_EndOfMessageCmd), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_GetFlagStatus), (34 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_ClearFlag), (34 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_ClearFlag), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_GetITStatus), (28 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_GetITStatus), (8 bytes).
+    Removing stm32f10x_cec.o(.text.CEC_ClearITPendingBit), (34 bytes).
+    Removing stm32f10x_cec.o(.ARM.exidx.text.CEC_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_crc.o(.text), (0 bytes).
+    Removing stm32f10x_crc.o(.text.CRC_ResetDR), (14 bytes).
+    Removing stm32f10x_crc.o(.ARM.exidx.text.CRC_ResetDR), (8 bytes).
+    Removing stm32f10x_crc.o(.text.CRC_CalcCRC), (14 bytes).
+    Removing stm32f10x_crc.o(.ARM.exidx.text.CRC_CalcCRC), (8 bytes).
+    Removing stm32f10x_crc.o(.text.CRC_CalcBlockCRC), (26 bytes).
+    Removing stm32f10x_crc.o(.ARM.exidx.text.CRC_CalcBlockCRC), (8 bytes).
+    Removing stm32f10x_crc.o(.text.CRC_GetCRC), (12 bytes).
+    Removing stm32f10x_crc.o(.ARM.exidx.text.CRC_GetCRC), (8 bytes).
+    Removing stm32f10x_crc.o(.text.CRC_SetIDRegister), (12 bytes).
+    Removing stm32f10x_crc.o(.ARM.exidx.text.CRC_SetIDRegister), (8 bytes).
+    Removing stm32f10x_crc.o(.text.CRC_GetIDRegister), (12 bytes).
+    Removing stm32f10x_crc.o(.ARM.exidx.text.CRC_GetIDRegister), (8 bytes).
+    Removing stm32f10x_dac.o(.text), (0 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_DeInit), (26 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_DeInit), (8 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_Init), (52 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_Init), (8 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_StructInit), (12 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_StructInit), (8 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_Cmd), (30 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_Cmd), (8 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_DMACmd), (32 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_DMACmd), (8 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_SoftwareTriggerCmd), (32 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_SoftwareTriggerCmd), (8 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_DualSoftwareTriggerCmd), (24 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_DualSoftwareTriggerCmd), (8 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_WaveGenerationCmd), (28 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_WaveGenerationCmd), (8 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_SetChannel1Data), (32 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_SetChannel1Data), (8 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_SetChannel2Data), (32 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_SetChannel2Data), (8 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_SetDualChannelData), (24 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_SetDualChannelData), (8 bytes).
+    Removing stm32f10x_dac.o(.text.DAC_GetDataOutputValue), (36 bytes).
+    Removing stm32f10x_dac.o(.ARM.exidx.text.DAC_GetDataOutputValue), (8 bytes).
+    Removing stm32f10x_dbgmcu.o(.text), (0 bytes).
+    Removing stm32f10x_dbgmcu.o(.text.DBGMCU_GetREVID), (14 bytes).
+    Removing stm32f10x_dbgmcu.o(.ARM.exidx.text.DBGMCU_GetREVID), (8 bytes).
+    Removing stm32f10x_dbgmcu.o(.text.DBGMCU_GetDEVID), (16 bytes).
+    Removing stm32f10x_dbgmcu.o(.ARM.exidx.text.DBGMCU_GetDEVID), (8 bytes).
+    Removing stm32f10x_dbgmcu.o(.text.DBGMCU_Config), (24 bytes).
+    Removing stm32f10x_dbgmcu.o(.ARM.exidx.text.DBGMCU_Config), (8 bytes).
+    Removing stm32f10x_dma.o(.text), (0 bytes).
+    Removing stm32f10x_dma.o(.text.DMA_DeInit), (268 bytes).
+    Removing stm32f10x_dma.o(.ARM.exidx.text.DMA_DeInit), (8 bytes).
+    Removing stm32f10x_dma.o(.text.DMA_Init), (72 bytes).
+    Removing stm32f10x_dma.o(.ARM.exidx.text.DMA_Init), (8 bytes).
+    Removing stm32f10x_dma.o(.text.DMA_StructInit), (10 bytes).
+    Removing stm32f10x_dma.o(.ARM.exidx.text.DMA_StructInit), (8 bytes).
+    Removing stm32f10x_dma.o(.text.DMA_Cmd), (22 bytes).
+    Removing stm32f10x_dma.o(.ARM.exidx.text.DMA_Cmd), (8 bytes).
+    Removing stm32f10x_dma.o(.text.DMA_ITConfig), (16 bytes).
+    Removing stm32f10x_dma.o(.ARM.exidx.text.DMA_ITConfig), (8 bytes).
+    Removing stm32f10x_dma.o(.text.DMA_SetCurrDataCounter), (4 bytes).
+    Removing stm32f10x_dma.o(.ARM.exidx.text.DMA_SetCurrDataCounter), (8 bytes).
+    Removing stm32f10x_dma.o(.text.DMA_GetCurrDataCounter), (6 bytes).
+    Removing stm32f10x_dma.o(.ARM.exidx.text.DMA_GetCurrDataCounter), (8 bytes).
+    Removing stm32f10x_dma.o(.text.DMA_GetFlagStatus), (22 bytes).
+    Removing stm32f10x_dma.o(.ARM.exidx.text.DMA_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_dma.o(.text.DMA_ClearFlag), (16 bytes).
+    Removing stm32f10x_dma.o(.ARM.exidx.text.DMA_ClearFlag), (8 bytes).
+    Removing stm32f10x_dma.o(.text.DMA_GetITStatus), (22 bytes).
+    Removing stm32f10x_dma.o(.ARM.exidx.text.DMA_GetITStatus), (8 bytes).
+    Removing stm32f10x_dma.o(.text.DMA_ClearITPendingBit), (16 bytes).
+    Removing stm32f10x_dma.o(.ARM.exidx.text.DMA_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_exti.o(.text), (0 bytes).
+    Removing stm32f10x_exti.o(.text.EXTI_DeInit), (30 bytes).
+    Removing stm32f10x_exti.o(.ARM.exidx.text.EXTI_DeInit), (8 bytes).
+    Removing stm32f10x_exti.o(.text.EXTI_Init), (104 bytes).
+    Removing stm32f10x_exti.o(.ARM.exidx.text.EXTI_Init), (8 bytes).
+    Removing stm32f10x_exti.o(.text.EXTI_StructInit), (14 bytes).
+    Removing stm32f10x_exti.o(.ARM.exidx.text.EXTI_StructInit), (8 bytes).
+    Removing stm32f10x_exti.o(.text.EXTI_GenerateSWInterrupt), (16 bytes).
+    Removing stm32f10x_exti.o(.ARM.exidx.text.EXTI_GenerateSWInterrupt), (8 bytes).
+    Removing stm32f10x_exti.o(.text.EXTI_GetFlagStatus), (18 bytes).
+    Removing stm32f10x_exti.o(.ARM.exidx.text.EXTI_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_exti.o(.text.EXTI_ClearFlag), (12 bytes).
+    Removing stm32f10x_exti.o(.ARM.exidx.text.EXTI_ClearFlag), (8 bytes).
+    Removing stm32f10x_exti.o(.ARM.exidx.text.EXTI_GetITStatus), (8 bytes).
+    Removing stm32f10x_exti.o(.ARM.exidx.text.EXTI_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_flash.o(.text), (0 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_SetLatency), (20 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_SetLatency), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_HalfCycleAccessCmd), (24 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_HalfCycleAccessCmd), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_PrefetchBufferCmd), (24 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_PrefetchBufferCmd), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_Unlock), (30 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_Unlock), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_UnlockBank1), (30 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_UnlockBank1), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_Lock), (18 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_Lock), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_LockBank1), (18 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_LockBank1), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_ErasePage), (254 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_ErasePage), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_WaitForLastOperation), (118 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_WaitForLastOperation), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_EraseAllPages), (246 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_EraseAllPages), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_EraseAllBank1Pages), (246 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_EraseAllBank1Pages), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_WaitForLastBank1Operation), (118 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_WaitForLastBank1Operation), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_EraseOptionBytes), (436 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_EraseOptionBytes), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_GetReadOutProtectionStatus), (16 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_GetReadOutProtectionStatus), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_ProgramWord), (492 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_ProgramWord), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_ProgramHalfWord), (278 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_ProgramHalfWord), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_ProgramOptionByteData), (312 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_ProgramOptionByteData), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_EnableWriteProtection), (664 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_EnableWriteProtection), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_ReadOutProtection), (440 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_ReadOutProtection), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_UserOptionByteConfig), (328 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_UserOptionByteConfig), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_GetUserOptionByte), (14 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_GetUserOptionByte), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_GetWriteProtectionOptionByte), (12 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_GetWriteProtectionOptionByte), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_GetPrefetchBufferStatus), (16 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_GetPrefetchBufferStatus), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_ITConfig), (24 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_ITConfig), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_GetFlagStatus), (30 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_ClearFlag), (12 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_ClearFlag), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_GetStatus), (42 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_GetStatus), (8 bytes).
+    Removing stm32f10x_flash.o(.text.FLASH_GetBank1Status), (42 bytes).
+    Removing stm32f10x_flash.o(.ARM.exidx.text.FLASH_GetBank1Status), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text), (0 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_NORSRAMDeInit), (50 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_NORSRAMDeInit), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_NANDDeInit), (56 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_NANDDeInit), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_PCCARDDeInit), (26 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_PCCARDDeInit), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_NORSRAMInit), (192 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_NORSRAMInit), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_NANDInit), (122 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_NANDInit), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_PCCARDInit), (110 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_PCCARDInit), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_NORSRAMStructInit), (80 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_NORSRAMStructInit), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_NANDStructInit), (42 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_NANDStructInit), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_PCCARDStructInit), (42 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_PCCARDStructInit), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_NORSRAMCmd), (36 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_NORSRAMCmd), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_NANDCmd), (68 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_NANDCmd), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_PCCARDCmd), (32 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_PCCARDCmd), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_NANDECCCmd), (68 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_NANDECCCmd), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_GetECC), (22 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_GetECC), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_ITConfig), (112 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_ITConfig), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_GetFlagStatus), (30 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_ClearFlag), (28 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_ClearFlag), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_GetITStatus), (44 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_GetITStatus), (8 bytes).
+    Removing stm32f10x_fsmc.o(.text.FSMC_ClearITPendingBit), (30 bytes).
+    Removing stm32f10x_fsmc.o(.ARM.exidx.text.FSMC_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_gpio.o(.text), (0 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_DeInit), (54 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_DeInit), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_AFIODeInit), (22 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_AFIODeInit), (8 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_Init), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_StructInit), (12 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_StructInit), (8 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadInputDataBit), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_ReadInputData), (6 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadInputData), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_ReadOutputDataBit), (10 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadOutputDataBit), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_ReadOutputData), (6 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadOutputData), (8 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_SetBits), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_ResetBits), (4 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ResetBits), (8 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_WriteBit), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_Write), (4 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_Write), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_PinLockConfig), (16 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_PinLockConfig), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_EventOutputConfig), (30 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_EventOutputConfig), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_EventOutputCmd), (10 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_EventOutputCmd), (8 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_PinRemapConfig), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_EXTILineConfig), (46 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_EXTILineConfig), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_ETH_MediaInterfaceConfig), (10 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ETH_MediaInterfaceConfig), (8 bytes).
+    Removing stm32f10x_gpio.o(.rodata..Lswitch.table.GPIO_DeInit.1), (28 bytes).
+    Removing stm32f10x_i2c.o(.text), (0 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_DeInit), (42 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_DeInit), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_Init), (202 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_Init), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_StructInit), (24 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_StructInit), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_Cmd), (18 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_Cmd), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_DMACmd), (20 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_DMACmd), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_DMALastTransferCmd), (20 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_DMALastTransferCmd), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_GenerateSTART), (20 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_GenerateSTART), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_GenerateSTOP), (20 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_GenerateSTOP), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_AcknowledgeConfig), (20 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_AcknowledgeConfig), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_OwnAddress2Config), (12 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_OwnAddress2Config), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_DualAddressCmd), (18 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_DualAddressCmd), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_GeneralCallCmd), (20 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_GeneralCallCmd), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_ITConfig), (16 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_ITConfig), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_SendData), (4 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_SendData), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_ReceiveData), (6 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_ReceiveData), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_Send7bitAddress), (16 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_Send7bitAddress), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_ReadRegister), (22 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_ReadRegister), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_SoftwareResetCmd), (20 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_SoftwareResetCmd), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_NACKPositionConfig), (24 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_NACKPositionConfig), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_SMBusAlertConfig), (24 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_SMBusAlertConfig), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_TransmitPEC), (20 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_TransmitPEC), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_PECPositionConfig), (24 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_PECPositionConfig), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_CalculatePEC), (20 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_CalculatePEC), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_GetPEC), (6 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_GetPEC), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_ARPCmd), (20 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_ARPCmd), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_StretchClockCmd), (20 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_StretchClockCmd), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_FastModeDutyCycleConfig), (24 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_FastModeDutyCycleConfig), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_CheckEvent), (22 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_CheckEvent), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_GetLastEvent), (12 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_GetLastEvent), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_GetFlagStatus), (48 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_ClearFlag), (6 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_ClearFlag), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_GetITStatus), (28 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_GetITStatus), (8 bytes).
+    Removing stm32f10x_i2c.o(.text.I2C_ClearITPendingBit), (6 bytes).
+    Removing stm32f10x_i2c.o(.ARM.exidx.text.I2C_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_iwdg.o(.text), (0 bytes).
+    Removing stm32f10x_iwdg.o(.text.IWDG_WriteAccessCmd), (12 bytes).
+    Removing stm32f10x_iwdg.o(.ARM.exidx.text.IWDG_WriteAccessCmd), (8 bytes).
+    Removing stm32f10x_iwdg.o(.text.IWDG_SetPrescaler), (12 bytes).
+    Removing stm32f10x_iwdg.o(.ARM.exidx.text.IWDG_SetPrescaler), (8 bytes).
+    Removing stm32f10x_iwdg.o(.text.IWDG_SetReload), (12 bytes).
+    Removing stm32f10x_iwdg.o(.ARM.exidx.text.IWDG_SetReload), (8 bytes).
+    Removing stm32f10x_iwdg.o(.text.IWDG_ReloadCounter), (16 bytes).
+    Removing stm32f10x_iwdg.o(.ARM.exidx.text.IWDG_ReloadCounter), (8 bytes).
+    Removing stm32f10x_iwdg.o(.text.IWDG_Enable), (16 bytes).
+    Removing stm32f10x_iwdg.o(.ARM.exidx.text.IWDG_Enable), (8 bytes).
+    Removing stm32f10x_iwdg.o(.text.IWDG_GetFlagStatus), (18 bytes).
+    Removing stm32f10x_iwdg.o(.ARM.exidx.text.IWDG_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_pwr.o(.text), (0 bytes).
+    Removing stm32f10x_pwr.o(.text.PWR_DeInit), (26 bytes).
+    Removing stm32f10x_pwr.o(.ARM.exidx.text.PWR_DeInit), (8 bytes).
+    Removing stm32f10x_pwr.o(.text.PWR_BackupAccessCmd), (10 bytes).
+    Removing stm32f10x_pwr.o(.ARM.exidx.text.PWR_BackupAccessCmd), (8 bytes).
+    Removing stm32f10x_pwr.o(.text.PWR_PVDCmd), (10 bytes).
+    Removing stm32f10x_pwr.o(.ARM.exidx.text.PWR_PVDCmd), (8 bytes).
+    Removing stm32f10x_pwr.o(.text.PWR_PVDLevelConfig), (20 bytes).
+    Removing stm32f10x_pwr.o(.ARM.exidx.text.PWR_PVDLevelConfig), (8 bytes).
+    Removing stm32f10x_pwr.o(.text.PWR_WakeUpPinCmd), (10 bytes).
+    Removing stm32f10x_pwr.o(.ARM.exidx.text.PWR_WakeUpPinCmd), (8 bytes).
+    Removing stm32f10x_pwr.o(.text.PWR_EnterSTOPMode), (56 bytes).
+    Removing stm32f10x_pwr.o(.ARM.exidx.text.PWR_EnterSTOPMode), (8 bytes).
+    Removing stm32f10x_pwr.o(.text.PWR_EnterSTANDBYMode), (44 bytes).
+    Removing stm32f10x_pwr.o(.ARM.exidx.text.PWR_EnterSTANDBYMode), (8 bytes).
+    Removing stm32f10x_pwr.o(.text.PWR_GetFlagStatus), (18 bytes).
+    Removing stm32f10x_pwr.o(.ARM.exidx.text.PWR_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_pwr.o(.text.PWR_ClearFlag), (18 bytes).
+    Removing stm32f10x_pwr.o(.ARM.exidx.text.PWR_ClearFlag), (8 bytes).
+    Removing stm32f10x_rcc.o(.text), (0 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_DeInit), (66 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_DeInit), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_HSEConfig), (50 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_HSEConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_WaitForHSEStartUp), (48 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_WaitForHSEStartUp), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_GetFlagStatus), (38 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_AdjustHSICalibrationValue), (22 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_AdjustHSICalibrationValue), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_HSICmd), (10 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_HSICmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_PLLConfig), (22 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_PLLConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_PLLCmd), (10 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_PLLCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_SYSCLKConfig), (20 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_SYSCLKConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_GetSYSCLKSource), (16 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetSYSCLKSource), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_HCLKConfig), (20 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_HCLKConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_PCLK1Config), (20 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_PCLK1Config), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_PCLK2Config), (22 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_PCLK2Config), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_ITConfig), (24 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_ITConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_USBCLKConfig), (10 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_USBCLKConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_ADCCLKConfig), (20 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_ADCCLKConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_LSEConfig), (30 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_LSEConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_LSICmd), (12 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_LSICmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_RTCCLKConfig), (16 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_RTCCLKConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_RTCCLKCmd), (12 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_RTCCLKCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetClocksFreq), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_AHBPeriphClockCmd), (24 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_AHBPeriphClockCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB2PeriphClockCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB1PeriphClockCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB2PeriphResetCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB1PeriphResetCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_BackupResetCmd), (12 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_BackupResetCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_ClockSecuritySystemCmd), (10 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_ClockSecuritySystemCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_MCOConfig), (12 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_MCOConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_ClearFlag), (18 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_ClearFlag), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_GetITStatus), (18 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetITStatus), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_ClearITPendingBit), (12 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_rtc.o(.text), (0 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_ITConfig), (24 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_ITConfig), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_EnterConfigMode), (18 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_EnterConfigMode), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_ExitConfigMode), (18 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_ExitConfigMode), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_GetCounter), (18 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_GetCounter), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_SetCounter), (32 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_SetCounter), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_SetPrescaler), (34 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_SetPrescaler), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_SetAlarm), (32 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_SetAlarm), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_GetDivider), (22 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_GetDivider), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_WaitForLastTask), (16 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_WaitForLastTask), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_WaitForSynchro), (24 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_WaitForSynchro), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_GetFlagStatus), (18 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_ClearFlag), (18 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_ClearFlag), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_GetITStatus), (34 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_GetITStatus), (8 bytes).
+    Removing stm32f10x_rtc.o(.text.RTC_ClearITPendingBit), (18 bytes).
+    Removing stm32f10x_rtc.o(.ARM.exidx.text.RTC_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_sdio.o(.text), (0 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_DeInit), (38 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_DeInit), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_Init), (52 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_Init), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_StructInit), (16 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_StructInit), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_ClockCmd), (10 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_ClockCmd), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_SetPowerState), (24 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_SetPowerState), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_GetPowerState), (16 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_GetPowerState), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_ITConfig), (24 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_ITConfig), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_DMACmd), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_DMACmd), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_SendCommand), (46 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_SendCommand), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_CmdStructInit), (14 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_CmdStructInit), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_GetCommandResponse), (14 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_GetCommandResponse), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_GetResponse), (26 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_GetResponse), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_DataConfig), (52 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_DataConfig), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_DataStructInit), (20 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_DataStructInit), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_GetDataCounter), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_GetDataCounter), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_ReadData), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_ReadData), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_WriteData), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_WriteData), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_GetFIFOCount), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_GetFIFOCount), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_StartSDIOReadWait), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_StartSDIOReadWait), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_StopSDIOReadWait), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_StopSDIOReadWait), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_SetSDIOReadWaitMode), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_SetSDIOReadWaitMode), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_SetSDIOOperation), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_SetSDIOOperation), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_SendSDIOSuspendCmd), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_SendSDIOSuspendCmd), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_CommandCompletionCmd), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_CommandCompletionCmd), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_CEATAITCmd), (18 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_CEATAITCmd), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_SendCEATACmd), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_SendCEATACmd), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_GetFlagStatus), (18 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_ClearFlag), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_ClearFlag), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_GetITStatus), (18 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_GetITStatus), (8 bytes).
+    Removing stm32f10x_sdio.o(.text.SDIO_ClearITPendingBit), (12 bytes).
+    Removing stm32f10x_sdio.o(.ARM.exidx.text.SDIO_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_spi.o(.text), (0 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_I2S_DeInit), (104 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_I2S_DeInit), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_Init), (70 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_Init), (8 bytes).
+    Removing stm32f10x_spi.o(.text.I2S_Init), (162 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.I2S_Init), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_StructInit), (16 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_StructInit), (8 bytes).
+    Removing stm32f10x_spi.o(.text.I2S_StructInit), (14 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.I2S_StructInit), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_Cmd), (20 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_Cmd), (8 bytes).
+    Removing stm32f10x_spi.o(.text.I2S_Cmd), (20 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.I2S_Cmd), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_I2S_ITConfig), (24 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_I2S_ITConfig), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_I2S_DMACmd), (16 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_I2S_DMACmd), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_I2S_SendData), (4 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_I2S_SendData), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_I2S_ReceiveData), (4 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_I2S_ReceiveData), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_NSSInternalSoftwareConfig), (24 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_NSSInternalSoftwareConfig), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_SSOutputCmd), (20 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_SSOutputCmd), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_DataSizeConfig), (16 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_DataSizeConfig), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_TransmitCRC), (10 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_TransmitCRC), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_CalculateCRC), (20 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_CalculateCRC), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_GetCRC), (12 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_GetCRC), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_GetCRCPolynomial), (4 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_GetCRCPolynomial), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_BiDirectionalLineConfig), (24 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_BiDirectionalLineConfig), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_I2S_GetFlagStatus), (10 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_I2S_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_I2S_ClearFlag), (6 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_I2S_ClearFlag), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_I2S_GetITStatus), (24 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_I2S_GetITStatus), (8 bytes).
+    Removing stm32f10x_spi.o(.text.SPI_I2S_ClearITPendingBit), (16 bytes).
+    Removing stm32f10x_spi.o(.ARM.exidx.text.SPI_I2S_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_tim.o(.text), (0 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_DeInit), (560 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_DeInit), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_TimeBaseInit), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC1Init), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC2Init), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC3Init), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC4Init), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ICInit), (670 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ICInit), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SetIC1Prescaler), (16 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SetIC1Prescaler), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SetIC2Prescaler), (18 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SetIC2Prescaler), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SetIC3Prescaler), (16 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SetIC3Prescaler), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SetIC4Prescaler), (18 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SetIC4Prescaler), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_PWMIConfig), (594 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_PWMIConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_BDTRConfig), (40 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_BDTRConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_TimeBaseStructInit), (20 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_TimeBaseStructInit), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OCStructInit), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OCStructInit), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ICStructInit), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ICStructInit), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_BDTRStructInit), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_BDTRStructInit), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_Cmd), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_CtrlPWMOutputs), (24 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_CtrlPWMOutputs), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ITConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_GenerateEvent), (4 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_GenerateEvent), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_DMAConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_DMAConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_DMACmd), (16 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_DMACmd), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_InternalClockConfig), (10 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_InternalClockConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ITRxExternalClockConfig), (20 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ITRxExternalClockConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SelectInputTrigger), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SelectInputTrigger), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_TIxExternalClockConfig), (280 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_TIxExternalClockConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ETRClockMode1Config), (30 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ETRClockMode1Config), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ETRConfig), (22 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ETRConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ETRClockMode2Config), (30 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ETRClockMode2Config), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_PrescalerConfig), (6 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_PrescalerConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_CounterModeConfig), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_CounterModeConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_EncoderInterfaceConfig), (48 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_EncoderInterfaceConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ForcedOC1Config), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ForcedOC1Config), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ForcedOC2Config), (14 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ForcedOC2Config), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ForcedOC3Config), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ForcedOC3Config), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ForcedOC4Config), (14 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ForcedOC4Config), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ARRPreloadConfig), (20 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ARRPreloadConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SelectCOM), (20 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SelectCOM), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SelectCCDMA), (20 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SelectCCDMA), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_CCPreloadControl), (18 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_CCPreloadControl), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC1PreloadConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC2PreloadConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC3PreloadConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC4PreloadConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OC1FastConfig), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC1FastConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OC2FastConfig), (14 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC2FastConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OC3FastConfig), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC3FastConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OC4FastConfig), (14 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC4FastConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ClearOC1Ref), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ClearOC1Ref), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ClearOC2Ref), (14 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ClearOC2Ref), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ClearOC3Ref), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ClearOC3Ref), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ClearOC4Ref), (14 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ClearOC4Ref), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OC1PolarityConfig), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC1PolarityConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OC1NPolarityConfig), (12 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC1NPolarityConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OC2PolarityConfig), (14 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC2PolarityConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OC2NPolarityConfig), (14 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC2NPolarityConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OC3PolarityConfig), (14 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC3PolarityConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OC3NPolarityConfig), (14 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC3NPolarityConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_OC4PolarityConfig), (14 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_OC4PolarityConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_CCxCmd), (32 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_CCxCmd), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_CCxNCmd), (32 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_CCxNCmd), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SelectOCxM), (82 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SelectOCxM), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_UpdateDisableConfig), (20 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_UpdateDisableConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_UpdateRequestConfig), (20 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_UpdateRequestConfig), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SelectHallSensor), (20 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SelectHallSensor), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SelectOnePulseMode), (16 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SelectOnePulseMode), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SelectOutputTrigger), (16 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SelectOutputTrigger), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SelectSlaveMode), (16 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SelectSlaveMode), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SelectMasterSlaveMode), (16 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SelectMasterSlaveMode), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SetCounter), (4 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SetCounter), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SetAutoreload), (4 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SetAutoreload), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SetCompare1), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SetCompare2), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SetCompare3), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SetCompare4), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_SetClockDivision), (16 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_SetClockDivision), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_GetCapture1), (4 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_GetCapture1), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_GetCapture2), (4 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_GetCapture2), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_GetCapture3), (4 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_GetCapture3), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_GetCapture4), (6 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_GetCapture4), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_GetCounter), (4 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_GetCounter), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_GetPrescaler), (4 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_GetPrescaler), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_GetFlagStatus), (10 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_tim.o(.text.TIM_ClearFlag), (6 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ClearFlag), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_GetITStatus), (8 bytes).
+    Removing stm32f10x_tim.o(.ARM.exidx.text.TIM_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_usart.o(.text), (0 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_DeInit), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_Init), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_StructInit), (18 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_StructInit), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_ClockInit), (34 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ClockInit), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_ClockStructInit), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ClockStructInit), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_Cmd), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ITConfig), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_DMACmd), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_DMACmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SetAddress), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SetAddress), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_WakeUpConfig), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_WakeUpConfig), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_ReceiverWakeUpCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ReceiverWakeUpCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_LINBreakDetectLengthConfig), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_LINBreakDetectLengthConfig), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_LINCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_LINCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SendData), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_ReceiveData), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ReceiveData), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SendBreak), (10 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SendBreak), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SetGuardTime), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SetGuardTime), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SetPrescaler), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SetPrescaler), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SmartCardCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SmartCardCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SmartCardNACKCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SmartCardNACKCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_HalfDuplexCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_HalfDuplexCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_OverSampling8Cmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_OverSampling8Cmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_OneBitMethodCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_OneBitMethodCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_IrDAConfig), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_IrDAConfig), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_IrDACmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_IrDACmd), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_ClearFlag), (6 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ClearFlag), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_GetITStatus), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_ClearITPendingBit), (14 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_wwdg.o(.text), (0 bytes).
+    Removing stm32f10x_wwdg.o(.text.WWDG_DeInit), (26 bytes).
+    Removing stm32f10x_wwdg.o(.ARM.exidx.text.WWDG_DeInit), (8 bytes).
+    Removing stm32f10x_wwdg.o(.text.WWDG_SetPrescaler), (20 bytes).
+    Removing stm32f10x_wwdg.o(.ARM.exidx.text.WWDG_SetPrescaler), (8 bytes).
+    Removing stm32f10x_wwdg.o(.text.WWDG_SetWindowValue), (40 bytes).
+    Removing stm32f10x_wwdg.o(.ARM.exidx.text.WWDG_SetWindowValue), (8 bytes).
+    Removing stm32f10x_wwdg.o(.text.WWDG_EnableIT), (14 bytes).
+    Removing stm32f10x_wwdg.o(.ARM.exidx.text.WWDG_EnableIT), (8 bytes).
+    Removing stm32f10x_wwdg.o(.text.WWDG_SetCounter), (16 bytes).
+    Removing stm32f10x_wwdg.o(.ARM.exidx.text.WWDG_SetCounter), (8 bytes).
+    Removing stm32f10x_wwdg.o(.text.WWDG_Enable), (16 bytes).
+    Removing stm32f10x_wwdg.o(.ARM.exidx.text.WWDG_Enable), (8 bytes).
+    Removing stm32f10x_wwdg.o(.text.WWDG_GetFlagStatus), (14 bytes).
+    Removing stm32f10x_wwdg.o(.ARM.exidx.text.WWDG_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_wwdg.o(.text.WWDG_ClearFlag), (14 bytes).
+    Removing stm32f10x_wwdg.o(.ARM.exidx.text.WWDG_ClearFlag), (8 bytes).
+    Removing gpio.o(.text), (0 bytes).
+    Removing gpio.o(.ARM.exidx.text.GPIO_QuickInit), (8 bytes).
+    Removing gpio.o(.text.GPIO_Writebit), (118 bytes).
+    Removing gpio.o(.ARM.exidx.text.GPIO_Writebit), (8 bytes).
+    Removing gpio.o(.text.GPIO_ReadBit), (44 bytes).
+    Removing gpio.o(.ARM.exidx.text.GPIO_ReadBit), (8 bytes).
+    Removing systick.o(.text), (0 bytes).
+    Removing systick.o(.text.SYSTICK_Init), (88 bytes).
+    Removing systick.o(.ARM.exidx.text.SYSTICK_Init), (8 bytes).
+    Removing systick.o(.ARM.exidx.text.SYSTICK_DelayInit), (8 bytes).
+    Removing systick.o(.text.SYSTICK_Cmd), (20 bytes).
+    Removing systick.o(.ARM.exidx.text.SYSTICK_Cmd), (8 bytes).
+    Removing systick.o(.text.SYSTICK_ITConfig), (22 bytes).
+    Removing systick.o(.ARM.exidx.text.SYSTICK_ITConfig), (8 bytes).
+    Removing systick.o(.ARM.exidx.text.SYSTICK_DelayUs), (8 bytes).
+    Removing systick.o(.ARM.exidx.text.SYSTICK_DelayMs), (8 bytes).
+    Removing systick.o(.text.SYSTICK_GetVal), (12 bytes).
+    Removing systick.o(.ARM.exidx.text.SYSTICK_GetVal), (8 bytes).
+    Removing uart.o(.text), (0 bytes).
+    Removing uart.o(.ARM.exidx.text.fputc), (8 bytes).
+    Removing uart.o(.text.GetKey), (22 bytes).
+    Removing uart.o(.ARM.exidx.text.GetKey), (8 bytes).
+    Removing uart.o(.ARM.exidx.text.UART_QuickInit), (8 bytes).
+    Removing uart.o(.text.UART_ReadByte), (48 bytes).
+    Removing uart.o(.ARM.exidx.text.UART_ReadByte), (8 bytes).
+    Removing uart.o(.text.UART_WriteByte), (42 bytes).
+    Removing uart.o(.ARM.exidx.text.UART_WriteByte), (8 bytes).
+    Removing uart.o(.ARM.exidx.text.UART_CallbackInstall), (8 bytes).
+    Removing uart.o(.ARM.exidx.text.USART1_IRQHandler), (8 bytes).
+    Removing uart.o(.ARM.exidx.text.USART2_IRQHandler), (8 bytes).
+    Removing uart.o(.ARM.exidx.text.USART3_IRQHandler), (8 bytes).
+    Removing nvic.o(.text), (0 bytes).
+    Removing nvic.o(.ARM.exidx.text.NVIC_init), (8 bytes).
+    Removing timer.o(.text), (0 bytes).
+    Removing timer.o(.text.TIM_us_Init), (202 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM_us_Init), (8 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM_ms_Init), (8 bytes).
+    Removing timer.o(.text.TIM_ITconfig), (72 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM_ITconfig), (8 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM_PWM_Init), (8 bytes).
+    Removing timer.o(.ARM.exidx.text.GPIO_PWM_Init), (8 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM_tim_Init), (8 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM_OCInit), (8 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM_SetCompare), (8 bytes).
+    Removing timer.o(.text.TIM_Cap_Init), (136 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM_Cap_Init), (8 bytes).
+    Removing timer.o(.text.GPIO_Cap_Init), (496 bytes).
+    Removing timer.o(.ARM.exidx.text.GPIO_Cap_Init), (8 bytes).
+    Removing timer.o(.text.TIM_Ctim_Init), (142 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM_Ctim_Init), (8 bytes).
+    Removing timer.o(.ARM.exidx.text.TIMER_CallbackInstall), (8 bytes).
+    Removing timer.o(.text.TIM_cmd), (4 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM_cmd), (8 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM2_IRQHandler), (8 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM3_IRQHandler), (8 bytes).
+    Removing timer.o(.ARM.exidx.text.TIM4_IRQHandler), (8 bytes).
+    Removing timer2_runner.o(.text), (0 bytes).
+    Removing timer2_runner.o(.text.timer2_runner), (48 bytes).
+    Removing timer2_runner.o(.ARM.exidx.text.timer2_runner), (8 bytes).
+    Removing timer2_runner.o(.text.time2_500ms_runner_deal), (58 bytes).
+    Removing timer2_runner.o(.ARM.exidx.text.time2_500ms_runner_deal), (8 bytes).
+    Removing timer2_runner.o(.text.time2_100ms_runner_deal), (84 bytes).
+    Removing timer2_runner.o(.ARM.exidx.text.time2_100ms_runner_deal), (8 bytes).
+    Removing timer2_runner.o(.text.time2_10ms_runner_deal), (84 bytes).
+    Removing timer2_runner.o(.ARM.exidx.text.time2_10ms_runner_deal), (8 bytes).
+    Removing timer2_runner.o(.text.time2_5ms_runner_deal), (82 bytes).
+    Removing timer2_runner.o(.ARM.exidx.text.time2_5ms_runner_deal), (8 bytes).
+    Removing timer2_runner.o(.text.timer2_runner_init), (60 bytes).
+    Removing timer2_runner.o(.ARM.exidx.text.timer2_runner_init), (8 bytes).
+    Removing timer2_runner.o(.text.timer2_runner_deal), (242 bytes).
+    Removing timer2_runner.o(.ARM.exidx.text.timer2_runner_deal), (8 bytes).
+    Removing timer2_runner.o(.text.TIMER2_5ms_CallbackInstall), (42 bytes).
+    Removing timer2_runner.o(.ARM.exidx.text.TIMER2_5ms_CallbackInstall), (8 bytes).
+    Removing timer2_runner.o(.text.TIMER2_10ms_CallbackInstall), (48 bytes).
+    Removing timer2_runner.o(.ARM.exidx.text.TIMER2_10ms_CallbackInstall), (8 bytes).
+    Removing timer2_runner.o(.text.TIMER2_100ms_CallbackInstall), (48 bytes).
+    Removing timer2_runner.o(.ARM.exidx.text.TIMER2_100ms_CallbackInstall), (8 bytes).
+    Removing timer2_runner.o(.text.TIMER2_500ms_CallbackInstall), (48 bytes).
+    Removing timer2_runner.o(.ARM.exidx.text.TIMER2_500ms_CallbackInstall), (8 bytes).
+    Removing timer2_runner.o(.bss.Status0), (1 bytes).
+    Removing timer2_runner.o(.bss.TIMER2_RUNNER_CallBackTable), (160 bytes).
+    Removing timer2_runner.o(.bss.time2_100ms_runner_deal.counter), (1 bytes).
+    Removing timer2_runner.o(.bss.time2_10ms_runner_deal.counter), (1 bytes).
+    Removing timer2_runner.o(.bss.time2_5ms_runner_deal.counter), (1 bytes).
+    Removing timer2_runner.o(.bss.TIMER2_5ms_CallbackInstall.counter), (1 bytes).
+    Removing timer2_runner.o(.bss.TIMER2_10ms_CallbackInstall.counter), (1 bytes).
+    Removing timer2_runner.o(.bss.TIMER2_100ms_CallbackInstall.counter), (1 bytes).
+    Removing timer2_runner.o(.bss.TIMER2_500ms_CallbackInstall.counter), (1 bytes).
+    Removing i2c.o(.text), (0 bytes).
+    Removing i2c.o(.ARM.exidx.text.IIC_Init), (8 bytes).
+    Removing i2c.o(.ARM.exidx.text.IIC_Start), (8 bytes).
+    Removing i2c.o(.ARM.exidx.text.IIC_Stop), (8 bytes).
+    Removing i2c.o(.ARM.exidx.text.IIC_Wait_Ack), (8 bytes).
+    Removing i2c.o(.text.IIC_Ack), (60 bytes).
+    Removing i2c.o(.ARM.exidx.text.IIC_Ack), (8 bytes).
+    Removing i2c.o(.text.IIC_NAck), (60 bytes).
+    Removing i2c.o(.ARM.exidx.text.IIC_NAck), (8 bytes).
+    Removing i2c.o(.ARM.exidx.text.IIC_Send_Byte), (8 bytes).
+    Removing i2c.o(.text.IIC_Read_Byte), (156 bytes).
+    Removing i2c.o(.ARM.exidx.text.IIC_Read_Byte), (8 bytes).
+    Removing iic_ssd1306.o(.text), (0 bytes).
+    Removing iic_ssd1306.o(.text.OLED_WrDat), (46 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_WrDat), (8 bytes).
+    Removing iic_ssd1306.o(.text.OLED_WrCmd), (46 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_WrCmd), (8 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_Set_Pos), (8 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_Fill), (8 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_CLS), (8 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_Init), (8 bytes).
+    Removing iic_ssd1306.o(.text.OLED_P6x8Str), (140 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_P6x8Str), (8 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_P8x16Str), (8 bytes).
+    Removing iic_ssd1306.o(.text.OLED_P8x16Num), (1072 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_P8x16Num), (8 bytes).
+    Removing iic_ssd1306.o(.text.OLED_P16x16Ch), (150 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_P16x16Ch), (8 bytes).
+    Removing iic_ssd1306.o(.text.Draw_BMP), (130 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.Draw_BMP), (8 bytes).
+    Removing iic_ssd1306.o(.text.OLED_ON), (120 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_ON), (8 bytes).
+    Removing iic_ssd1306.o(.text.OLED_OFF), (120 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_OFF), (8 bytes).
+    Removing iic_ssd1306.o(.text.OLED_P6x8Str_Num), (502 bytes).
+    Removing iic_ssd1306.o(.ARM.exidx.text.OLED_P6x8Str_Num), (8 bytes).
+    Removing iic_ssd1306.o(.data.F16x16), (192 bytes).
+    Removing iic_ssd1306.o(.rodata.F6x8), (552 bytes).
+    Removing iic_ssd1306.o(.data.BMP1), (1024 bytes).
+    Removing iic_ssd1306.o(.rodata..L__const.OLED_P6x8Str_Num.number), (14 bytes).
+    Removing ds18b20.o(.text), (0 bytes).
+    Removing ds18b20.o(.text.DS18B20_Rst), (60 bytes).
+    Removing ds18b20.o(.ARM.exidx.text.DS18B20_Rst), (8 bytes).
+    Removing ds18b20.o(.text.DS18B20_Check), (110 bytes).
+    Removing ds18b20.o(.ARM.exidx.text.DS18B20_Check), (8 bytes).
+    Removing ds18b20.o(.text.DS18B20_Read_Bit), (90 bytes).
+    Removing ds18b20.o(.ARM.exidx.text.DS18B20_Read_Bit), (8 bytes).
+    Removing ds18b20.o(.text.DS18B20_Read_Byte), (122 bytes).
+    Removing ds18b20.o(.ARM.exidx.text.DS18B20_Read_Byte), (8 bytes).
+    Removing ds18b20.o(.text.DS18B20_Write_Byte), (108 bytes).
+    Removing ds18b20.o(.ARM.exidx.text.DS18B20_Write_Byte), (8 bytes).
+    Removing ds18b20.o(.ARM.exidx.text.DS18B20_Start), (8 bytes).
+    Removing ds18b20.o(.ARM.exidx.text.DS18B20_Init), (8 bytes).
+    Removing ds18b20.o(.ARM.exidx.text.DS18B20_Get_Temp), (8 bytes).
+    Removing pid.o(.text), (0 bytes).
+    Removing pid.o(.text.PID_DATE_Init), (36 bytes).
+    Removing pid.o(.ARM.exidx.text.PID_DATE_Init), (8 bytes).
+    Removing pid.o(.text.PID_Control), (120 bytes).
+    Removing pid.o(.ARM.exidx.text.PID_Control), (8 bytes).
+    Removing pid.o(.text.PID_CASCADE_DATE_Init), (56 bytes).
+    Removing pid.o(.ARM.exidx.text.PID_CASCADE_DATE_Init), (8 bytes).
+    Removing pid.o(.text.PID_Cascade), (222 bytes).
+    Removing pid.o(.ARM.exidx.text.PID_Cascade), (8 bytes).
+    Removing pid.o(.text.PID_Out), (120 bytes).
+    Removing pid.o(.ARM.exidx.text.PID_Out), (8 bytes).
+    Removing pid.o(.text.PID_In), (112 bytes).
+    Removing pid.o(.ARM.exidx.text.PID_In), (8 bytes).
+    Removing exti.o(.text), (0 bytes).
+    Removing exti.o(.text.EXTI_QuickInit), (112 bytes).
+    Removing exti.o(.ARM.exidx.text.EXTI_QuickInit), (8 bytes).
+    Removing exti.o(.text.EXTI_IRQcmd), (42 bytes).
+    Removing exti.o(.ARM.exidx.text.EXTI_IRQcmd), (8 bytes).
+    Removing exti.o(.text.EXTI_CallbackInstall), (18 bytes).
+    Removing exti.o(.ARM.exidx.text.EXTI_CallbackInstall), (8 bytes).
+    Removing exti.o(.ARM.exidx.text.EXTI0_IRQHandler), (8 bytes).
+    Removing exti.o(.ARM.exidx.text.EXTI1_IRQHandler), (8 bytes).
+    Removing exti.o(.ARM.exidx.text.EXTI2_IRQHandler), (8 bytes).
+    Removing exti.o(.ARM.exidx.text.EXTI3_IRQHandler), (8 bytes).
+    Removing exti.o(.ARM.exidx.text.EXTI4_IRQHandler), (8 bytes).
+    Removing exti.o(.ARM.exidx.text.EXTI9_5_IRQHandler), (8 bytes).
+    Removing exti.o(.ARM.exidx.text.EXTI15_10_IRQHandler), (8 bytes).
+    Removing exti.o(.rodata..Lswitch.table.EXTI_IRQcmd), (15 bytes).
+    Removing flash_s.o(.text), (0 bytes).
+    Removing flash_s.o(.text.FLASH_Configuration), (24 bytes).
+    Removing flash_s.o(.ARM.exidx.text.FLASH_Configuration), (8 bytes).
+    Removing flash_s.o(.text.FLASH_ReadINT), (4 bytes).
+    Removing flash_s.o(.ARM.exidx.text.FLASH_ReadINT), (8 bytes).
+    Removing flash_s.o(.text.FLASH_ReadMoreINT), (18 bytes).
+    Removing flash_s.o(.ARM.exidx.text.FLASH_ReadMoreINT), (8 bytes).
+    Removing flash_s.o(.text.FLASH_ReadMoreCHAR), (46 bytes).
+    Removing flash_s.o(.ARM.exidx.text.FLASH_ReadMoreCHAR), (8 bytes).
+    Removing flash_s.o(.text.FLASH_WriteMoreCHAR), (80 bytes).
+    Removing flash_s.o(.ARM.exidx.text.FLASH_WriteMoreCHAR), (8 bytes).
+    Removing flash_s.o(.bss.FLASH_FLAG), (1 bytes).
+    Removing flash_s.o(.bss.FLASH_RDBUFF), (256 bytes).
+    Removing flash_s.o(.bss.FLASH_WRBUFF), (256 bytes).
+    Removing dht11.o(.text), (0 bytes).
+    Removing dht11.o(.ARM.exidx.text.DHT11_GPIO_Init), (8 bytes).
+    Removing dht11.o(.text.DHT11_GPIO_Mode_OUT), (30 bytes).
+    Removing dht11.o(.ARM.exidx.text.DHT11_GPIO_Mode_OUT), (8 bytes).
+    Removing dht11.o(.text.DHT11_GPIO_Mode_IN), (34 bytes).
+    Removing dht11.o(.ARM.exidx.text.DHT11_GPIO_Mode_IN), (8 bytes).
+    Removing dht11.o(.ARM.exidx.text.DHT11_Read_Data), (8 bytes).
+    Removing dht11.o(.text.Get_temperature), (12 bytes).
+    Removing dht11.o(.ARM.exidx.text.Get_temperature), (8 bytes).
+    Removing dht11.o(.ARM.exidx.text.Get_humidity), (8 bytes).
+    Removing my_key.o(.text), (0 bytes).
+    Removing my_key.o(.ARM.exidx.text.key_scan), (8 bytes).
+    Removing my_key.o(.text.Key_Check), (32 bytes).
+    Removing my_key.o(.ARM.exidx.text.Key_Check), (8 bytes).
+    Removing my_key.o(.ARM.exidx.text.Key_Init), (8 bytes).
+    Removing my_key.o(.text.Key_GetState), (124 bytes).
+    Removing my_key.o(.ARM.exidx.text.Key_GetState), (8 bytes).
+    Removing my_key.o(.ARM.exidx.text.Key_Tick), (8 bytes).
+    Removing my_oled_show.o(.text), (0 bytes).
+    Removing my_oled_show.o(.ARM.exidx.text.oled_show), (8 bytes).
+    Removing my_pid.o(.text), (0 bytes).
+    Removing my_pid.o(.ARM.exidx.text.PidAndErrorInit), (8 bytes).
+    Removing my_pid.o(.ARM.exidx.text.PID_Realize), (8 bytes).
+    Removing my_pid.o(.ARM.exidx.text.getPraVue), (8 bytes).
+    Removing my_pid.o(.ARM.exidx.text.getPID), (8 bytes).
+    Removing my_pid.o(.ARM.exidx.text.getNum), (8 bytes).
+    Removing my_uart.o(.text), (0 bytes).
+    Removing my_uart.o(.ARM.exidx.text.PackSensorData), (8 bytes).
+    Removing startup_stm32f10x_md.o(HEAP), (512 bytes).
+    Removing system_stm32f10x.o(.text), (0 bytes).
+    Removing system_stm32f10x.o(.ARM.exidx.text.SystemInit), (8 bytes).
+    Removing system_stm32f10x.o(.text.SystemCoreClockUpdate), (94 bytes).
+    Removing system_stm32f10x.o(.ARM.exidx.text.SystemCoreClockUpdate), (8 bytes).
+    Removing system_stm32f10x.o(.rodata.AHBPrescTable), (16 bytes).
+    Removing fcmpge.o(.text), (28 bytes).
+    Removing ffixui.o(.text), (40 bytes).
+
+1144 unused section(s) (total 31750 bytes) removed from the image.
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    ../clib/division.s                       0x00000000   Number         0  aeabi_sdiv.o ABSOLUTE
+    ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
+    ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
+    ../clib/microlib/printf/stubs.s          0x00000000   Number         0  printfstubs.o ABSOLUTE
+    ../clib/microlib/stdio/putchar.c         0x00000000   Number         0  putchar.o ABSOLUTE
+    ../clib/microlib/stdio/streams.c         0x00000000   Number         0  stdout.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
+    ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
+    ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
+    ../fplib/microlib/d2f.c                  0x00000000   Number         0  d2f.o ABSOLUTE
+    ../fplib/microlib/f2d.c                  0x00000000   Number         0  f2d.o ABSOLUTE
+    ../fplib/microlib/fpadd.c                0x00000000   Number         0  fadd.o ABSOLUTE
+    ../fplib/microlib/fpadd.c                0x00000000   Number         0  dadd.o ABSOLUTE
+    ../fplib/microlib/fpcmp.c                0x00000000   Number         0  fcmplt.o ABSOLUTE
+    ../fplib/microlib/fpcmp.c                0x00000000   Number         0  fcmpge.o ABSOLUTE
+    ../fplib/microlib/fpcmp.c                0x00000000   Number         0  fcmpgt.o ABSOLUTE
+    ../fplib/microlib/fpdiv.c                0x00000000   Number         0  fdiv.o ABSOLUTE
+    ../fplib/microlib/fpdiv.c                0x00000000   Number         0  ddiv.o ABSOLUTE
+    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  fepilogue.o ABSOLUTE
+    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  depilogue.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  ffixi.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  ffixui.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixi.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixul.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  fflti.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  ffltui.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  ffltl.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  dflti.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  dfltl.o ABSOLUTE
+    ../fplib/microlib/fpmul.c                0x00000000   Number         0  fmul.o ABSOLUTE
+    ../fplib/microlib/fpmul.c                0x00000000   Number         0  dmul.o ABSOLUTE
+    DHT11.c                                  0x00000000   Number         0  dht11.o ABSOLUTE
+    MY_Key.c                                 0x00000000   Number         0  my_key.o ABSOLUTE
+    MY_oled_show.c                           0x00000000   Number         0  my_oled_show.o ABSOLUTE
+    MY_pid.c                                 0x00000000   Number         0  my_pid.o ABSOLUTE
+    MY_uart.c                                0x00000000   Number         0  my_uart.o ABSOLUTE
+    RTE/Device/STM32F103C8/startup_stm32f10x_md.s 0x00000000   Number         0  startup_stm32f10x_md.o ABSOLUTE
+    cdrcmple.s                               0x00000000   Number         0  cdrcmple.o ABSOLUTE
+    dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
+    ds18b20.c                                0x00000000   Number         0  ds18b20.o ABSOLUTE
+    exti.c                                   0x00000000   Number         0  exti.o ABSOLUTE
+    flash_S.c                                0x00000000   Number         0  flash_s.o ABSOLUTE
+    gpio.c                                   0x00000000   Number         0  gpio.o ABSOLUTE
+    handlers.s                               0x00000000   Number         0  handlers.o ABSOLUTE
+    i2c.c                                    0x00000000   Number         0  i2c.o ABSOLUTE
+    iic_ssd1306.c                            0x00000000   Number         0  iic_ssd1306.o ABSOLUTE
+    init.s                                   0x00000000   Number         0  init.o ABSOLUTE
+    main.c                                   0x00000000   Number         0  main.o ABSOLUTE
+    misc.c                                   0x00000000   Number         0  misc.o ABSOLUTE
+    nvic.c                                   0x00000000   Number         0  nvic.o ABSOLUTE
+    pid.c                                    0x00000000   Number         0  pid.o ABSOLUTE
+    stm32f10x_adc.c                          0x00000000   Number         0  stm32f10x_adc.o ABSOLUTE
+    stm32f10x_bkp.c                          0x00000000   Number         0  stm32f10x_bkp.o ABSOLUTE
+    stm32f10x_can.c                          0x00000000   Number         0  stm32f10x_can.o ABSOLUTE
+    stm32f10x_cec.c                          0x00000000   Number         0  stm32f10x_cec.o ABSOLUTE
+    stm32f10x_crc.c                          0x00000000   Number         0  stm32f10x_crc.o ABSOLUTE
+    stm32f10x_dac.c                          0x00000000   Number         0  stm32f10x_dac.o ABSOLUTE
+    stm32f10x_dbgmcu.c                       0x00000000   Number         0  stm32f10x_dbgmcu.o ABSOLUTE
+    stm32f10x_dma.c                          0x00000000   Number         0  stm32f10x_dma.o ABSOLUTE
+    stm32f10x_exti.c                         0x00000000   Number         0  stm32f10x_exti.o ABSOLUTE
+    stm32f10x_flash.c                        0x00000000   Number         0  stm32f10x_flash.o ABSOLUTE
+    stm32f10x_fsmc.c                         0x00000000   Number         0  stm32f10x_fsmc.o ABSOLUTE
+    stm32f10x_gpio.c                         0x00000000   Number         0  stm32f10x_gpio.o ABSOLUTE
+    stm32f10x_i2c.c                          0x00000000   Number         0  stm32f10x_i2c.o ABSOLUTE
+    stm32f10x_iwdg.c                         0x00000000   Number         0  stm32f10x_iwdg.o ABSOLUTE
+    stm32f10x_pwr.c                          0x00000000   Number         0  stm32f10x_pwr.o ABSOLUTE
+    stm32f10x_rcc.c                          0x00000000   Number         0  stm32f10x_rcc.o ABSOLUTE
+    stm32f10x_rtc.c                          0x00000000   Number         0  stm32f10x_rtc.o ABSOLUTE
+    stm32f10x_sdio.c                         0x00000000   Number         0  stm32f10x_sdio.o ABSOLUTE
+    stm32f10x_spi.c                          0x00000000   Number         0  stm32f10x_spi.o ABSOLUTE
+    stm32f10x_tim.c                          0x00000000   Number         0  stm32f10x_tim.o ABSOLUTE
+    stm32f10x_usart.c                        0x00000000   Number         0  stm32f10x_usart.o ABSOLUTE
+    stm32f10x_wwdg.c                         0x00000000   Number         0  stm32f10x_wwdg.o ABSOLUTE
+    system_stm32f10x.c                       0x00000000   Number         0  system_stm32f10x.o ABSOLUTE
+    systick.c                                0x00000000   Number         0  systick.o ABSOLUTE
+    timer.c                                  0x00000000   Number         0  timer.o ABSOLUTE
+    timer2_runner.c                          0x00000000   Number         0  timer2_runner.o ABSOLUTE
+    uart.c                                   0x00000000   Number         0  uart.o ABSOLUTE
+    RESET                                    0x08000000   Section      236  startup_stm32f10x_md.o(RESET)
+    .ARM.Collect$$$$00000000                 0x080000ec   Section        0  entry.o(.ARM.Collect$$$$00000000)
+    .ARM.Collect$$$$00000001                 0x080000ec   Section        4  entry2.o(.ARM.Collect$$$$00000001)
+    .ARM.Collect$$$$00000004                 0x080000f0   Section        4  entry5.o(.ARM.Collect$$$$00000004)
+    .ARM.Collect$$$$00000008                 0x080000f4   Section        0  entry7b.o(.ARM.Collect$$$$00000008)
+    .ARM.Collect$$$$0000000A                 0x080000f4   Section        0  entry8b.o(.ARM.Collect$$$$0000000A)
+    .ARM.Collect$$$$0000000B                 0x080000f4   Section        8  entry9a.o(.ARM.Collect$$$$0000000B)
+    __lit__00000000                          0x080000fc   Data           4  entry2.o(.ARM.Collect$$$$00002712)
+    .ARM.Collect$$$$0000000D                 0x080000fc   Section        0  entry10a.o(.ARM.Collect$$$$0000000D)
+    .ARM.Collect$$$$0000000F                 0x080000fc   Section        0  entry11a.o(.ARM.Collect$$$$0000000F)
+    .ARM.Collect$$$$00002712                 0x080000fc   Section        4  entry2.o(.ARM.Collect$$$$00002712)
+    .text                                    0x08000100   Section       36  startup_stm32f10x_md.o(.text)
+    .text                                    0x08000124   Section        0  memcpya.o(.text)
+    .text                                    0x08000148   Section        0  fadd.o(.text)
+    .text                                    0x080001f8   Section        0  fmul.o(.text)
+    .text                                    0x0800025c   Section        0  fdiv.o(.text)
+    .text                                    0x080002d8   Section        0  dadd.o(.text)
+    .text                                    0x08000426   Section        0  dmul.o(.text)
+    .text                                    0x0800050a   Section        0  fcmplt.o(.text)
+    .text                                    0x08000526   Section        0  fcmpgt.o(.text)
+    .text                                    0x08000542   Section        0  fflti.o(.text)
+    .text                                    0x08000554   Section        0  ffltui.o(.text)
+    .text                                    0x0800055e   Section        0  ffltl.o(.text)
+    .text                                    0x0800058a   Section        0  dflti.o(.text)
+    .text                                    0x080005ac   Section        0  dfltl.o(.text)
+    .text                                    0x080005d4   Section        0  ffixi.o(.text)
+    .text                                    0x08000606   Section        0  dfixi.o(.text)
+    .text                                    0x08000644   Section        0  f2d.o(.text)
+    .text                                    0x0800066a   Section        0  d2f.o(.text)
+    .text                                    0x080006a2   Section        0  uidiv.o(.text)
+    .text                                    0x080006ce   Section        0  uldiv.o(.text)
+    .text                                    0x08000730   Section        0  llshl.o(.text)
+    .text                                    0x0800074e   Section        0  llushr.o(.text)
+    .text                                    0x0800076e   Section        0  llsshr.o(.text)
+    .text                                    0x08000792   Section        0  iusefp.o(.text)
+    .text                                    0x08000792   Section        0  fepilogue.o(.text)
+    .text                                    0x08000800   Section        0  depilogue.o(.text)
+    .text                                    0x080008ba   Section        0  ddiv.o(.text)
+    .text                                    0x08000998   Section        0  dfixul.o(.text)
+    .text                                    0x080009c8   Section       48  cdrcmple.o(.text)
+    .text                                    0x080009f8   Section       48  init.o(.text)
+    [Anonymous Symbol]                       0x08000a28   Section        0  dht11.o(.text.DHT11_GPIO_Init)
+    [Anonymous Symbol]                       0x08000a5c   Section        0  dht11.o(.text.DHT11_Read_Data)
+    [Anonymous Symbol]                       0x08000bec   Section        0  ds18b20.o(.text.DS18B20_Get_Temp)
+    [Anonymous Symbol]                       0x08000e5c   Section        0  ds18b20.o(.text.DS18B20_Init)
+    [Anonymous Symbol]                       0x08000f10   Section        0  ds18b20.o(.text.DS18B20_Start)
+    [Anonymous Symbol]                       0x08001060   Section        0  exti.o(.text.EXTI0_IRQHandler)
+    [Anonymous Symbol]                       0x08001088   Section        0  exti.o(.text.EXTI15_10_IRQHandler)
+    [Anonymous Symbol]                       0x08001154   Section        0  exti.o(.text.EXTI1_IRQHandler)
+    [Anonymous Symbol]                       0x0800117c   Section        0  exti.o(.text.EXTI2_IRQHandler)
+    [Anonymous Symbol]                       0x080011a4   Section        0  exti.o(.text.EXTI3_IRQHandler)
+    [Anonymous Symbol]                       0x080011cc   Section        0  exti.o(.text.EXTI4_IRQHandler)
+    [Anonymous Symbol]                       0x080011f4   Section        0  exti.o(.text.EXTI9_5_IRQHandler)
+    [Anonymous Symbol]                       0x08001290   Section        0  stm32f10x_exti.o(.text.EXTI_ClearITPendingBit)
+    [Anonymous Symbol]                       0x0800129c   Section        0  stm32f10x_exti.o(.text.EXTI_GetITStatus)
+    [Anonymous Symbol]                       0x080012bc   Section        0  stm32f10x_gpio.o(.text.GPIO_Init)
+    [Anonymous Symbol]                       0x0800137c   Section        0  timer.o(.text.GPIO_PWM_Init)
+    [Anonymous Symbol]                       0x08001438   Section        0  stm32f10x_gpio.o(.text.GPIO_PinRemapConfig)
+    [Anonymous Symbol]                       0x080014b8   Section        0  gpio.o(.text.GPIO_QuickInit)
+    [Anonymous Symbol]                       0x08001598   Section        0  stm32f10x_gpio.o(.text.GPIO_ReadInputDataBit)
+    [Anonymous Symbol]                       0x080015a4   Section        0  stm32f10x_gpio.o(.text.GPIO_SetBits)
+    [Anonymous Symbol]                       0x080015a8   Section        0  stm32f10x_gpio.o(.text.GPIO_WriteBit)
+    [Anonymous Symbol]                       0x080015b4   Section        0  dht11.o(.text.Get_humidity)
+    [Anonymous Symbol]                       0x080015c0   Section        0  i2c.o(.text.IIC_Init)
+    [Anonymous Symbol]                       0x080015f0   Section        0  i2c.o(.text.IIC_Send_Byte)
+    [Anonymous Symbol]                       0x08001650   Section        0  i2c.o(.text.IIC_Start)
+    [Anonymous Symbol]                       0x0800168c   Section        0  i2c.o(.text.IIC_Stop)
+    [Anonymous Symbol]                       0x080016cc   Section        0  i2c.o(.text.IIC_Wait_Ack)
+    [Anonymous Symbol]                       0x08001748   Section        0  my_key.o(.text.Key_Init)
+    [Anonymous Symbol]                       0x08001788   Section        0  my_key.o(.text.Key_Tick)
+    [Anonymous Symbol]                       0x08001930   Section        0  misc.o(.text.NVIC_Init)
+    [Anonymous Symbol]                       0x08001990   Section        0  misc.o(.text.NVIC_PriorityGroupConfig)
+    [Anonymous Symbol]                       0x080019a4   Section        0  nvic.o(.text.NVIC_init)
+    [Anonymous Symbol]                       0x080019ac   Section        0  iic_ssd1306.o(.text.OLED_CLS)
+    [Anonymous Symbol]                       0x08001a64   Section        0  iic_ssd1306.o(.text.OLED_Fill)
+    [Anonymous Symbol]                       0x08001b20   Section        0  iic_ssd1306.o(.text.OLED_Init)
+    [Anonymous Symbol]                       0x08001f38   Section        0  iic_ssd1306.o(.text.OLED_P8x16Str)
+    [Anonymous Symbol]                       0x08002018   Section        0  iic_ssd1306.o(.text.OLED_Set_Pos)
+    [Anonymous Symbol]                       0x080020a4   Section        0  my_pid.o(.text.PID_Realize)
+    [Anonymous Symbol]                       0x08002170   Section        0  my_uart.o(.text.PackSensorData)
+    [Anonymous Symbol]                       0x08002210   Section        0  my_pid.o(.text.PidAndErrorInit)
+    [Anonymous Symbol]                       0x08002274   Section        0  stm32f10x_rcc.o(.text.RCC_APB1PeriphClockCmd)
+    [Anonymous Symbol]                       0x0800228c   Section        0  stm32f10x_rcc.o(.text.RCC_APB1PeriphResetCmd)
+    [Anonymous Symbol]                       0x080022a4   Section        0  stm32f10x_rcc.o(.text.RCC_APB2PeriphClockCmd)
+    [Anonymous Symbol]                       0x080022bc   Section        0  stm32f10x_rcc.o(.text.RCC_APB2PeriphResetCmd)
+    [Anonymous Symbol]                       0x080022d4   Section        0  stm32f10x_rcc.o(.text.RCC_GetClocksFreq)
+    [Anonymous Symbol]                       0x08002360   Section        0  systick.o(.text.SYSTICK_DelayInit)
+    [Anonymous Symbol]                       0x080023bc   Section        0  systick.o(.text.SYSTICK_DelayMs)
+    [Anonymous Symbol]                       0x080023fc   Section        0  systick.o(.text.SYSTICK_DelayUs)
+    [Anonymous Symbol]                       0x08002438   Section        0  misc.o(.text.SysTick_CLKSourceConfig)
+    [Anonymous Symbol]                       0x08002450   Section        0  system_stm32f10x.o(.text.SystemInit)
+    [Anonymous Symbol]                       0x08002560   Section        0  timer.o(.text.TIM2_IRQHandler)
+    [Anonymous Symbol]                       0x08002578   Section        0  timer.o(.text.TIM3_IRQHandler)
+    [Anonymous Symbol]                       0x08002594   Section        0  timer.o(.text.TIM4_IRQHandler)
+    [Anonymous Symbol]                       0x080025b0   Section        0  timer.o(.text.TIMER_CallbackInstall)
+    [Anonymous Symbol]                       0x080025c4   Section        0  stm32f10x_tim.o(.text.TIM_ClearITPendingBit)
+    [Anonymous Symbol]                       0x080025cc   Section        0  stm32f10x_tim.o(.text.TIM_Cmd)
+    [Anonymous Symbol]                       0x080025e0   Section        0  stm32f10x_tim.o(.text.TIM_GetITStatus)
+    [Anonymous Symbol]                       0x080025f8   Section        0  stm32f10x_tim.o(.text.TIM_ITConfig)
+    [Anonymous Symbol]                       0x08002608   Section        0  stm32f10x_tim.o(.text.TIM_OC1Init)
+    [Anonymous Symbol]                       0x0800267c   Section        0  stm32f10x_tim.o(.text.TIM_OC1PreloadConfig)
+    [Anonymous Symbol]                       0x08002688   Section        0  stm32f10x_tim.o(.text.TIM_OC2Init)
+    [Anonymous Symbol]                       0x080026fc   Section        0  stm32f10x_tim.o(.text.TIM_OC2PreloadConfig)
+    [Anonymous Symbol]                       0x0800270c   Section        0  stm32f10x_tim.o(.text.TIM_OC3Init)
+    [Anonymous Symbol]                       0x08002780   Section        0  stm32f10x_tim.o(.text.TIM_OC3PreloadConfig)
+    [Anonymous Symbol]                       0x0800278c   Section        0  stm32f10x_tim.o(.text.TIM_OC4Init)
+    [Anonymous Symbol]                       0x080027e8   Section        0  stm32f10x_tim.o(.text.TIM_OC4PreloadConfig)
+    [Anonymous Symbol]                       0x080027f8   Section        0  timer.o(.text.TIM_OCInit)
+    [Anonymous Symbol]                       0x08002870   Section        0  timer.o(.text.TIM_PWM_Init)
+    [Anonymous Symbol]                       0x080028b8   Section        0  timer.o(.text.TIM_SetCompare)
+    [Anonymous Symbol]                       0x08002914   Section        0  stm32f10x_tim.o(.text.TIM_SetCompare1)
+    [Anonymous Symbol]                       0x08002918   Section        0  stm32f10x_tim.o(.text.TIM_SetCompare2)
+    [Anonymous Symbol]                       0x0800291c   Section        0  stm32f10x_tim.o(.text.TIM_SetCompare3)
+    [Anonymous Symbol]                       0x08002920   Section        0  stm32f10x_tim.o(.text.TIM_SetCompare4)
+    [Anonymous Symbol]                       0x08002928   Section        0  stm32f10x_tim.o(.text.TIM_TimeBaseInit)
+    [Anonymous Symbol]                       0x080029d4   Section        0  timer.o(.text.TIM_ms_Init)
+    [Anonymous Symbol]                       0x08002ad0   Section        0  timer.o(.text.TIM_tim_Init)
+    [Anonymous Symbol]                       0x08002b7c   Section        0  uart.o(.text.UART_CallbackInstall)
+    [Anonymous Symbol]                       0x08002b90   Section        0  uart.o(.text.UART_QuickInit)
+    [Anonymous Symbol]                       0x08002d20   Section        0  uart.o(.text.USART1_IRQHandler)
+    [Anonymous Symbol]                       0x08002d54   Section        0  uart.o(.text.USART2_IRQHandler)
+    [Anonymous Symbol]                       0x08002d88   Section        0  uart.o(.text.USART3_IRQHandler)
+    [Anonymous Symbol]                       0x08002dbc   Section        0  stm32f10x_usart.o(.text.USART_Cmd)
+    [Anonymous Symbol]                       0x08002dd0   Section        0  stm32f10x_usart.o(.text.USART_DeInit)
+    [Anonymous Symbol]                       0x08002e80   Section        0  stm32f10x_usart.o(.text.USART_GetFlagStatus)
+    [Anonymous Symbol]                       0x08002e8c   Section        0  stm32f10x_usart.o(.text.USART_GetITStatus)
+    [Anonymous Symbol]                       0x08002ebc   Section        0  stm32f10x_usart.o(.text.USART_ITConfig)
+    [Anonymous Symbol]                       0x08002eec   Section        0  stm32f10x_usart.o(.text.USART_Init)
+    [Anonymous Symbol]                       0x08002fa4   Section        0  stm32f10x_usart.o(.text.USART_SendData)
+    [Anonymous Symbol]                       0x08002fac   Section        0  uart.o(.text.fputc)
+    [Anonymous Symbol]                       0x08002fd0   Section        0  my_pid.o(.text.getNum)
+    [Anonymous Symbol]                       0x08003074   Section        0  my_pid.o(.text.getPID)
+    [Anonymous Symbol]                       0x0800328c   Section        0  my_pid.o(.text.getPraVue)
+    [Anonymous Symbol]                       0x080032a0   Section        0  my_key.o(.text.key_scan)
+    [Anonymous Symbol]                       0x080034e4   Section        0  main.o(.text.main)
+    [Anonymous Symbol]                       0x08003778   Section        0  my_oled_show.o(.text.oled_show)
+    [Anonymous Symbol]                       0x08003be0   Section        0  main.o(.text.timer3)
+    [Anonymous Symbol]                       0x08003cf4   Section        0  main.o(.text.uart1)
+    i.__0printf                              0x08003d40   Section        0  printfa.o(i.__0printf)
+    i.__0sprintf                             0x08003d60   Section        0  printfa.o(i.__0sprintf)
+    i.__scatterload_copy                     0x08003d88   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x08003d96   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x08003d98   Section       14  handlers.o(i.__scatterload_zeroinit)
+    _fp_digits                               0x08003da9   Thumb Code   366  printfa.o(i._fp_digits)
+    i._fp_digits                             0x08003da8   Section        0  printfa.o(i._fp_digits)
+    _printf_core                             0x08003f2d   Thumb Code  1744  printfa.o(i._printf_core)
+    i._printf_core                           0x08003f2c   Section        0  printfa.o(i._printf_core)
+    _printf_post_padding                     0x08004609   Thumb Code    36  printfa.o(i._printf_post_padding)
+    i._printf_post_padding                   0x08004608   Section        0  printfa.o(i._printf_post_padding)
+    _printf_pre_padding                      0x0800462d   Thumb Code    46  printfa.o(i._printf_pre_padding)
+    i._printf_pre_padding                    0x0800462c   Section        0  printfa.o(i._printf_pre_padding)
+    _sputc                                   0x0800465b   Thumb Code    10  printfa.o(i._sputc)
+    i._sputc                                 0x0800465a   Section        0  printfa.o(i._sputc)
+    i.putchar                                0x08004664   Section        0  putchar.o(i.putchar)
+    ADCPrescTable                            0x08004670   Data           4  stm32f10x_rcc.o(.rodata.ADCPrescTable)
+    [Anonymous Symbol]                       0x08004670   Section        0  stm32f10x_rcc.o(.rodata.ADCPrescTable)
+    APBAHBPrescTable                         0x08004674   Data          16  stm32f10x_rcc.o(.rodata.APBAHBPrescTable)
+    [Anonymous Symbol]                       0x08004674   Section        0  stm32f10x_rcc.o(.rodata.APBAHBPrescTable)
+    .L.str.5                                 0x08004c74   Data          20  my_oled_show.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08004c74   Section        0  my_oled_show.o(.rodata.str1.1)
+    .L.str.3                                 0x08004c88   Data          19  my_oled_show.o(.rodata.str1.1)
+    .L.str.2                                 0x08004c9b   Data          20  my_oled_show.o(.rodata.str1.1)
+    .L.str                                   0x08004caf   Data          19  my_oled_show.o(.rodata.str1.1)
+    .L.str.1                                 0x08004cc2   Data          16  my_oled_show.o(.rodata.str1.1)
+    .L.str.20                                0x08004cd4   Data          17  my_oled_show.o(.rodata.str1.4)
+    [Anonymous Symbol]                       0x08004cd4   Section        0  my_oled_show.o(.rodata.str1.4)
+    .L.str.18                                0x08004ce8   Data          17  my_oled_show.o(.rodata.str1.4)
+    .data                                    0x20000000   Section        4  stdout.o(.data)
+    GPIO_CallBackTable                       0x20000058   Data          64  exti.o(.bss.GPIO_CallBackTable)
+    [Anonymous Symbol]                       0x20000058   Section        0  exti.o(.bss.GPIO_CallBackTable)
+    Key_Tick.Count                           0x2000009c   Data           1  my_key.o(.bss.Key_Tick.Count)
+    [Anonymous Symbol]                       0x2000009c   Section        0  my_key.o(.bss.Key_Tick.Count)
+    Key_Tick.CurrState                       0x2000009d   Data           4  my_key.o(.bss.Key_Tick.CurrState)
+    [Anonymous Symbol]                       0x2000009d   Section        0  my_key.o(.bss.Key_Tick.CurrState)
+    Key_Tick.PrevState                       0x200000a1   Data           4  my_key.o(.bss.Key_Tick.PrevState)
+    [Anonymous Symbol]                       0x200000a1   Section        0  my_key.o(.bss.Key_Tick.PrevState)
+    Key_Tick.S                               0x200000a5   Data           4  my_key.o(.bss.Key_Tick.S)
+    [Anonymous Symbol]                       0x200000a5   Section        0  my_key.o(.bss.Key_Tick.S)
+    Key_Tick.Time                            0x200000aa   Data           8  my_key.o(.bss.Key_Tick.Time)
+    [Anonymous Symbol]                       0x200000aa   Section        0  my_key.o(.bss.Key_Tick.Time)
+    Key_Tick.i                               0x200000b2   Data           1  my_key.o(.bss.Key_Tick.i)
+    [Anonymous Symbol]                       0x200000b2   Section        0  my_key.o(.bss.Key_Tick.i)
+    TIMER_CallBackTable                      0x200000c8   Data          24  timer.o(.bss.TIMER_CallBackTable)
+    [Anonymous Symbol]                       0x200000c8   Section        0  timer.o(.bss.TIMER_CallBackTable)
+    UART_CallBackTable                       0x200000e4   Data          16  uart.o(.bss.UART_CallBackTable)
+    [Anonymous Symbol]                       0x200000e4   Section        0  uart.o(.bss.UART_CallBackTable)
+    fac_ms                                   0x200000fe   Data           2  systick.o(.bss.fac_ms)
+    [Anonymous Symbol]                       0x200000fe   Section        0  systick.o(.bss.fac_ms)
+    fac_us                                   0x20000100   Data           1  systick.o(.bss.fac_us)
+    [Anonymous Symbol]                       0x20000100   Section        0  systick.o(.bss.fac_us)
+    STACK                                    0x20000178   Section     1024  startup_stm32f10x_md.o(STACK)
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    BuildAttributes$$THM_ISAv4$P$D$K$B$S$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$~IW$USESV6$~STKCKD$USESV7$~SHL$OTIME$ROPI$EBA8$MICROLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    _printf_a                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_c                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_charcount                        0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_d                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_e                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_f                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_flags                            0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_fp_dec                           0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_fp_hex                           0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_g                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_i                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_int_dec                          0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_l                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_lc                               0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_ll                               0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_lld                              0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_lli                              0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_llo                              0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_llu                              0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_llx                              0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_longlong_dec                     0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_longlong_hex                     0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_longlong_oct                     0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_ls                               0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_mbtowc                           0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_n                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_o                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_p                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_percent                          0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_pre_padding                      0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_return_value                     0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_s                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_sizespec                         0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_str                              0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_truncate_signed                  0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_truncate_unsigned                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_u                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_wc                               0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_wctomb                           0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_widthprec                        0x00000000   Number         0  printfstubs.o ABSOLUTE
+    _printf_x                                0x00000000   Number         0  printfstubs.o ABSOLUTE
+    __cpp_initialize__aeabi_                  - Undefined Weak Reference
+    __cxa_finalize                            - Undefined Weak Reference
+    __decompress                              - Undefined Weak Reference
+    _clock_init                               - Undefined Weak Reference
+    _microlib_exit                            - Undefined Weak Reference
+    __Vectors_Size                           0x000000ec   Number         0  startup_stm32f10x_md.o ABSOLUTE
+    __Vectors                                0x08000000   Data           4  startup_stm32f10x_md.o(RESET)
+    __Vectors_End                            0x080000ec   Data           0  startup_stm32f10x_md.o(RESET)
+    __main                                   0x080000ed   Thumb Code     0  entry.o(.ARM.Collect$$$$00000000)
+    _main_stk                                0x080000ed   Thumb Code     0  entry2.o(.ARM.Collect$$$$00000001)
+    _main_scatterload                        0x080000f1   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    __main_after_scatterload                 0x080000f5   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    _main_clock                              0x080000f5   Thumb Code     0  entry7b.o(.ARM.Collect$$$$00000008)
+    _main_cpp_init                           0x080000f5   Thumb Code     0  entry8b.o(.ARM.Collect$$$$0000000A)
+    _main_init                               0x080000f5   Thumb Code     0  entry9a.o(.ARM.Collect$$$$0000000B)
+    __rt_final_cpp                           0x080000fd   Thumb Code     0  entry10a.o(.ARM.Collect$$$$0000000D)
+    __rt_final_exit                          0x080000fd   Thumb Code     0  entry11a.o(.ARM.Collect$$$$0000000F)
+    Reset_Handler                            0x08000101   Thumb Code     8  startup_stm32f10x_md.o(.text)
+    NMI_Handler                              0x08000109   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    HardFault_Handler                        0x0800010b   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    MemManage_Handler                        0x0800010d   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    BusFault_Handler                         0x0800010f   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    UsageFault_Handler                       0x08000111   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    SVC_Handler                              0x08000113   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    DebugMon_Handler                         0x08000115   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    PendSV_Handler                           0x08000117   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    SysTick_Handler                          0x08000119   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    ADC1_2_IRQHandler                        0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    CAN1_RX1_IRQHandler                      0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    CAN1_SCE_IRQHandler                      0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    DMA1_Channel1_IRQHandler                 0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    DMA1_Channel2_IRQHandler                 0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    DMA1_Channel3_IRQHandler                 0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    DMA1_Channel4_IRQHandler                 0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    DMA1_Channel5_IRQHandler                 0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    DMA1_Channel6_IRQHandler                 0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    DMA1_Channel7_IRQHandler                 0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    FLASH_IRQHandler                         0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    I2C1_ER_IRQHandler                       0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    I2C1_EV_IRQHandler                       0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    I2C2_ER_IRQHandler                       0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    I2C2_EV_IRQHandler                       0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    PVD_IRQHandler                           0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    RCC_IRQHandler                           0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    RTCAlarm_IRQHandler                      0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    RTC_IRQHandler                           0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    SPI1_IRQHandler                          0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    SPI2_IRQHandler                          0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    TAMPER_IRQHandler                        0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    TIM1_BRK_IRQHandler                      0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    TIM1_CC_IRQHandler                       0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    TIM1_TRG_COM_IRQHandler                  0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    TIM1_UP_IRQHandler                       0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    USBWakeUp_IRQHandler                     0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    USB_HP_CAN1_TX_IRQHandler                0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    USB_LP_CAN1_RX0_IRQHandler               0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    WWDG_IRQHandler                          0x0800011b   Thumb Code     0  startup_stm32f10x_md.o(.text)
+    __aeabi_memcpy                           0x08000125   Thumb Code    36  memcpya.o(.text)
+    __aeabi_memcpy4                          0x08000125   Thumb Code     0  memcpya.o(.text)
+    __aeabi_memcpy8                          0x08000125   Thumb Code     0  memcpya.o(.text)
+    __aeabi_fadd                             0x08000149   Thumb Code   164  fadd.o(.text)
+    __aeabi_fsub                             0x080001ed   Thumb Code     6  fadd.o(.text)
+    __aeabi_frsub                            0x080001f3   Thumb Code     6  fadd.o(.text)
+    __aeabi_fmul                             0x080001f9   Thumb Code   100  fmul.o(.text)
+    __aeabi_fdiv                             0x0800025d   Thumb Code   124  fdiv.o(.text)
+    __aeabi_dadd                             0x080002d9   Thumb Code   322  dadd.o(.text)
+    __aeabi_dsub                             0x0800041b   Thumb Code     6  dadd.o(.text)
+    __aeabi_drsub                            0x08000421   Thumb Code     6  dadd.o(.text)
+    __aeabi_dmul                             0x08000427   Thumb Code   228  dmul.o(.text)
+    __aeabi_fcmplt                           0x0800050b   Thumb Code    28  fcmplt.o(.text)
+    __aeabi_fcmpgt                           0x08000527   Thumb Code    28  fcmpgt.o(.text)
+    __aeabi_i2f                              0x08000543   Thumb Code    18  fflti.o(.text)
+    __aeabi_ui2f                             0x08000555   Thumb Code    10  ffltui.o(.text)
+    __aeabi_l2f                              0x0800055f   Thumb Code    44  ffltl.o(.text)
+    __aeabi_i2d                              0x0800058b   Thumb Code    34  dflti.o(.text)
+    __aeabi_l2d                              0x080005ad   Thumb Code    40  dfltl.o(.text)
+    __aeabi_f2iz                             0x080005d5   Thumb Code    50  ffixi.o(.text)
+    __aeabi_d2iz                             0x08000607   Thumb Code    62  dfixi.o(.text)
+    __aeabi_f2d                              0x08000645   Thumb Code    38  f2d.o(.text)
+    __aeabi_d2f                              0x0800066b   Thumb Code    56  d2f.o(.text)
+    __aeabi_uidiv                            0x080006a3   Thumb Code     0  uidiv.o(.text)
+    __aeabi_uidivmod                         0x080006a3   Thumb Code    44  uidiv.o(.text)
+    __aeabi_uldivmod                         0x080006cf   Thumb Code    98  uldiv.o(.text)
+    __aeabi_llsl                             0x08000731   Thumb Code    30  llshl.o(.text)
+    _ll_shift_l                              0x08000731   Thumb Code     0  llshl.o(.text)
+    __aeabi_llsr                             0x0800074f   Thumb Code    32  llushr.o(.text)
+    _ll_ushift_r                             0x0800074f   Thumb Code     0  llushr.o(.text)
+    __aeabi_lasr                             0x0800076f   Thumb Code    36  llsshr.o(.text)
+    _ll_sshift_r                             0x0800076f   Thumb Code     0  llsshr.o(.text)
+    __I$use$fp                               0x08000793   Thumb Code     0  iusefp.o(.text)
+    _float_round                             0x08000793   Thumb Code    18  fepilogue.o(.text)
+    _float_epilogue                          0x080007a5   Thumb Code    92  fepilogue.o(.text)
+    _double_round                            0x08000801   Thumb Code    30  depilogue.o(.text)
+    _double_epilogue                         0x0800081f   Thumb Code   156  depilogue.o(.text)
+    __aeabi_ddiv                             0x080008bb   Thumb Code   222  ddiv.o(.text)
+    __aeabi_d2ulz                            0x08000999   Thumb Code    48  dfixul.o(.text)
+    __aeabi_cdrcmple                         0x080009c9   Thumb Code    48  cdrcmple.o(.text)
+    __scatterload                            0x080009f9   Thumb Code    38  init.o(.text)
+    __scatterload_rt2                        0x080009f9   Thumb Code     0  init.o(.text)
+    DHT11_GPIO_Init                          0x08000a29   Thumb Code    50  dht11.o(.text.DHT11_GPIO_Init)
+    DHT11_Read_Data                          0x08000a5d   Thumb Code   400  dht11.o(.text.DHT11_Read_Data)
+    DS18B20_Get_Temp                         0x08000bed   Thumb Code   622  ds18b20.o(.text.DS18B20_Get_Temp)
+    DS18B20_Init                             0x08000e5d   Thumb Code   180  ds18b20.o(.text.DS18B20_Init)
+    DS18B20_Start                            0x08000f11   Thumb Code   334  ds18b20.o(.text.DS18B20_Start)
+    EXTI0_IRQHandler                         0x08001061   Thumb Code    40  exti.o(.text.EXTI0_IRQHandler)
+    EXTI15_10_IRQHandler                     0x08001089   Thumb Code   202  exti.o(.text.EXTI15_10_IRQHandler)
+    EXTI1_IRQHandler                         0x08001155   Thumb Code    40  exti.o(.text.EXTI1_IRQHandler)
+    EXTI2_IRQHandler                         0x0800117d   Thumb Code    40  exti.o(.text.EXTI2_IRQHandler)
+    EXTI3_IRQHandler                         0x080011a5   Thumb Code    40  exti.o(.text.EXTI3_IRQHandler)
+    EXTI4_IRQHandler                         0x080011cd   Thumb Code    40  exti.o(.text.EXTI4_IRQHandler)
+    EXTI9_5_IRQHandler                       0x080011f5   Thumb Code   156  exti.o(.text.EXTI9_5_IRQHandler)
+    EXTI_ClearITPendingBit                   0x08001291   Thumb Code    12  stm32f10x_exti.o(.text.EXTI_ClearITPendingBit)
+    EXTI_GetITStatus                         0x0800129d   Thumb Code    30  stm32f10x_exti.o(.text.EXTI_GetITStatus)
+    GPIO_Init                                0x080012bd   Thumb Code   192  stm32f10x_gpio.o(.text.GPIO_Init)
+    GPIO_PWM_Init                            0x0800137d   Thumb Code   188  timer.o(.text.GPIO_PWM_Init)
+    GPIO_PinRemapConfig                      0x08001439   Thumb Code   128  stm32f10x_gpio.o(.text.GPIO_PinRemapConfig)
+    GPIO_QuickInit                           0x080014b9   Thumb Code   222  gpio.o(.text.GPIO_QuickInit)
+    GPIO_ReadInputDataBit                    0x08001599   Thumb Code    10  stm32f10x_gpio.o(.text.GPIO_ReadInputDataBit)
+    GPIO_SetBits                             0x080015a5   Thumb Code     4  stm32f10x_gpio.o(.text.GPIO_SetBits)
+    GPIO_WriteBit                            0x080015a9   Thumb Code    12  stm32f10x_gpio.o(.text.GPIO_WriteBit)
+    Get_humidity                             0x080015b5   Thumb Code    12  dht11.o(.text.Get_humidity)
+    IIC_Init                                 0x080015c1   Thumb Code    48  i2c.o(.text.IIC_Init)
+    IIC_Send_Byte                            0x080015f1   Thumb Code    96  i2c.o(.text.IIC_Send_Byte)
+    IIC_Start                                0x08001651   Thumb Code    60  i2c.o(.text.IIC_Start)
+    IIC_Stop                                 0x0800168d   Thumb Code    62  i2c.o(.text.IIC_Stop)
+    IIC_Wait_Ack                             0x080016cd   Thumb Code   122  i2c.o(.text.IIC_Wait_Ack)
+    Key_Init                                 0x08001749   Thumb Code    64  my_key.o(.text.Key_Init)
+    Key_Tick                                 0x08001789   Thumb Code   422  my_key.o(.text.Key_Tick)
+    NVIC_Init                                0x08001931   Thumb Code    94  misc.o(.text.NVIC_Init)
+    NVIC_PriorityGroupConfig                 0x08001991   Thumb Code    20  misc.o(.text.NVIC_PriorityGroupConfig)
+    NVIC_init                                0x080019a5   Thumb Code     8  nvic.o(.text.NVIC_init)
+    OLED_CLS                                 0x080019ad   Thumb Code   184  iic_ssd1306.o(.text.OLED_CLS)
+    OLED_Fill                                0x08001a65   Thumb Code   188  iic_ssd1306.o(.text.OLED_Fill)
+    OLED_Init                                0x08001b21   Thumb Code  1046  iic_ssd1306.o(.text.OLED_Init)
+    OLED_P8x16Str                            0x08001f39   Thumb Code   222  iic_ssd1306.o(.text.OLED_P8x16Str)
+    OLED_Set_Pos                             0x08002019   Thumb Code   138  iic_ssd1306.o(.text.OLED_Set_Pos)
+    PID_Realize                              0x080020a5   Thumb Code   204  my_pid.o(.text.PID_Realize)
+    PackSensorData                           0x08002171   Thumb Code   160  my_uart.o(.text.PackSensorData)
+    PidAndErrorInit                          0x08002211   Thumb Code    98  my_pid.o(.text.PidAndErrorInit)
+    RCC_APB1PeriphClockCmd                   0x08002275   Thumb Code    24  stm32f10x_rcc.o(.text.RCC_APB1PeriphClockCmd)
+    RCC_APB1PeriphResetCmd                   0x0800228d   Thumb Code    24  stm32f10x_rcc.o(.text.RCC_APB1PeriphResetCmd)
+    RCC_APB2PeriphClockCmd                   0x080022a5   Thumb Code    24  stm32f10x_rcc.o(.text.RCC_APB2PeriphClockCmd)
+    RCC_APB2PeriphResetCmd                   0x080022bd   Thumb Code    24  stm32f10x_rcc.o(.text.RCC_APB2PeriphResetCmd)
+    RCC_GetClocksFreq                        0x080022d5   Thumb Code   140  stm32f10x_rcc.o(.text.RCC_GetClocksFreq)
+    SYSTICK_DelayInit                        0x08002361   Thumb Code    90  systick.o(.text.SYSTICK_DelayInit)
+    SYSTICK_DelayMs                          0x080023bd   Thumb Code    62  systick.o(.text.SYSTICK_DelayMs)
+    SYSTICK_DelayUs                          0x080023fd   Thumb Code    60  systick.o(.text.SYSTICK_DelayUs)
+    SysTick_CLKSourceConfig                  0x08002439   Thumb Code    24  misc.o(.text.SysTick_CLKSourceConfig)
+    SystemInit                               0x08002451   Thumb Code   272  system_stm32f10x.o(.text.SystemInit)
+    TIM2_IRQHandler                          0x08002561   Thumb Code    24  timer.o(.text.TIM2_IRQHandler)
+    TIM3_IRQHandler                          0x08002579   Thumb Code    28  timer.o(.text.TIM3_IRQHandler)
+    TIM4_IRQHandler                          0x08002595   Thumb Code    28  timer.o(.text.TIM4_IRQHandler)
+    TIMER_CallbackInstall                    0x080025b1   Thumb Code    18  timer.o(.text.TIMER_CallbackInstall)
+    TIM_ClearITPendingBit                    0x080025c5   Thumb Code     6  stm32f10x_tim.o(.text.TIM_ClearITPendingBit)
+    TIM_Cmd                                  0x080025cd   Thumb Code    18  stm32f10x_tim.o(.text.TIM_Cmd)
+    TIM_GetITStatus                          0x080025e1   Thumb Code    24  stm32f10x_tim.o(.text.TIM_GetITStatus)
+    TIM_ITConfig                             0x080025f9   Thumb Code    16  stm32f10x_tim.o(.text.TIM_ITConfig)
+    TIM_OC1Init                              0x08002609   Thumb Code   114  stm32f10x_tim.o(.text.TIM_OC1Init)
+    TIM_OC1PreloadConfig                     0x0800267d   Thumb Code    12  stm32f10x_tim.o(.text.TIM_OC1PreloadConfig)
+    TIM_OC2Init                              0x08002689   Thumb Code   116  stm32f10x_tim.o(.text.TIM_OC2Init)
+    TIM_OC2PreloadConfig                     0x080026fd   Thumb Code    14  stm32f10x_tim.o(.text.TIM_OC2PreloadConfig)
+    TIM_OC3Init                              0x0800270d   Thumb Code   116  stm32f10x_tim.o(.text.TIM_OC3Init)
+    TIM_OC3PreloadConfig                     0x08002781   Thumb Code    12  stm32f10x_tim.o(.text.TIM_OC3PreloadConfig)
+    TIM_OC4Init                              0x0800278d   Thumb Code    92  stm32f10x_tim.o(.text.TIM_OC4Init)
+    TIM_OC4PreloadConfig                     0x080027e9   Thumb Code    14  stm32f10x_tim.o(.text.TIM_OC4PreloadConfig)
+    TIM_OCInit                               0x080027f9   Thumb Code   118  timer.o(.text.TIM_OCInit)
+    TIM_PWM_Init                             0x08002871   Thumb Code    72  timer.o(.text.TIM_PWM_Init)
+    TIM_SetCompare                           0x080028b9   Thumb Code    92  timer.o(.text.TIM_SetCompare)
+    TIM_SetCompare1                          0x08002915   Thumb Code     4  stm32f10x_tim.o(.text.TIM_SetCompare1)
+    TIM_SetCompare2                          0x08002919   Thumb Code     4  stm32f10x_tim.o(.text.TIM_SetCompare2)
+    TIM_SetCompare3                          0x0800291d   Thumb Code     4  stm32f10x_tim.o(.text.TIM_SetCompare3)
+    TIM_SetCompare4                          0x08002921   Thumb Code     6  stm32f10x_tim.o(.text.TIM_SetCompare4)
+    TIM_TimeBaseInit                         0x08002929   Thumb Code   172  stm32f10x_tim.o(.text.TIM_TimeBaseInit)
+    TIM_ms_Init                              0x080029d5   Thumb Code   232  timer.o(.text.TIM_ms_Init)
+    TIM_tim_Init                             0x08002ad1   Thumb Code   152  timer.o(.text.TIM_tim_Init)
+    UART_CallbackInstall                     0x08002b7d   Thumb Code    18  uart.o(.text.UART_CallbackInstall)
+    UART_QuickInit                           0x08002b91   Thumb Code   400  uart.o(.text.UART_QuickInit)
+    USART1_IRQHandler                        0x08002d21   Thumb Code    52  uart.o(.text.USART1_IRQHandler)
+    USART2_IRQHandler                        0x08002d55   Thumb Code    52  uart.o(.text.USART2_IRQHandler)
+    USART3_IRQHandler                        0x08002d89   Thumb Code    52  uart.o(.text.USART3_IRQHandler)
+    USART_Cmd                                0x08002dbd   Thumb Code    20  stm32f10x_usart.o(.text.USART_Cmd)
+    USART_DeInit                             0x08002dd1   Thumb Code   174  stm32f10x_usart.o(.text.USART_DeInit)
+    USART_GetFlagStatus                      0x08002e81   Thumb Code    10  stm32f10x_usart.o(.text.USART_GetFlagStatus)
+    USART_GetITStatus                        0x08002e8d   Thumb Code    48  stm32f10x_usart.o(.text.USART_GetITStatus)
+    USART_ITConfig                           0x08002ebd   Thumb Code    46  stm32f10x_usart.o(.text.USART_ITConfig)
+    USART_Init                               0x08002eed   Thumb Code   182  stm32f10x_usart.o(.text.USART_Init)
+    USART_SendData                           0x08002fa5   Thumb Code     8  stm32f10x_usart.o(.text.USART_SendData)
+    fputc                                    0x08002fad   Thumb Code    36  uart.o(.text.fputc)
+    getNum                                   0x08002fd1   Thumb Code   164  my_pid.o(.text.getNum)
+    getPID                                   0x08003075   Thumb Code   500  my_pid.o(.text.getPID)
+    getPraVue                                0x0800328d   Thumb Code    20  my_pid.o(.text.getPraVue)
+    key_scan                                 0x080032a1   Thumb Code   578  my_key.o(.text.key_scan)
+    main                                     0x080034e5   Thumb Code   584  main.o(.text.main)
+    oled_show                                0x08003779   Thumb Code   968  my_oled_show.o(.text.oled_show)
+    timer3                                   0x08003be1   Thumb Code   274  main.o(.text.timer3)
+    uart1                                    0x08003cf5   Thumb Code    76  main.o(.text.uart1)
+    __0printf                                0x08003d41   Thumb Code    22  printfa.o(i.__0printf)
+    __1printf                                0x08003d41   Thumb Code     0  printfa.o(i.__0printf)
+    __2printf                                0x08003d41   Thumb Code     0  printfa.o(i.__0printf)
+    __c89printf                              0x08003d41   Thumb Code     0  printfa.o(i.__0printf)
+    printf                                   0x08003d41   Thumb Code     0  printfa.o(i.__0printf)
+    __0sprintf                               0x08003d61   Thumb Code    34  printfa.o(i.__0sprintf)
+    __1sprintf                               0x08003d61   Thumb Code     0  printfa.o(i.__0sprintf)
+    __2sprintf                               0x08003d61   Thumb Code     0  printfa.o(i.__0sprintf)
+    __c89sprintf                             0x08003d61   Thumb Code     0  printfa.o(i.__0sprintf)
+    sprintf                                  0x08003d61   Thumb Code     0  printfa.o(i.__0sprintf)
+    __scatterload_copy                       0x08003d89   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x08003d97   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x08003d99   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    putchar                                  0x08004665   Thumb Code     6  putchar.o(i.putchar)
+    F8X16                                    0x08004684   Data        1520  iic_ssd1306.o(.rodata.F8X16)
+    Region$$Table$$Base                      0x08004d9c   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08004dbc   Number         0  anon$$obj.o(Region$$Table)
+    __stdout                                 0x20000000   Data           4  stdout.o(.data)
+    MAX_TMP_PWM                              0x20000004   Data           4  main.o(.data.MAX_TMP_PWM)
+    SETSS                                    0x20000008   Data           4  main.o(.data.SETSS)
+    SystemCoreClock                          0x2000000c   Data           4  system_stm32f10x.o(.data.SystemCoreClock)
+    fan_switch                               0x20000010   Data           1  main.o(.data.fan_switch)
+    hexData                                  0x20000011   Data          10  main.o(.data.hexData)
+    rxbuf                                    0x2000001b   Data          55  main.o(.data.rxbuf)
+    setTmp                                   0x20000054   Data           4  main.o(.data.setTmp)
+    Key_Flag                                 0x20000098   Data           4  my_key.o(.bss.Key_Flag)
+    LED_switch                               0x200000b3   Data           1  main.o(.bss.LED_switch)
+    SS                                       0x200000b4   Data           4  main.o(.bss.SS)
+    TIM3_CNT                                 0x200000b8   Data           8  main.o(.bss.TIM3_CNT)
+    TIM3_CNT_big                             0x200000c0   Data           8  main.o(.bss.TIM3_CNT_big)
+    TMP_PWM                                  0x200000e0   Data           4  main.o(.bss.TMP_PWM)
+    control_state                            0x200000f4   Data           1  main.o(.bss.control_state)
+    curTmp                                   0x200000f8   Data           4  main.o(.bss.curTmp)
+    data_manage_flag                         0x200000fc   Data           1  main.o(.bss.data_manage_flag)
+    flag_rev                                 0x20000101   Data           1  main.o(.bss.flag_rev)
+    flag_rev_num                             0x20000102   Data           1  main.o(.bss.flag_rev_num)
+    humidifier_switch                        0x20000103   Data           1  main.o(.bss.humidifier_switch)
+    humidity                                 0x20000104   Data           4  dht11.o(.bss.humidity)
+    oled_show_flag                           0x20000108   Data           1  main.o(.bss.oled_show_flag)
+    page                                     0x2000010c   Data           4  main.o(.bss.page)
+    rError                                   0x20000110   Data          12  main.o(.bss.rError)
+    rPID                                     0x2000011c   Data          20  main.o(.bss.rPID)
+    select_object                            0x20000130   Data           2  main.o(.bss.select_object)
+    temperature                              0x20000134   Data           4  dht11.o(.bss.temperature)
+    text                                     0x20000138   Data          50  main.o(.bss.text)
+    time_sec                                 0x20000170   Data           8  main.o(.bss.time_sec)
+    __initial_sp                             0x20000578   Data           0  startup_stm32f10x_md.o(STACK)
+
+
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x080000ed
+
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00004e18, Max: 0x00010000, ABSOLUTE)
+
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00004dbc, Max: 0x00010000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x08000000   0x08000000   0x000000ec   Data   RO         1560    RESET               startup_stm32f10x_md.o
+    0x080000ec   0x080000ec   0x00000000   Code   RO         1581  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x080000ec   0x080000ec   0x00000004   Code   RO         1889    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x080000f0   0x080000f0   0x00000004   Code   RO         1892    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x080000f4   0x080000f4   0x00000000   Code   RO         1894    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x080000f4   0x080000f4   0x00000000   Code   RO         1896    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x080000f4   0x080000f4   0x00000008   Code   RO         1897    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x080000fc   0x080000fc   0x00000000   Code   RO         1899    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x080000fc   0x080000fc   0x00000000   Code   RO         1901    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x080000fc   0x080000fc   0x00000004   Code   RO         1890    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x08000100   0x08000100   0x00000024   Code   RO         1561    .text               startup_stm32f10x_md.o
+    0x08000124   0x08000124   0x00000024   Code   RO         1586    .text               mc_w.l(memcpya.o)
+    0x08000148   0x08000148   0x000000b0   Code   RO         1853    .text               mf_w.l(fadd.o)
+    0x080001f8   0x080001f8   0x00000064   Code   RO         1855    .text               mf_w.l(fmul.o)
+    0x0800025c   0x0800025c   0x0000007c   Code   RO         1857    .text               mf_w.l(fdiv.o)
+    0x080002d8   0x080002d8   0x0000014e   Code   RO         1859    .text               mf_w.l(dadd.o)
+    0x08000426   0x08000426   0x000000e4   Code   RO         1861    .text               mf_w.l(dmul.o)
+    0x0800050a   0x0800050a   0x0000001c   Code   RO         1863    .text               mf_w.l(fcmplt.o)
+    0x08000526   0x08000526   0x0000001c   Code   RO         1867    .text               mf_w.l(fcmpgt.o)
+    0x08000542   0x08000542   0x00000012   Code   RO         1869    .text               mf_w.l(fflti.o)
+    0x08000554   0x08000554   0x0000000a   Code   RO         1871    .text               mf_w.l(ffltui.o)
+    0x0800055e   0x0800055e   0x0000002c   Code   RO         1873    .text               mf_w.l(ffltl.o)
+    0x0800058a   0x0800058a   0x00000022   Code   RO         1875    .text               mf_w.l(dflti.o)
+    0x080005ac   0x080005ac   0x00000028   Code   RO         1877    .text               mf_w.l(dfltl.o)
+    0x080005d4   0x080005d4   0x00000032   Code   RO         1879    .text               mf_w.l(ffixi.o)
+    0x08000606   0x08000606   0x0000003e   Code   RO         1883    .text               mf_w.l(dfixi.o)
+    0x08000644   0x08000644   0x00000026   Code   RO         1885    .text               mf_w.l(f2d.o)
+    0x0800066a   0x0800066a   0x00000038   Code   RO         1887    .text               mf_w.l(d2f.o)
+    0x080006a2   0x080006a2   0x0000002c   Code   RO         1913    .text               mc_w.l(uidiv.o)
+    0x080006ce   0x080006ce   0x00000062   Code   RO         1915    .text               mc_w.l(uldiv.o)
+    0x08000730   0x08000730   0x0000001e   Code   RO         1917    .text               mc_w.l(llshl.o)
+    0x0800074e   0x0800074e   0x00000020   Code   RO         1919    .text               mc_w.l(llushr.o)
+    0x0800076e   0x0800076e   0x00000024   Code   RO         1921    .text               mc_w.l(llsshr.o)
+    0x08000792   0x08000792   0x00000000   Code   RO         1923    .text               mc_w.l(iusefp.o)
+    0x08000792   0x08000792   0x0000006e   Code   RO         1924    .text               mf_w.l(fepilogue.o)
+    0x08000800   0x08000800   0x000000ba   Code   RO         1926    .text               mf_w.l(depilogue.o)
+    0x080008ba   0x080008ba   0x000000de   Code   RO         1928    .text               mf_w.l(ddiv.o)
+    0x08000998   0x08000998   0x00000030   Code   RO         1930    .text               mf_w.l(dfixul.o)
+    0x080009c8   0x080009c8   0x00000030   Code   RO         1932    .text               mf_w.l(cdrcmple.o)
+    0x080009f8   0x080009f8   0x00000030   Code   RO         1934    .text               mc_w.l(init.o)
+    0x08000a28   0x08000a28   0x00000032   Code   RO         1475    .text.DHT11_GPIO_Init  dht11.o
+    0x08000a5a   0x08000a5a   0x00000002   PAD
+    0x08000a5c   0x08000a5c   0x00000190   Code   RO         1481    .text.DHT11_Read_Data  dht11.o
+    0x08000bec   0x08000bec   0x0000026e   Code   RO         1394    .text.DS18B20_Get_Temp  ds18b20.o
+    0x08000e5a   0x08000e5a   0x00000002   PAD
+    0x08000e5c   0x08000e5c   0x000000b4   Code   RO         1392    .text.DS18B20_Init  ds18b20.o
+    0x08000f10   0x08000f10   0x0000014e   Code   RO         1390    .text.DS18B20_Start  ds18b20.o
+    0x0800105e   0x0800105e   0x00000002   PAD
+    0x08001060   0x08001060   0x00000028   Code   RO         1430    .text.EXTI0_IRQHandler  exti.o
+    0x08001088   0x08001088   0x000000ca   Code   RO         1442    .text.EXTI15_10_IRQHandler  exti.o
+    0x08001152   0x08001152   0x00000002   PAD
+    0x08001154   0x08001154   0x00000028   Code   RO         1432    .text.EXTI1_IRQHandler  exti.o
+    0x0800117c   0x0800117c   0x00000028   Code   RO         1434    .text.EXTI2_IRQHandler  exti.o
+    0x080011a4   0x080011a4   0x00000028   Code   RO         1436    .text.EXTI3_IRQHandler  exti.o
+    0x080011cc   0x080011cc   0x00000028   Code   RO         1438    .text.EXTI4_IRQHandler  exti.o
+    0x080011f4   0x080011f4   0x0000009c   Code   RO         1440    .text.EXTI9_5_IRQHandler  exti.o
+    0x08001290   0x08001290   0x0000000c   Code   RO          373    .text.EXTI_ClearITPendingBit  stm32f10x_exti.o
+    0x0800129c   0x0800129c   0x0000001e   Code   RO          371    .text.EXTI_GetITStatus  stm32f10x_exti.o
+    0x080012ba   0x080012ba   0x00000002   PAD
+    0x080012bc   0x080012bc   0x000000c0   Code   RO          497    .text.GPIO_Init     stm32f10x_gpio.o
+    0x0800137c   0x0800137c   0x000000bc   Code   RO         1243    .text.GPIO_PWM_Init  timer.o
+    0x08001438   0x08001438   0x00000080   Code   RO          523    .text.GPIO_PinRemapConfig  stm32f10x_gpio.o
+    0x080014b8   0x080014b8   0x000000de   Code   RO         1162    .text.GPIO_QuickInit  gpio.o
+    0x08001596   0x08001596   0x00000002   PAD
+    0x08001598   0x08001598   0x0000000a   Code   RO          501    .text.GPIO_ReadInputDataBit  stm32f10x_gpio.o
+    0x080015a2   0x080015a2   0x00000002   PAD
+    0x080015a4   0x080015a4   0x00000004   Code   RO          509    .text.GPIO_SetBits  stm32f10x_gpio.o
+    0x080015a8   0x080015a8   0x0000000c   Code   RO          513    .text.GPIO_WriteBit  stm32f10x_gpio.o
+    0x080015b4   0x080015b4   0x0000000c   Code   RO         1485    .text.Get_humidity  dht11.o
+    0x080015c0   0x080015c0   0x00000030   Code   RO         1315    .text.IIC_Init      i2c.o
+    0x080015f0   0x080015f0   0x00000060   Code   RO         1327    .text.IIC_Send_Byte  i2c.o
+    0x08001650   0x08001650   0x0000003c   Code   RO         1317    .text.IIC_Start     i2c.o
+    0x0800168c   0x0800168c   0x0000003e   Code   RO         1319    .text.IIC_Stop      i2c.o
+    0x080016ca   0x080016ca   0x00000002   PAD
+    0x080016cc   0x080016cc   0x0000007a   Code   RO         1321    .text.IIC_Wait_Ack  i2c.o
+    0x08001746   0x08001746   0x00000002   PAD
+    0x08001748   0x08001748   0x00000040   Code   RO         1501    .text.Key_Init      my_key.o
+    0x08001788   0x08001788   0x000001a6   Code   RO         1505    .text.Key_Tick      my_key.o
+    0x0800192e   0x0800192e   0x00000002   PAD
+    0x08001930   0x08001930   0x0000005e   Code   RO           43    .text.NVIC_Init     misc.o
+    0x0800198e   0x0800198e   0x00000002   PAD
+    0x08001990   0x08001990   0x00000014   Code   RO           41    .text.NVIC_PriorityGroupConfig  misc.o
+    0x080019a4   0x080019a4   0x00000008   Code   RO         1227    .text.NVIC_init     nvic.o
+    0x080019ac   0x080019ac   0x000000b8   Code   RO         1347    .text.OLED_CLS      iic_ssd1306.o
+    0x08001a64   0x08001a64   0x000000bc   Code   RO         1345    .text.OLED_Fill     iic_ssd1306.o
+    0x08001b20   0x08001b20   0x00000416   Code   RO         1349    .text.OLED_Init     iic_ssd1306.o
+    0x08001f36   0x08001f36   0x00000002   PAD
+    0x08001f38   0x08001f38   0x000000de   Code   RO         1353    .text.OLED_P8x16Str  iic_ssd1306.o
+    0x08002016   0x08002016   0x00000002   PAD
+    0x08002018   0x08002018   0x0000008a   Code   RO         1343    .text.OLED_Set_Pos  iic_ssd1306.o
+    0x080020a2   0x080020a2   0x00000002   PAD
+    0x080020a4   0x080020a4   0x000000cc   Code   RO         1534    .text.PID_Realize   my_pid.o
+    0x08002170   0x08002170   0x000000a0   Code   RO         1550    .text.PackSensorData  my_uart.o
+    0x08002210   0x08002210   0x00000062   Code   RO         1532    .text.PidAndErrorInit  my_pid.o
+    0x08002272   0x08002272   0x00000002   PAD
+    0x08002274   0x08002274   0x00000018   Code   RO          704    .text.RCC_APB1PeriphClockCmd  stm32f10x_rcc.o
+    0x0800228c   0x0800228c   0x00000018   Code   RO          708    .text.RCC_APB1PeriphResetCmd  stm32f10x_rcc.o
+    0x080022a4   0x080022a4   0x00000018   Code   RO          702    .text.RCC_APB2PeriphClockCmd  stm32f10x_rcc.o
+    0x080022bc   0x080022bc   0x00000018   Code   RO          706    .text.RCC_APB2PeriphResetCmd  stm32f10x_rcc.o
+    0x080022d4   0x080022d4   0x0000008c   Code   RO          698    .text.RCC_GetClocksFreq  stm32f10x_rcc.o
+    0x08002360   0x08002360   0x0000005a   Code   RO         1178    .text.SYSTICK_DelayInit  systick.o
+    0x080023ba   0x080023ba   0x00000002   PAD
+    0x080023bc   0x080023bc   0x0000003e   Code   RO         1186    .text.SYSTICK_DelayMs  systick.o
+    0x080023fa   0x080023fa   0x00000002   PAD
+    0x080023fc   0x080023fc   0x0000003c   Code   RO         1184    .text.SYSTICK_DelayUs  systick.o
+    0x08002438   0x08002438   0x00000018   Code   RO           49    .text.SysTick_CLKSourceConfig  misc.o
+    0x08002450   0x08002450   0x00000110   Code   RO         1568    .text.SystemInit    system_stm32f10x.o
+    0x08002560   0x08002560   0x00000018   Code   RO         1261    .text.TIM2_IRQHandler  timer.o
+    0x08002578   0x08002578   0x0000001c   Code   RO         1263    .text.TIM3_IRQHandler  timer.o
+    0x08002594   0x08002594   0x0000001c   Code   RO         1265    .text.TIM4_IRQHandler  timer.o
+    0x080025b0   0x080025b0   0x00000012   Code   RO         1257    .text.TIMER_CallbackInstall  timer.o
+    0x080025c2   0x080025c2   0x00000002   PAD
+    0x080025c4   0x080025c4   0x00000006   Code   RO         1062    .text.TIM_ClearITPendingBit  stm32f10x_tim.o
+    0x080025ca   0x080025ca   0x00000002   PAD
+    0x080025cc   0x080025cc   0x00000012   Code   RO          924    .text.TIM_Cmd       stm32f10x_tim.o
+    0x080025de   0x080025de   0x00000002   PAD
+    0x080025e0   0x080025e0   0x00000018   Code   RO         1060    .text.TIM_GetITStatus  stm32f10x_tim.o
+    0x080025f8   0x080025f8   0x00000010   Code   RO          928    .text.TIM_ITConfig  stm32f10x_tim.o
+    0x08002608   0x08002608   0x00000072   Code   RO          894    .text.TIM_OC1Init   stm32f10x_tim.o
+    0x0800267a   0x0800267a   0x00000002   PAD
+    0x0800267c   0x0800267c   0x0000000c   Code   RO          972    .text.TIM_OC1PreloadConfig  stm32f10x_tim.o
+    0x08002688   0x08002688   0x00000074   Code   RO          896    .text.TIM_OC2Init   stm32f10x_tim.o
+    0x080026fc   0x080026fc   0x0000000e   Code   RO          974    .text.TIM_OC2PreloadConfig  stm32f10x_tim.o
+    0x0800270a   0x0800270a   0x00000002   PAD
+    0x0800270c   0x0800270c   0x00000074   Code   RO          898    .text.TIM_OC3Init   stm32f10x_tim.o
+    0x08002780   0x08002780   0x0000000c   Code   RO          976    .text.TIM_OC3PreloadConfig  stm32f10x_tim.o
+    0x0800278c   0x0800278c   0x0000005c   Code   RO          900    .text.TIM_OC4Init   stm32f10x_tim.o
+    0x080027e8   0x080027e8   0x0000000e   Code   RO          978    .text.TIM_OC4PreloadConfig  stm32f10x_tim.o
+    0x080027f6   0x080027f6   0x00000002   PAD
+    0x080027f8   0x080027f8   0x00000076   Code   RO         1247    .text.TIM_OCInit    timer.o
+    0x0800286e   0x0800286e   0x00000002   PAD
+    0x08002870   0x08002870   0x00000048   Code   RO         1241    .text.TIM_PWM_Init  timer.o
+    0x080028b8   0x080028b8   0x0000005c   Code   RO         1249    .text.TIM_SetCompare  timer.o
+    0x08002914   0x08002914   0x00000004   Code   RO         1034    .text.TIM_SetCompare1  stm32f10x_tim.o
+    0x08002918   0x08002918   0x00000004   Code   RO         1036    .text.TIM_SetCompare2  stm32f10x_tim.o
+    0x0800291c   0x0800291c   0x00000004   Code   RO         1038    .text.TIM_SetCompare3  stm32f10x_tim.o
+    0x08002920   0x08002920   0x00000006   Code   RO         1040    .text.TIM_SetCompare4  stm32f10x_tim.o
+    0x08002926   0x08002926   0x00000002   PAD
+    0x08002928   0x08002928   0x000000ac   Code   RO          892    .text.TIM_TimeBaseInit  stm32f10x_tim.o
+    0x080029d4   0x080029d4   0x000000fc   Code   RO         1237    .text.TIM_ms_Init   timer.o
+    0x08002ad0   0x08002ad0   0x000000ac   Code   RO         1245    .text.TIM_tim_Init  timer.o
+    0x08002b7c   0x08002b7c   0x00000012   Code   RO         1210    .text.UART_CallbackInstall  uart.o
+    0x08002b8e   0x08002b8e   0x00000002   PAD
+    0x08002b90   0x08002b90   0x00000190   Code   RO         1204    .text.UART_QuickInit  uart.o
+    0x08002d20   0x08002d20   0x00000034   Code   RO         1212    .text.USART1_IRQHandler  uart.o
+    0x08002d54   0x08002d54   0x00000034   Code   RO         1214    .text.USART2_IRQHandler  uart.o
+    0x08002d88   0x08002d88   0x00000034   Code   RO         1216    .text.USART3_IRQHandler  uart.o
+    0x08002dbc   0x08002dbc   0x00000014   Code   RO         1082    .text.USART_Cmd     stm32f10x_usart.o
+    0x08002dd0   0x08002dd0   0x000000ae   Code   RO         1072    .text.USART_DeInit  stm32f10x_usart.o
+    0x08002e7e   0x08002e7e   0x00000002   PAD
+    0x08002e80   0x08002e80   0x0000000a   Code   RO         1122    .text.USART_GetFlagStatus  stm32f10x_usart.o
+    0x08002e8a   0x08002e8a   0x00000002   PAD
+    0x08002e8c   0x08002e8c   0x00000030   Code   RO         1126    .text.USART_GetITStatus  stm32f10x_usart.o
+    0x08002ebc   0x08002ebc   0x0000002e   Code   RO         1084    .text.USART_ITConfig  stm32f10x_usart.o
+    0x08002eea   0x08002eea   0x00000002   PAD
+    0x08002eec   0x08002eec   0x000000b6   Code   RO         1074    .text.USART_Init    stm32f10x_usart.o
+    0x08002fa2   0x08002fa2   0x00000002   PAD
+    0x08002fa4   0x08002fa4   0x00000008   Code   RO         1098    .text.USART_SendData  stm32f10x_usart.o
+    0x08002fac   0x08002fac   0x00000024   Code   RO         1200    .text.fputc         uart.o
+    0x08002fd0   0x08002fd0   0x000000a4   Code   RO         1540    .text.getNum        my_pid.o
+    0x08003074   0x08003074   0x00000218   Code   RO         1538    .text.getPID        my_pid.o
+    0x0800328c   0x0800328c   0x00000014   Code   RO         1536    .text.getPraVue     my_pid.o
+    0x080032a0   0x080032a0   0x00000242   Code   RO         1497    .text.key_scan      my_key.o
+    0x080034e2   0x080034e2   0x00000002   PAD
+    0x080034e4   0x080034e4   0x00000294   Code   RO            2    .text.main          main.o
+    0x08003778   0x08003778   0x00000468   Code   RO         1522    .text.oled_show     my_oled_show.o
+    0x08003be0   0x08003be0   0x00000112   Code   RO            6    .text.timer3        main.o
+    0x08003cf2   0x08003cf2   0x00000002   PAD
+    0x08003cf4   0x08003cf4   0x0000004c   Code   RO            4    .text.uart1         main.o
+    0x08003d40   0x08003d40   0x00000020   Code   RO         1825    i.__0printf         mc_w.l(printfa.o)
+    0x08003d60   0x08003d60   0x00000028   Code   RO         1827    i.__0sprintf        mc_w.l(printfa.o)
+    0x08003d88   0x08003d88   0x0000000e   Code   RO         1938    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x08003d96   0x08003d96   0x00000002   Code   RO         1939    i.__scatterload_null  mc_w.l(handlers.o)
+    0x08003d98   0x08003d98   0x0000000e   Code   RO         1940    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x08003da6   0x08003da6   0x00000002   PAD
+    0x08003da8   0x08003da8   0x00000184   Code   RO         1832    i._fp_digits        mc_w.l(printfa.o)
+    0x08003f2c   0x08003f2c   0x000006dc   Code   RO         1833    i._printf_core      mc_w.l(printfa.o)
+    0x08004608   0x08004608   0x00000024   Code   RO         1834    i._printf_post_padding  mc_w.l(printfa.o)
+    0x0800462c   0x0800462c   0x0000002e   Code   RO         1835    i._printf_pre_padding  mc_w.l(printfa.o)
+    0x0800465a   0x0800465a   0x0000000a   Code   RO         1837    i._sputc            mc_w.l(printfa.o)
+    0x08004664   0x08004664   0x0000000c   Code   RO         1584    i.putchar           mc_w.l(putchar.o)
+    0x08004670   0x08004670   0x00000004   Data   RO          723    .rodata.ADCPrescTable  stm32f10x_rcc.o
+    0x08004674   0x08004674   0x00000010   Data   RO          722    .rodata.APBAHBPrescTable  stm32f10x_rcc.o
+    0x08004684   0x08004684   0x000005f0   Data   RO         1369    .rodata.F8X16       iic_ssd1306.o
+    0x08004c74   0x08004c74   0x0000005e   Data   RO         1524    .rodata.str1.1      my_oled_show.o
+    0x08004cd2   0x08004cd2   0x00000002   PAD
+    0x08004cd4   0x08004cd4   0x000000c8   Data   RO         1525    .rodata.str1.4      my_oled_show.o
+    0x08004d9c   0x08004d9c   0x00000020   Data   RO         1937    Region$$Table       anon$$obj.o
+
+
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08004dc0, Size: 0x00000578, Max: 0x00005000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   0x08004dc0   0x00000004   Data   RW         1903    .data               mc_w.l(stdout.o)
+    0x20000004   0x08004dc4   0x00000004   Data   RW           17    .data.MAX_TMP_PWM   main.o
+    0x20000008   0x08004dc8   0x00000004   Data   RW           19    .data.SETSS         main.o
+    0x2000000c   0x08004dcc   0x00000004   Data   RW         1572    .data.SystemCoreClock  system_stm32f10x.o
+    0x20000010   0x08004dd0   0x00000001   Data   RW           10    .data.fan_switch    main.o
+    0x20000011   0x08004dd1   0x0000000a   Data   RW           15    .data.hexData       main.o
+    0x2000001b   0x08004ddb   0x00000037   Data   RW           12    .data.rxbuf         main.o
+    0x20000052   0x08004e12   0x00000002   PAD
+    0x20000054   0x08004e14   0x00000004   Data   RW           20    .data.setTmp        main.o
+    0x20000058        -       0x00000040   Zero   RW         1444    .bss.GPIO_CallBackTable  exti.o
+    0x20000098        -       0x00000004   Zero   RW         1507    .bss.Key_Flag       my_key.o
+    0x2000009c        -       0x00000001   Zero   RW         1508    .bss.Key_Tick.Count  my_key.o
+    0x2000009d        -       0x00000004   Zero   RW         1510    .bss.Key_Tick.CurrState  my_key.o
+    0x200000a1        -       0x00000004   Zero   RW         1511    .bss.Key_Tick.PrevState  my_key.o
+    0x200000a5        -       0x00000004   Zero   RW         1512    .bss.Key_Tick.S     my_key.o
+    0x200000a9   0x08004e18   0x00000001   PAD
+    0x200000aa        -       0x00000008   Zero   RW         1513    .bss.Key_Tick.Time  my_key.o
+    0x200000b2        -       0x00000001   Zero   RW         1509    .bss.Key_Tick.i     my_key.o
+    0x200000b3        -       0x00000001   Zero   RW            9    .bss.LED_switch     main.o
+    0x200000b4        -       0x00000004   Zero   RW           18    .bss.SS             main.o
+    0x200000b8        -       0x00000008   Zero   RW           29    .bss.TIM3_CNT       main.o
+    0x200000c0        -       0x00000008   Zero   RW           30    .bss.TIM3_CNT_big   main.o
+    0x200000c8        -       0x00000018   Zero   RW         1267    .bss.TIMER_CallBackTable  timer.o
+    0x200000e0        -       0x00000004   Zero   RW           16    .bss.TMP_PWM        main.o
+    0x200000e4        -       0x00000010   Zero   RW         1218    .bss.UART_CallBackTable  uart.o
+    0x200000f4        -       0x00000001   Zero   RW            8    .bss.control_state  main.o
+    0x200000f5   0x08004e18   0x00000003   PAD
+    0x200000f8        -       0x00000004   Zero   RW           21    .bss.curTmp         main.o
+    0x200000fc        -       0x00000001   Zero   RW           25    .bss.data_manage_flag  main.o
+    0x200000fd   0x08004e18   0x00000001   PAD
+    0x200000fe        -       0x00000002   Zero   RW         1191    .bss.fac_ms         systick.o
+    0x20000100        -       0x00000001   Zero   RW         1190    .bss.fac_us         systick.o
+    0x20000101        -       0x00000001   Zero   RW           13    .bss.flag_rev       main.o
+    0x20000102        -       0x00000001   Zero   RW           14    .bss.flag_rev_num   main.o
+    0x20000103        -       0x00000001   Zero   RW           11    .bss.humidifier_switch  main.o
+    0x20000104        -       0x00000004   Zero   RW         1488    .bss.humidity       dht11.o
+    0x20000108        -       0x00000001   Zero   RW           24    .bss.oled_show_flag  main.o
+    0x20000109   0x08004e18   0x00000003   PAD
+    0x2000010c        -       0x00000004   Zero   RW           23    .bss.page           main.o
+    0x20000110        -       0x0000000c   Zero   RW           27    .bss.rError         main.o
+    0x2000011c        -       0x00000014   Zero   RW           28    .bss.rPID           main.o
+    0x20000130        -       0x00000002   Zero   RW           26    .bss.select_object  main.o
+    0x20000132   0x08004e18   0x00000002   PAD
+    0x20000134        -       0x00000004   Zero   RW         1487    .bss.temperature    dht11.o
+    0x20000138        -       0x00000032   Zero   RW           31    .bss.text           main.o
+    0x2000016a   0x08004e18   0x00000006   PAD
+    0x20000170        -       0x00000008   Zero   RW           22    .bss.time_sec       main.o
+    0x20000178        -       0x00000400   Zero   RW         1558    STACK               startup_stm32f10x_md.o
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+       462          0          0          0          8       3386   dht11.o
+      1136          0          0          0          0       5096   ds18b20.o
+       558          0          0          0         64       5015   exti.o
+       222          6          0          0          0       2952   gpio.o
+       388          0          0          0          0       3254   i2c.o
+      1778          0       1520          0          0       9557   iic_ssd1306.o
+      1010         76          0         78        131       4379   main.o
+       138          0          0          0          0       3565   misc.o
+      1064         10          0          0         26       4070   my_key.o
+      1128        160        294          0          0       1767   my_oled_show.o
+      1022         36          0          0          0       2890   my_pid.o
+       160          0          0          0          0       1139   my_uart.o
+         8          0          0          0          0        683   nvic.o
+        36          8        236          0       1024        844   startup_stm32f10x_md.o
+        42          0          0          0          0       3004   stm32f10x_exti.o
+       346          0          0          0          0       6131   stm32f10x_gpio.o
+       236          0         20          0          0       8485   stm32f10x_rcc.o
+       744          0          0          0          0      29167   stm32f10x_tim.o
+       488          0          0          0          0       8859   stm32f10x_usart.o
+       272          0          0          4          0       2748   system_stm32f10x.o
+       212          0          0          0          3       2361   systick.o
+       992         60          0          0         24      11943   timer.o
+       610          0          0          0         16       6683   uart.o
+
+    ----------------------------------------------------------------------
+     13116        356       2104         84       1312     127978   Object Totals
+         0          0         32          0          0          0   (incl. Generated)
+        64          0          2          2         16          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+         0          0          0          0          0          0   entry.o
+         0          0          0          0          0          0   entry10a.o
+         0          0          0          0          0          0   entry11a.o
+         8          4          0          0          0          0   entry2.o
+         4          0          0          0          0          0   entry5.o
+         0          0          0          0          0          0   entry7b.o
+         0          0          0          0          0          0   entry8b.o
+         8          4          0          0          0          0   entry9a.o
+        30          0          0          0          0          0   handlers.o
+        48         10          0          0          0         68   init.o
+         0          0          0          0          0          0   iusefp.o
+        30          0          0          0          0         68   llshl.o
+        36          0          0          0          0         68   llsshr.o
+        32          0          0          0          0         68   llushr.o
+        36          0          0          0          0         68   memcpya.o
+      2308         96          0          0          0        604   printfa.o
+        12          6          0          0          0         68   putchar.o
+         0          0          0          4          0          0   stdout.o
+        44          0          0          0          0         80   uidiv.o
+        98          0          0          0          0         92   uldiv.o
+        48          0          0          0          0         68   cdrcmple.o
+        56          0          0          0          0         88   d2f.o
+       334          0          0          0          0        148   dadd.o
+       222          0          0          0          0        100   ddiv.o
+       186          0          0          0          0        176   depilogue.o
+        62          0          0          0          0         80   dfixi.o
+        48          0          0          0          0         68   dfixul.o
+        34          0          0          0          0         76   dflti.o
+        40          0          0          0          0         80   dfltl.o
+       228          0          0          0          0         96   dmul.o
+        38          0          0          0          0         68   f2d.o
+       176          0          0          0          0        140   fadd.o
+        28          0          0          0          0         68   fcmpgt.o
+        28          0          0          0          0         68   fcmplt.o
+       124          0          0          0          0         88   fdiv.o
+       110          0          0          0          0        168   fepilogue.o
+        50          0          0          0          0         68   ffixi.o
+        18          0          0          0          0         68   fflti.o
+        44          0          0          0          0         92   ffltl.o
+        10          0          0          0          0         68   ffltui.o
+       100          0          0          0          0         76   fmul.o
+
+    ----------------------------------------------------------------------
+      4680        120          0          4          0       3136   Library Totals
+         2          0          0          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+
+      2694        120          0          4          0       1184   mc_w.l
+      1984          0          0          0          0       1952   mf_w.l
+
+    ----------------------------------------------------------------------
+      4680        120          0          4          0       3136   Library Totals
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+     17796        476       2104         88       1312     129130   Grand Totals
+     17796        476       2104         88       1312     129130   ELF Image Totals
+     17796        476       2104         88          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                19900 (  19.43kB)
+    Total RW  Size (RW Data + ZI Data)              1400 (   1.37kB)
+    Total ROM Size (Code + RO Data + RW Data)      19988 (  19.52kB)
+
+==============================================================================
 

@@ -5,9 +5,9 @@
 // PID和Error参数初始化函数
 //===================================================================================
 void PidAndErrorInit(void){
-	rPID.P = 4000;  
-	rPID.D = 500;  
-	rPID.I = 6; 
+	rPID.P = 8000;  
+	rPID.D = 0;  
+	rPID.I = 0; 
 	rPID.PWMLIMITE = MAX_TMP_PWM; 
 	rPID.I_limit = 600;
 	rError.Current_Error = setTmp - curTmp;

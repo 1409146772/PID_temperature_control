@@ -54,4 +54,5 @@
   ..\..\wenchao_lib\inc\ds18b20.h ..\..\12Y_code\dht11.h \
   D:\MCU\KeilMDK5_39\ARM\ARMCLANG\include\string.h \
   ..\..\12Y_code\my_oled_show.h ..\..\wenchao_lib\inc\PID_Realize.h \
-  ..\..\12Y_code\my_pid.h ..\..\12Y_code\MY_Key.h
+  ..\..\12Y_code\my_pid.h ..\..\12Y_code\MY_Key.h \
+  ..\..\12Y_code\MY_uart.h

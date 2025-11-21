@@ -47,7 +47,7 @@ uint8_t flag_rev = 0;
 uint8_t flag_rev_num = 0;
 
 /** @brief 要发送的传感器数据包 */
-uint8_t hexData[] = {0xA5, 0x26, 0x50, 0x55, 0x30, 0x12, 0x34, 0x56, 0x78, 0x5a};
+uint8_t hexData[] = {0xA5, 0x26, 0x50, 0x55, 0x30, 0x00, 0x00, 0x00, 0x00,0x00, 0x00, 0x00, 0x00, 0x5a};
 
 //-----------------------------------------------------------------------------------
 // PID控制相关变量
@@ -76,7 +76,7 @@ float SS = 0;
 float SETSS = 50.0;
 
 /** @brief 设定目标温度值(单位: ℃) */
-float setTmp = 37.0;
+float setTmp = 36.7;
 
 /** @brief 当前测量温度值(单位: ℃) */
 float curTmp = 0;
@@ -169,6 +169,8 @@ int main(void)
     // 主循环
     while(1)
     {
+        // 按键扫描处理
+        key_scan();
         // LED状态控制
         if(LED_switch == 1) {
             PCout(13) = 1;
@@ -188,12 +190,6 @@ int main(void)
             PBout(8) = 1;
         } else {
             PBout(8) = 0;
-        }
-
-        // OLED显示刷新
-        if(oled_show_flag == 1) {
-            oled_show();           // 更新OLED显示
-            oled_show_flag = 0;    // 清除显示刷新标志
         }
         
         // 数据处理和控制算法执行
@@ -224,7 +220,7 @@ int main(void)
 
             // 传感器数据打包并通过串口发送
             PackSensorData(hexData, curTmp, SS, time_sec);
-            for(uint16_t i = 0; i < 10; i++) {
+            for(uint16_t i = 0; i < 14; i++) {
                 // 发送一个字节
                 USART_SendData(USART1, hexData[i]);
                 // 等待发送缓冲区为空
@@ -238,8 +234,11 @@ int main(void)
             data_manage_flag = 0;
         }
 
-        // 按键扫描处理
-        key_scan();
+        // OLED显示刷新
+        if(oled_show_flag == 1) {
+            oled_show();           // 更新OLED显示
+            oled_show_flag = 0;    // 清除显示刷新标志
+        }
     }
 }
 

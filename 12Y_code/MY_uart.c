@@ -32,11 +32,11 @@ void PackSensorData(uint8_t *buffer, float temperature, float humidity, uint32_t
     buffer[4] = hum_frac;   // 湿度小数部分
     
     // 时间戳（大端序）
-    buffer[5] = (time_sec >> 24) & 0xFF;  // 最高字节
-    buffer[6] = (time_sec >> 16) & 0xFF;
-    buffer[7] = (time_sec >> 8) & 0xFF;
-    buffer[8] = time_sec & 0xFF;          // 最低字节
+    buffer[9] = (time_sec >> 24) & 0xFF;  // 最高字节
+    buffer[10] = (time_sec >> 16) & 0xFF;
+    buffer[11] = (time_sec >> 8) & 0xFF;
+    buffer[12] = time_sec & 0xFF;          // 最低字节
     
     // 包尾
-    buffer[9] = 0x5A;
+    buffer[13] = 0x5A;
 }
