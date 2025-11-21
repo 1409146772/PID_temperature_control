@@ -132,7 +132,7 @@ int main(void)
     UART_CallbackInstall(HW_UART1, uart1);          // 注册串口中断回调函数
     
     // GPIO初始化
-    GPIO_QuickInit(HW_GPIOC, GPIO_Pin_13, GPIO_Mode_Out_PP); // 初始化LED连接的GPIO
+    GPIO_QuickInit(HW_GPIOB, GPIO_Pin_6, GPIO_Mode_Out_PP); // 初始化LED连接的GPIO
     GPIO_QuickInit(HW_GPIOB, GPIO_Pin_9, GPIO_Mode_Out_PP);  // 初始化风扇连接的GPIO
     GPIO_QuickInit(HW_GPIOB, GPIO_Pin_8, GPIO_Mode_Out_PP);  // 初始化加湿器连接的GPIO
     
@@ -173,9 +173,9 @@ int main(void)
         key_scan();
         // LED状态控制
         if(LED_switch == 1) {
-            PCout(13) = 1;
+            PBout(6) = 1;
         } else {
-            PCout(13) = 0;
+            PBout(6) = 0;
         }
         
         // 风扇状态控制
